@@ -1,0 +1,16 @@
+# Blender & OS artifacts
+*.blend
+*.blend1
+*.blend2
+*.wav
+*.exr
+frames/
+preview*/
+shots/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.tmp
+.env
