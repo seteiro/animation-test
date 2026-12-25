@@ -1,68 +1,196 @@
-# animation-test 🎬🐙🎄
+<h1 align="center">animation-test 🎬🐙🐳</h1>
 
-> **《圣诞小红章鱼的礼物工坊》— 100% Pure-Code 30s Pixar-Style 3D Christmas Short (Blender 4.3 Cycles OptiX) + Reusable Multi-Agent Animation Skill**  
-> 致敬 `@Ronny_MiniMax` 圣诞礼物预告与 `@Shijie_MiniMax` / `@YeYu_Yours` 2026 MiniMax 圣诞小红章鱼徽章。全部 3D 建模、绑定、材质、动画、6 机位运镜、物理接触审计与 30 秒立体声配乐均由 **MiniMax-M4（最高推理档位 MAX）** 多代理并行纯代码完成，零外部 3D 模型、零外部音频。
+<p align="center">
+  <strong>Multi-Model Pure-Code 3D Animation Benchmark &amp; Open-Source Studio</strong><br>
+  多模型纯代码 3D 动画并行展示库 + 可复用 Blender 动画 Skill &amp; 工业工具包
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Blender 4.3+](https://img.shields.io/badge/Blender-4.3%2B%20Cycles%20OptiX-orange.svg)](https://www.blender.org/)
-[![Contact Audit](https://img.shields.io/badge/Contact%20Audit-68%20PASS%20%2F%200%20FAIL-brightgreen.svg)](projects/red-octopus-christmas-m4/output/audit_report_red_octopus.json)
+<p align="center">
+  An open-source collection of AI-coded 3D animated short films — one project per folder, every project on equal footing.<br>
+  一个持续生长的开源动画短片作品库：每个项目独立成片、独立复现，不做模型排名或优劣榜。
+</p>
 
----
-
-## 🌟 成片预览 / Final 1080p Render Preview
-
-![Final 1080p OptiX 8-Frame QA Sheet](demos/red-octopus-christmas-m4-qa.png)
-
-- **🎬 精简预览视频 (720p MP4 · 6.1 MB)**：[`demos/red-octopus-christmas-m4-preview.mp4`](demos/red-octopus-christmas-m4-preview.mp4)
-- **📂 完整源码与说明**：[`projects/red-octopus-christmas-m4/`](projects/red-octopus-christmas-m4/)
-- **🧠 可复用多代理动画 Skill**：[`skills/blender-code-animation/SKILL.md`](skills/blender-code-animation/SKILL.md)
-
----
-
-## ✨ 项目亮点 / Highlights
-
-1. **Pop Mart 盲盒手办级 3D「圣诞小红章鱼」** (`src/mod_red_octopus.py`)
-   - 纯 Blender Python 雕塑 + 19 根全 FK 骨骼 + 5 套程序化打包表情图集（原版奶油白眼眶星星眼 / 鼓腮 `> <` / 摔倒晕眼 `@ @` / 灵光一闪帽檐暖金四角星发光 / 璀璨金星大笑）；
-   - 42/42 几何、可达性与防断节自测全 PASS；支持 `--hero red_octopus|maiyatang` 无损热切换主角。
-2. **社区梗全满的高定圣诞舞台** (`src/mod_gifts_and_stage.py`)
-   - `For MiniMax Subscribers` 烫金立式贺卡、中空可开合弹飞的 `Gift #1`、拉丝黑金 `RESET CARD (100% QUOTA)`、折射多面体 `M4` 水晶核心、`@Shijie_MiniMax` 原徽章绿金三金星雪花球（球内藏迷你小红章鱼）、`Gift #2 / #3` 叠放礼盒、互动桌面圣诞树与 3D 暖金 `Merry Christmas / Stay Tuned · MiniMax` 立体字。
-3. **纯 Python 标准库 30 秒电影配乐 + Foley** (`src/make_soundtrack.py`)
-   - 零外部音频文件，经独立乐谱核对 + Goertzel 100% 音准验收，逐帧对齐壁炉噼啪、盒盖弹簧 `BOING!`、灵光一闪 `DING!`、`f568` 屏息与 `f572` +52.4 dB 爆发的 *We Wish You a Merry Christmas* 终曲。
-4. **全自动物理防穿模与构图审计** (`tools/contact_audit.py`)
-   - 720 帧全网格扫描 + 6 机位 NDC 防裁切检测：**`68 PASS / 0 FAIL / 0 WARN`**。
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://www.blender.org/"><img src="https://img.shields.io/badge/Blender-4.3%2B-Cycles%20OptiX-orange.svg" alt="Blender 4.3+ Cycles OptiX"></a>
+  <img src="https://img.shields.io/badge/Assets-100%25%20Pure--Code-brightgreen.svg" alt="100% Pure-Code Assets">
+  <img src="https://img.shields.io/badge/Projects-Parallel%20Showcase-8b5cf6.svg" alt="Parallel Project Showcase">
+  <a href="projects/red-octopus-christmas-m4/output/audit_report_red_octopus.json"><img src="https://img.shields.io/badge/MiniMax%20Contact%20Audit-68%20PASS%20%2F%200%20FAIL-brightgreen.svg" alt="MiniMax Contact Audit: 68 PASS / 0 FAIL"></a>
+</p>
 
 ---
 
-## 🚀 快速复现 / Quickstart (Blender 4.3+)
+## 📊 Projects / 作品目录
+
+**Parallel Model Showcase Table · 并行作品总览**
+每个 `projects/<project-slug>/` 都是完整、独立、可复现的短片项目；模型与工具链是作品署名，不是排行榜名次。新增任意题材、任意模型的短片，都沿用同一套目录与发布契约。
+
+| Project / 项目 | Film / 短片 | Model &amp; Creative Stack / 模型与创作栈 | Frozen Spec / 冻结规格 | Verification / 验收 | Preview / 预览 |
+|---|---|---|---|---|---|
+| **[red-octopus-christmas-m4](projects/red-octopus-christmas-m4/)** | **《圣诞小红章鱼的礼物工坊》**<br>*Preparing Christmas Gifts* | **MiniMax-M4 (MAX)** · 多代理并行纯代码制作 | **30 s · 1920×1080 · 24 fps**<br>Blender 4.3 Cycles OptiX · 48 kHz 立体声 | **68 PASS / 0 FAIL / 0 WARN**<br>物理接触 + 6 机位构图审计 | [🎬 MP4](demos/red-octopus-christmas-m4-preview.mp4) · [🖼️ QA](demos/red-octopus-christmas-m4-qa.png) |
+| **[stepfun-christmas-v2-step5](projects/stepfun-christmas-v2-step5/)** | **《抢救金勾大作战 · Christmas is Saved!》v2.4** | **Step-5 (MAX) × DeepSeek-V4.1-Flash (MAX) + StepAudio-2.5-TTS**<br>Step-5 实现 · DeepSeek 独立审计 · StepAudio 英文配音 | **30 s · 1920×1080 · 24 fps**<br>Cycles OptiX · 约 63k 顶点 · 450 束松针高定树 · 一体化流线大肥鱼骑乘 · 电影暖光泛晕 · 英文配音 + 双语字幕 | DeepSeek 独立边界审计<br>发布门禁：`summary.fail == 0` + 720 帧完整性 + 人工 QA | [🎬 MP4](demos/stepfun-christmas-v2-step5-preview.mp4) · [🖼️ QA](demos/stepfun-christmas-v2-step5-qa.png) |
+
+> 两个项目平级并列：MiniMax-M4 展示盲盒手办与礼物工坊的细腻喜剧，StepFun × DeepSeek 展示高动态救援、骑乘飞行与配音短片。它们共享复现、审计和发布标准，不共享创作源码，也不互相覆盖。
+
+---
+
+## ✨ What Makes This a Studio / 仓库亮点
+
+- **100% pure-code assets / 纯代码资产**：角色、道具、场景、材质、绑定、动画、机位、配乐与 Foley 均由项目源码生成，零外部 3D 模型与商业音频采样。
+- **Parallel project isolation / 项目彻底平级**：每个短片拥有自己的冻结契约、源码、审计报告与输出；公共能力才进入共享层。
+- **Independent audit / 独立审计**：实现与边界测试分离，先审计、后渲染；旧报告不能替代当前工程的重新验收。
+- **Reproducible by design / 可复现**：公开文档只使用相对路径、通用命令与明确的环境变量约定。
+- **Reusable craft kit / 可复用工具**：Blender 动画 Skill、共享演播室套件与脱敏扫描器共同服务后续项目。
+
+### Benchmark dimensions / 评测维度
+
+本仓库的 “benchmark” 指**可复现的动画工艺基准**，不是模型横评榜：代码资产完整性、冻结契约、几何与动作、接触与穿模、构图与运镜、灯光与合成、声音与配音、独立 QA 与发布卫生。每个项目按同一维度提交证据，不自动生成模型总分。
+
+---
+
+## 🗂️ Parallel Layout / 并行目录契约
+
+```text
+animation-test/
+├── demos/                                  # 全库统一预览入口
+│   ├── red-octopus-christmas-m4-preview.mp4
+│   ├── red-octopus-christmas-m4-qa.png
+│   ├── stepfun-christmas-v2-step5-preview.mp4
+│   └── stepfun-christmas-v2-step5-qa.png
+├── projects/
+│   ├── red-octopus-christmas-m4/            # MiniMax-M4 (MAX) 独立短片项目
+│   └── stepfun-christmas-v2-step5/          # Step-5 × DeepSeek + StepAudio 独立短片项目
+├── shared/
+│   └── blender_studio_kit/                 # 可复用 Blender 工业工具与公共契约
+├── skills/
+│   └── blender-code-animation/             # 多代理纯代码动画 Skill
+├── tools/
+│   └── repo_sanitize_check.py              # 零依赖全仓脱敏扫描器
+├── LICENSE
+└── README.md
+```
+
+**边界规则 / Boundaries**：项目专属代码留在 `projects/<slug>/`；只有跨项目复用的工具才进入 `shared/blender_studio_kit/`；`skills/` 与公共套件不承载任何单部作品状态。目录树是并行仓库的公开契约，新增项目不得改写其他项目的文件来让自己通过。
+
+---
+
+## 🚀 Quickstart / 一键复现
+
+### Prerequisites / 前置条件
+
+- **Blender 4.3+**（Cycles；NVIDIA GPU 使用 OptiX）
+- **Python 3**（MiniMax 配乐与脱敏扫描器仅用标准库）
+- **FFmpeg**（视频合成；TTS 与字幕工具另有可选依赖）
+- 所有命令均在仓库内使用**纯相对路径**；先进入对应项目目录，再执行该作品的入口。
+
+### 1 · MiniMax-M4 (MAX) —《圣诞小红章鱼的礼物工坊》
 
 ```bash
 git clone https://github.com/seteiro/animation-test.git
 cd animation-test/projects/red-octopus-christmas-m4
 
-# 1. 纯 CPU 重建完整 30 秒动画工程 (~45s)
+# 重建完整 30 秒工程
 blender -b --factory-startup -P src/build_film.py -- --hero red_octopus
 
-# 2. 运行 68 项物理接触与 6 机位取景审计 (目标: 0 FAIL)
-blender -b red_octopus_christmas_short.blend -P tools/contact_audit.py
+# 独立物理接触与 6 机位取景审计：目标 0 FAIL
+blender -b red_octopus_christmas_short.blend -P tools/contact_audit.py -- \
+  --report output/audit_report_red_octopus.json
 
-# 3. 纯 Python 标准库合成 30.000s 48kHz 立体声电影配乐
+# 纯 Python 标准库合成 30.000s / 48kHz 立体声配乐
 python3 src/make_soundtrack.py
 
-# 4. 纯 CPU 渲染 8 帧故事板快速验收
-blender -b red_octopus_christmas_short.blend -P src/render_film.py -- --mode preview-cpu --out-prefix red_octopus
+# CPU 快速故事板验收
+blender -b red_octopus_christmas_short.blend -P src/render_film.py -- \
+  --mode preview-cpu --out-prefix red_octopus
 
-# 5. NVIDIA GPU (本地 RTX / Google Colab) 渲染全片 720 帧 1080p OptiX
-blender -b red_octopus_christmas_short.blend -P output/render_colab_optix.py -- --start 1 --end 720 --outdir ./frames
+# NVIDIA GPU：渲染 720 帧 1080p OptiX
+blender -b red_octopus_christmas_short.blend -P output/render_colab_optix.py -- \
+  --start 1 --end 720 --outdir ./frames
+```
+
+### 2 · Step-5 (MAX) × DeepSeek-V4.1-Flash (MAX) + StepAudio-2.5-TTS —《抢救金勾大作战》v2.4
+
+```bash
+cd animation-test/projects/stepfun-christmas-v2-step5
+
+# 冻结契约 → 双主角/高定舞台 → 两幕动画 → 7 机位总装配
+blender -b --factory-startup -P src/build_film.py
+
+# 零外部音频依赖：30.000s / 48kHz / 16-bit PCM 立体声原创配乐 + Foley
+python3 src/make_soundtrack.py
+
+# DeepSeek 独立边界审计：fail 必须为 0
+blender -b --factory-startup -P tools/contact_audit.py -- \
+  --blend stepfun_christmas_v2_short.blend \
+  --report output/audit_report.json
+
+# CPU 故事板快速验收
+python3 src/render_film.py --mode preview-cpu
+
+# 可选联网步骤：英文配音 + 双语字幕；密钥只放环境变量，永不写入仓库
+export STEPFUN_API_KEY="replace-with-your-key"
+python3 tools/build_v24_tts_and_subs.py
+
+# NVIDIA GPU：720 帧 1080p OptiX
+blender -b stepfun_christmas_v2_short.blend -P src/render_film.py -- \
+  --backend optix --start 1 --end 720 --samples 64 --outdir ./frames
+
+# 帧完整性 → 音视频合成 → QA 拼图
+python3 tools/distributed_render_mux.py check \
+  --frames-dir frames --start 1 --end 720 --min-bytes 50000
+python3 tools/distributed_render_mux.py mux \
+  --frames-dir frames \
+  --audio output/stepfun_christmas_v24_tts_30s.wav \
+  --out output/stepfun_christmas_v2_1080p.mp4 --fps 24
+python3 tools/distributed_render_mux.py qa-sheet \
+  --frames-dir frames --out output/final_1080p_qa_sheet.png
+```
+
+未配置 `STEPFUN_API_KEY` 或跳过可选 TTS 时，把 `mux` 的 `--audio` 改为 `output/stepfun_christmas_v2_30s.wav`，即可用纯 Python 合成的 48 kHz 原声配乐完整复现。TTS 公开入口必须只从环境变量读取凭据；尚未完成移植的制作快照不要直接发布。
+
+---
+
+## ➕ How to Add a New Project / 新增动画项目规范
+
+新增项目可以是任意题材、任意模型、任意制作方法，但必须作为一个**平级短片项目**接入，而不是覆盖现有作品。
+
+1. **建立隔离目录**：创建 `projects/<project-slug>/`，只在本目录内存放 `README.md`、架构文档、`src/`、`tools/`、`output/` 等项目状态。
+2. **冻结可复现契约**：记录时长、帧率、分辨率、引擎、色彩管理、资产来源、模型与版本、复现命令和审计门禁；权威参数放入单一冻结来源。
+3. **保留实现与审计分离**：实现者不自行宣布通过；独立审计报告必须包含结构化 `pass / fail / warn / total`，`fail == 0` 才可正式渲染。
+4. **发布统一预览**：将成片预览与 QA 拼图放到 `demos/<project-slug>-preview.mp4` 与 `demos/<project-slug>-qa.png`，项目内文档使用相对路径链接。
+5. **更新作品目录**：在根 README 的 **Projects / 作品目录** 表新增一行，写清项目、短片、模型栈、冻结规格、验收与预览；新增模型自然成为新列/新项目，不改变旧项目地位。
+6. **复用而非复制公共状态**：跨项目工具进入 `shared/blender_studio_kit/`，项目专属模块留在本项目；`skills/` 只保存可复用方法，不保存某部作品的运行状态。
+7. **通过发布卫生门禁**：运行脱敏扫描、帧完整性检查与完整 MP4 人工复核；文档不得包含本机目录、节点地址、私钥、令牌或密码字面量。
+
+```text
+projects/<project-slug>/
+├── README.md                 # 项目简介、模型署名、复现与验收
+├── PROMPT.md                 # 架构、故事板、冻结契约与制作记录
+├── src/
+│   ├── film_spec.py          # 单一权威契约
+│   └── ...                   # 建模、动画、声音、渲染入口
+├── tools/                    # 独立审计、合成与 QA
+└── output/                   # 审计报告、成片与故事板
 ```
 
 ---
 
-## 🧠 安装多代理 Blender 3D 动画 Skill
+## 🧠 Reusable Blender Skill / 可复用动画 Skill
 
-把 [`skills/blender-code-animation/`](skills/blender-code-animation/) 复制到你的 Agent Skills 目录（如 `~/.agents/skills/`、`~/.claude/skills/` 或 `~/.gemini/config/skills/`），即可让多代理自动复刻这套 **契约冻结 → 角色/道具/配乐并行 → 目视门禁 → Act1/Act2 并行 → 0 FAIL 审计 → OptiX GPU 渲染** 完整流水线。
+将 [`skills/blender-code-animation/`](skills/blender-code-animation/) 复制到 Agent Skills 目录（如 `~/.agents/skills/`、`~/.claude/skills/` 或 `~/.gemini/config/skills/`），即可复用 **契约冻结 → 角色/道具/配乐并行 → 目视门禁 → 分幕动画 → 独立审计 → OptiX 渲染** 的完整工作流。跨项目公共工具约定位于 `shared/blender_studio_kit/`。
+
+---
+
+## 🛡️ Sanitization / 脱敏发布门禁
+
+```bash
+python3 tools/repo_sanitize_check.py
+```
+
+扫描器零外部依赖，遍历仓库文本文件，检测本机绝对路径、IPv4、SSH 连接信息、私钥头、API 令牌与密码字面量。命中时只打印**相对文件名、行号与类别**并隐藏命中值；全部 clean 返回 `0`，任一命中或读取失败返回 `1`。提交前必须处理所有命中，不得用忽略规则掩盖新项目中的泄露。
 
 ---
 
 ## 📄 License
 
-[MIT](LICENSE)
+[MIT](LICENSE) · 本仓库中的粉丝向短片为非官方二创概念作品；产品名、额度、模型署名与彩蛋均为剧情化致敬，不代表官方合作、功能承诺或真实额度。
