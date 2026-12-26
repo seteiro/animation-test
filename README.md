@@ -29,8 +29,9 @@
 |---|---|---|---|---|---|
 | **[red-octopus-christmas-m4](projects/red-octopus-christmas-m4/)** | **《圣诞小红章鱼的礼物工坊》**<br>*Preparing Christmas Gifts* | **MiniMax-M4 (MAX)** · 多代理并行纯代码制作 | **30 s · 1920×1080 · 24 fps**<br>Blender 4.3 Cycles OptiX · 48 kHz 立体声 | **68 PASS / 0 FAIL / 0 WARN**<br>物理接触 + 6 机位构图审计 | [🎬 MP4](demos/red-octopus-christmas-m4-preview.mp4) · [🖼️ QA](demos/red-octopus-christmas-m4-qa.png) |
 | **[stepfun-christmas-v2-step5](projects/stepfun-christmas-v2-step5/)** | **《抢救金勾大作战 · Christmas is Saved!》v2.4** | **Step-5 (MAX) × DeepSeek-V4.1-Flash (MAX) + StepAudio-2.5-TTS**<br>Step-5 实现 · DeepSeek 独立审计 · StepAudio 英文配音 | **30 s · 1920×1080 · 24 fps**<br>Cycles OptiX · 约 63k 顶点 · 450 束松针高定树 · 一体化流线大肥鱼骑乘 · 电影暖光泛晕 · 英文配音 + 双语字幕 | DeepSeek 独立边界审计<br>发布门禁：`summary.fail == 0` + 720 帧完整性 + 人工 QA | [🎬 MP4](demos/stepfun-christmas-v2-step5-preview.mp4) · [🖼️ QA](demos/stepfun-christmas-v2-step5-qa.png) |
+| **[dune-arrakis-v3-astra](projects/dune-arrakis-v3-astra/)** | **《沙丘 · 厄拉科斯：沙虫觉醒》V3**<br>*Arrakis · Shai-Hulud Rising* | **Astra (MAX)** · 多代理工程 + NVIDIA Newton 1.9 Implicit MPM + OpenVDB + Poly Haven CC0 2K 真实扫描沙地 | **48 s · 1920×804 (2.39:1) · 24 fps**<br>Blender 4.3/4.5 Cycles OptiX (96 SPP) · 15 镜 14 刀 · 1,440 活体蠕动晶牙 · 225k 360° 沙瀑 · 4 组 VDB · 48 kHz 原创配乐与 Foley | `--verify` 几何/碰撞断言 + `qa_motion_v3.py --master`（`1,152` 帧 · `0` 冻结窗口）+ 6 镜 1:1 原图终审 | [🎬 MP4](demos/dune-arrakis-v3-astra-preview.mp4) · [🖼️ QA](demos/dune-arrakis-v3-astra-qa.png) |
 
-> 两个项目平级并列：MiniMax-M4 展示盲盒手办与礼物工坊的细腻喜剧，StepFun × DeepSeek 展示高动态救援、骑乘飞行与配音短片。它们共享复现、审计和发布标准，不共享创作源码，也不互相覆盖。
+> 三个项目平级并列：MiniMax-M4 展示盲盒手办与礼物工坊的细腻喜剧，StepFun × DeepSeek 展示高动态救援、骑乘飞行与配音短片，Astra (MAX) 展示 2.39:1 科幻大场面、NVIDIA Newton 隐式 MPM 沙粒物理与活体巨兽吞噬。它们共享复现、审计和发布标准，不共享创作源码，也不互相覆盖。
 
 ---
 
@@ -53,11 +54,14 @@
 ```text
 animation-test/
 ├── demos/                                  # 全库统一预览入口
+│   ├── dune-arrakis-v3-astra-preview.mp4
+│   ├── dune-arrakis-v3-astra-qa.png
 │   ├── red-octopus-christmas-m4-preview.mp4
 │   ├── red-octopus-christmas-m4-qa.png
 │   ├── stepfun-christmas-v2-step5-preview.mp4
 │   └── stepfun-christmas-v2-step5-qa.png
 ├── projects/
+│   ├── dune-arrakis-v3-astra/              # Astra (MAX) 科幻大场面 + Newton MPM 独立短片项目
 │   ├── red-octopus-christmas-m4/            # MiniMax-M4 (MAX) 独立短片项目
 │   └── stepfun-christmas-v2-step5/          # Step-5 × DeepSeek + StepAudio 独立短片项目
 ├── shared/
@@ -147,6 +151,44 @@ python3 tools/distributed_render_mux.py qa-sheet \
 ```
 
 未配置 `STEPFUN_API_KEY` 或跳过可选 TTS 时，把 `mux` 的 `--audio` 改为 `output/stepfun_christmas_v2_30s.wav`，即可用纯 Python 合成的 48 kHz 原声配乐完整复现。TTS 公开入口必须只从环境变量读取凭据；尚未完成移植的制作快照不要直接发布。
+
+### 3 · Astra (MAX) —《沙丘 · 厄拉科斯：沙虫觉醒》V3
+
+```bash
+cd animation-test/projects/dune-arrakis-v3-astra
+
+# 1. 构建英雄资产库 + 合成 48.000s / 48kHz 原创配乐与 Foley
+blender -b --factory-startup --python-exit-code 1 -P src/build_dune_assets_v2.py -- \
+  --out-blend ./assets/dune_assets_v2.blend
+python3 src/make_dune_audio_48s.py
+
+# 2. 装配 15 镜 V3 工程并运行几何/碰撞复检（需先在 ./assets/textures 放置 Poly Haven CC0 沙地贴图）
+blender -b --factory-startup --python-exit-code 1 -P src/build_dune_48s_v3.py -- \
+  --work-dir . --assets-blend ./assets/dune_assets_v2.blend \
+  --tex-dir ./assets/textures --rigid-cache ./rigid_cache_v3.json \
+  --out-blend ./dune_arrakis_48s_v3.blend
+blender -b ./dune_arrakis_48s_v3.blend --factory-startup --python-exit-code 1 \
+  -P src/build_dune_48s_v3.py -- --verify
+
+# 3. 烘焙 6 域沙粒（NVIDIA Newton CUDA Implicit MPM）+ 4 组 OpenVDB 风沙雾
+for dom in macro_bounce tread_rooster deck_flood_mpm tooth_bite_mpm maw_waterfalls aftermath_sand; do
+  python3 -u src/sim_newton_sand_v3.py --domain "$dom" --backend auto \
+    --rigid-cache ./rigid_cache_v3.json --out-dir ./sand_cache
+done
+for cache in dust_collar_v3 jet_dust_v3 throat_blowback_v3 impact_wall_v3; do
+  blender -b --factory-startup --python-exit-code 1 -P src/bake_dust_vdbs_v3.py -- \
+    --cache "$cache" --out-dir ./vdb_cache
+done
+
+# 4. OptiX GPU 渲染 1,152 帧（2.39:1 / 96 SPP Adaptive）+ 防冻结 QA
+blender -b ./dune_arrakis_48s_v3.blend --factory-startup --python-exit-code 1 \
+  -P src/render_worker_optix_parallel.py -- \
+  --work-dir . --shots "S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11,S12,S13,S14,S15" \
+  --out-dir ./frames --samples 96 --adaptive 0.01 --min-samples 24 --threads 8
+
+python3 tools/qa_motion_v3.py ./output/dune_arrakis_48s_v3_final.mp4 \
+  --master --out-dir ./output/master_qa
+```
 
 ---
 
