@@ -30,8 +30,9 @@
 | **[red-octopus-christmas-m4](projects/red-octopus-christmas-m4/)** | **《圣诞小红章鱼的礼物工坊》**<br>*Preparing Christmas Gifts* | **MiniMax-M4 (MAX)** · 多代理并行纯代码制作 | **30 s · 1920×1080 · 24 fps**<br>Blender 4.3 Cycles OptiX · 48 kHz 立体声 | **68 PASS / 0 FAIL / 0 WARN**<br>物理接触 + 6 机位构图审计 | [🎬 MP4](demos/red-octopus-christmas-m4-preview.mp4) · [🖼️ QA](demos/red-octopus-christmas-m4-qa.png) |
 | **[stepfun-christmas-v2-step5](projects/stepfun-christmas-v2-step5/)** | **《抢救金勾大作战 · Christmas is Saved!》v2.4** | **Step-5 (MAX) × DeepSeek-V4.1-Flash (MAX) + StepAudio-2.5-TTS**<br>Step-5 实现 · DeepSeek 独立审计 · StepAudio 英文配音 | **30 s · 1920×1080 · 24 fps**<br>Cycles OptiX · 约 63k 顶点 · 450 束松针高定树 · 一体化流线大肥鱼骑乘 · 电影暖光泛晕 · 英文配音 + 双语字幕 | DeepSeek 独立边界审计<br>发布门禁：`summary.fail == 0` + 720 帧完整性 + 人工 QA | [🎬 MP4](demos/stepfun-christmas-v2-step5-preview.mp4) · [🖼️ QA](demos/stepfun-christmas-v2-step5-qa.png) |
 | **[dune-arrakis-v3-astra](projects/dune-arrakis-v3-astra/)** | **《沙丘 · 厄拉科斯：沙虫觉醒》V3**<br>*Arrakis · Shai-Hulud Rising* | **Astra (MAX)** · 多代理工程 + NVIDIA Newton 1.9 Implicit MPM + OpenVDB + Poly Haven CC0 2K 真实扫描沙地 | **48 s · 1920×804 (2.39:1) · 24 fps**<br>Blender 4.3/4.5 Cycles OptiX (96 SPP) · 15 镜 14 刀 · 1,440 活体蠕动晶牙 · 225k 360° 沙瀑 · 4 组 VDB · 48 kHz 原创配乐与 Foley | `--verify` 几何/碰撞断言 + `qa_motion_v3.py --master`（`1,152` 帧 · `0` 冻结窗口）+ 6 镜 1:1 原图终审 | [🎬 MP4](demos/dune-arrakis-v3-astra-preview.mp4) · [🖼️ QA](demos/dune-arrakis-v3-astra-qa.png) |
+| **[xmas-pelican-pcb-comedy-m4](projects/xmas-pelican-pcb-comedy-m4/)** | **《鹈鹕被液压机按成圣诞 PCB》**<br>*Xmas Pelican PCB Comedy* | **MiniMax-M4 (MAX)** · 多代理并行纯代码 + 真实双层 PCB `xmas_pelican.glb` 硬切 + 84 BPM 慵懒圣诞爵士与方案 C 震天轰隆隆 | **30 s · 1920×1080 · 30 fps**<br>Blender 4.3 Cycles OptiX (48 SPP) · 蓬松白羽圣诞帽鹈鹕 & 镀铬单车 · 液压压板砸扁硬切真 PCB · 6 颗真焊盘 LED 点亮 · 双波 C0 整屏剧震 · 零文字叠加 | **48 PASS / 0 FAIL**<br>50 项物理接触 + 真 PCB/LED 对齐审计 + 6 关键帧原图终审 + MP4 四频段响度验证 | [🎬 MP4](demos/xmas-pelican-pcb-comedy-m4-preview.mp4) · [🖼️ QA](demos/xmas-pelican-pcb-comedy-m4-qa.png) |
 
-> 三个项目平级并列：MiniMax-M4 展示盲盒手办与礼物工坊的细腻喜剧，StepFun × DeepSeek 展示高动态救援、骑乘飞行与配音短片，Astra (MAX) 展示 2.39:1 科幻大场面、NVIDIA Newton 隐式 MPM 沙粒物理与活体巨兽吞噬。它们共享复现、审计和发布标准，不共享创作源码，也不互相覆盖。
+> 四个项目平级并列：MiniMax-M4 展示盲盒手办礼物工坊与「3D 角色硬切真实硬件 PCB」喜剧，StepFun × DeepSeek 展示高动态救援、骑乘飞行与配音短片，Astra (MAX) 展示 2.39:1 科幻大场面、NVIDIA Newton 隐式 MPM 沙粒物理与活体巨兽吞噬。它们共享复现、审计和发布标准，不共享创作源码，也不互相覆盖。
 
 ---
 
@@ -59,11 +60,14 @@ animation-test/
 │   ├── red-octopus-christmas-m4-preview.mp4
 │   ├── red-octopus-christmas-m4-qa.png
 │   ├── stepfun-christmas-v2-step5-preview.mp4
-│   └── stepfun-christmas-v2-step5-qa.png
+│   ├── stepfun-christmas-v2-step5-qa.png
+│   ├── xmas-pelican-pcb-comedy-m4-preview.mp4
+│   └── xmas-pelican-pcb-comedy-m4-qa.png
 ├── projects/
 │   ├── dune-arrakis-v3-astra/              # Astra (MAX) 科幻大场面 + Newton MPM 独立短片项目
 │   ├── red-octopus-christmas-m4/            # MiniMax-M4 (MAX) 独立短片项目
-│   └── stepfun-christmas-v2-step5/          # Step-5 × DeepSeek + StepAudio 独立短片项目
+│   ├── stepfun-christmas-v2-step5/          # Step-5 × DeepSeek + StepAudio 独立短片项目
+│   └── xmas-pelican-pcb-comedy-m4/          # MiniMax-M4 (MAX) 真实 PCB 硬切喜剧独立短片项目
 ├── shared/
 │   └── blender_studio_kit/                 # 可复用 Blender 工业工具与公共契约
 ├── skills/
@@ -188,6 +192,28 @@ blender -b ./dune_arrakis_48s_v3.blend --factory-startup --python-exit-code 1 \
 
 python3 tools/qa_motion_v3.py ./output/dune_arrakis_48s_v3_final.mp4 \
   --master --out-dir ./output/master_qa
+```
+
+### 4 · MiniMax-M4 (MAX) —《鹈鹕被液压机按成圣诞 PCB》
+
+```bash
+cd animation-test/projects/xmas-pelican-pcb-comedy-m4
+
+# 1. 构建 900 帧工程（真实导入 assets/xmas_pelican.glb）并跑 50 项纯 CPU 审计（0 FAIL）
+blender -b --factory-startup -P src/build_film.py
+blender -b --factory-startup -P tools/contact_audit.py -- \
+  --blend xmas_pelican_m4.blend --report output/audit_report.json
+
+# 2. 合成 30.000s / 48kHz 84 BPM 慵懒圣诞爵士 + 方案 C 震撼轰隆隆音轨
+python3 src/make_soundtrack_cozy_jazz.py
+
+# 3. NVIDIA GPU OptiX 渲染 6 关键帧与 900 帧全片，最后施加双波震动合音
+blender -b xmas_pelican_m4.blend --factory-startup --python-exit-code 1 \
+  -P src/render_5070ti_optix.py -- --mode keyframes --outdir ./keyframes --samples 48 --device OPTIX
+blender -b xmas_pelican_m4.blend --factory-startup --python-exit-code 1 \
+  -P src/render_5070ti_optix.py -- --mode full --start 1 --end 900 --outdir ./frames --samples 48 --device OPTIX \
+  --mp4 ./output/xmas_pelican_m4_silent.mp4
+python3 src/mux_cozy_jazz_m4.py
 ```
 
 ---

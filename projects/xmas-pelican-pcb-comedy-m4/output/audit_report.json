@@ -1,0 +1,2308 @@
+{
+  "tool": "contact_audit.py",
+  "version": "1.0.0",
+  "generated_at": "2026-12-26T13:26:35",
+  "elapsed_seconds": 32.886,
+  "environment": {
+    "blender_version": "4.3.2",
+    "python": "3.11.9",
+    "blend": "./xmas_pelican_m4.blend",
+    "scene": "M4_Film",
+    "objects": 422,
+    "scan_frames": 900,
+    "scan_step": 1,
+    "scan_seconds": 31.436,
+    "safe_ndc": [
+      0.03,
+      0.97
+    ]
+  },
+  "thresholds": {
+    "pcb_min_meshes": 25,
+    "pcb_size_tol": 0.003,
+    "wheel_z_lo": -0.004,
+    "wheel_z_hi": 0.006,
+    "wheelie_front_lift": 0.015,
+    "press_hover_lo": 0.14,
+    "press_hover_hi": 0.22,
+    "press_slam_lo": -0.003,
+    "press_slam_hi": 0.003,
+    "bounce_air_min": 0.001,
+    "bounce_floor_min": -0.0005,
+    "bounce_min_count": 6,
+    "pcb_z_lo": -0.003,
+    "pcb_z_hi": 0.003,
+    "press_exit_min": 0.3,
+    "pcb_drift_tol": 0.0002,
+    "led_align_tol": 0.002,
+    "led_off_eps": 0.0001,
+    "led_light_off_eps": 1e-06,
+    "led_blink_amp": 0.3,
+    "led_blink_peak": 0.5,
+    "led_blink_min_transitions": 2,
+    "steady_min": 0.5,
+    "steady_range": 0.35,
+    "lit_min": 0.05,
+    "usbc_tol": 0.005,
+    "ldr_tol": 0.004,
+    "cap_floor_min": -0.0005,
+    "cap_seat_above": 0.0015,
+    "ndc_lo": 0.03,
+    "ndc_hi": 0.97
+  },
+  "summary": {
+    "total": 50,
+    "pass": 48,
+    "fail": 0,
+    "warn": 2,
+    "skip": 0
+  },
+  "exit_code": 0,
+  "checks": [
+    {
+      "id": "C0-01",
+      "category": "C0 前置",
+      "title": "blend 文件可打开且场景存在",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "bpy 可用、--blend（或当前已打开文件 / film_spec.BLEND_PATH）成功载入",
+      "measured": {
+        "blend": "./xmas_pelican_m4.blend",
+        "scene": "M4_Film",
+        "objects": 422,
+        "frame": 1
+      },
+      "detail": "blend 已载入"
+    },
+    {
+      "id": "C0-02",
+      "category": "C0 前置",
+      "title": "film_spec.py 契约成功加载",
+      "level": "WARN",
+      "status": "PASS",
+      "expected": "从 ../src/film_spec.py 读取 PCB_COMPONENTS_WORLD / QA_KEYFRAMES 等；失败则回退内置常量",
+      "measured": {
+        "source": "./src/film_spec.py"
+      },
+      "detail": "film_spec 契约已加载"
+    },
+    {
+      "id": "C0-03",
+      "category": "C0 前置",
+      "title": "components_manifest.json 成功加载",
+      "level": "WARN",
+      "status": "PASS",
+      "expected": "读取 build/components_manifest.json 的 ref / side / x_mm / y_mm / thickness_mm",
+      "measured": {
+        "path": "./assets/components_manifest.json",
+        "components": 23
+      },
+      "detail": "components_manifest.json 已加载"
+    },
+    {
+      "id": "C1-01",
+      "category": "C1 资产/零文字",
+      "title": "全场景 FONT 文字对象数量严格 == 0",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "bpy.data.objects 中 type == 'FONT' 的对象数 == 0（零字幕 / 零文字叠加红线）",
+      "measured": {
+        "font_objects": 0
+      },
+      "detail": "全场景零 FONT 文字对象"
+    },
+    {
+      "id": "C1-02",
+      "category": "C1 资产/零文字",
+      "title": "零文字补充：VSE 文本条 == 0 且渲染戳记关闭",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "sequencer 无 TEXT strip；scene.render.use_stamp == False；无 FONT 类型 Curve 数据块",
+      "measured": {
+        "vse_text_strips": [],
+        "font_curve_datablocks": [],
+        "render_use_stamp": false
+      },
+      "detail": "无 VSE 文本条 / 无 FONT 曲线数据块 / 渲染戳记关闭"
+    },
+    {
+      "id": "C1-03",
+      "category": "C1 资产/零文字",
+      "title": "零 Python Driver",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "全部 ID（含 object / data / material node_tree / world / scene / shape_key / node_group）animation_data.drivers 总数 == 0",
+      "measured": {
+        "drivers_total": 0,
+        "scripted": 0
+      },
+      "detail": "零 Driver（含全部节点树）"
+    },
+    {
+      "id": "C1-04",
+      "category": "C1 资产/零文字",
+      "title": "零 NaN / Inf 顶点（含形态键 + 关键帧帧上 evaluated 抽查）",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "所有 mesh 顶点坐标与 shape key 坐标均为有限值；QA 帧 evaluated 网格亦无 NaN",
+      "measured": {
+        "mesh_vertices_checked": 186123,
+        "nan_meshes": 0,
+        "evaluated_frames": [
+          90,
+          260,
+          370,
+          540,
+          740,
+          860
+        ],
+        "evaluated_objects": 53,
+        "evaluated_nan": []
+      },
+      "detail": "全部 186123 个顶点坐标为有限值"
+    },
+    {
+      "id": "C1-05",
+      "category": "C1 资产/零文字",
+      "title": "零 NaN / Inf 关键帧",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "所有 action 的 fcurve keyframe co / handle_left / handle_right 均为有限值",
+      "measured": {
+        "keyframes_checked": 43756,
+        "nan_fcurves": 0
+      },
+      "detail": "全部 43756 个关键帧为有限值"
+    },
+    {
+      "id": "C1-06",
+      "category": "C1 资产/零文字",
+      "title": "真实 xmas_pelican.glb 已导入（RealPCB_Root 存在）",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "存在 RealPCB_Root 空物体且其下挂有真实导入网格",
+      "measured": {
+        "pcb_root": "RealPCB_Root",
+        "type": "EMPTY",
+        "children": 63
+      },
+      "detail": "RealPCB_Root 存在"
+    },
+    {
+      "id": "C1-07",
+      "category": "C1 资产/零文字",
+      "title": "RealPCB_Root 子网格数 >= 25",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "真实导入（排除 FX_/LED_ 本地新建物）的后代 MESH 数量 >= 25",
+      "measured": {
+        "mesh_count": 31
+      },
+      "detail": "真实 PCB 子网格数 31 >= 25"
+    },
+    {
+      "id": "C1-08",
+      "category": "C1 资产/零文字",
+      "title": "真实 PCB 尺寸与 0.1315 × 0.1081 m 误差 < 3 mm",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "|ΔX| < 0.003 且 |ΔY| < 0.003（对照 film_spec.PCB_SIZE_M）",
+      "measured": {
+        "frame": 540,
+        "bbox_min": [
+          -0.065764,
+          -0.054047,
+          5e-06
+        ],
+        "bbox_max": [
+          0.065764,
+          0.054048,
+          0.016545
+        ],
+        "size_m": [
+          0.131528,
+          0.108095,
+          0.01654
+        ],
+        "expected_m": [
+          0.131528,
+          0.108095,
+          0.01654
+        ],
+        "err_x_mm": 0.0004,
+        "err_y_mm": 0.0005,
+        "err_z_mm": 0.0
+      },
+      "detail": "尺寸误差 X=0.000mm Y=0.000mm < 3mm"
+    },
+    {
+      "id": "C1-09",
+      "category": "C1 资产/零文字",
+      "title": "真实 PCB 正面朝 +Z 未翻面",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "无镜像（det > 0）+ Root Z 轴朝上 + manifest F.Cu 元件主体在板顶之上 / B.Cu 元件在板底之下",
+      "measured": {
+        "frame": 540,
+        "board_bottom_z": 0.00335,
+        "board_top_z": 0.00495,
+        "matrix_determinants": {
+          "min": 1.0,
+          "max": 1.0,
+          "count": 64
+        },
+        "no_mirror": true,
+        "root_z_axis_up": true,
+        "fcu_checked": 7,
+        "fcu_ok": true,
+        "bcu_checked": 3,
+        "bcu_ok": true,
+        "components": {
+          "LDR1": {
+            "side": "F.Cu",
+            "z_min": 0.001945,
+            "z_max": 0.008945,
+            "z_center": 0.005445,
+            "fcu_ok": true
+          },
+          "D1": {
+            "side": "F.Cu",
+            "z_min": 0.002445,
+            "z_max": 0.016545,
+            "z_center": 0.009495,
+            "fcu_ok": true
+          },
+          "D2": {
+            "side": "F.Cu",
+            "z_min": 0.002445,
+            "z_max": 0.016545,
+            "z_center": 0.009495,
+            "fcu_ok": true
+          },
+          "D3": {
+            "side": "F.Cu",
+            "z_min": 0.004945,
+            "z_max": 0.006045,
+            "z_center": 0.005495,
+            "fcu_ok": true
+          },
+          "D4": {
+            "side": "F.Cu",
+            "z_min": 0.004945,
+            "z_max": 0.006045,
+            "z_center": 0.005495,
+            "fcu_ok": true
+          },
+          "D5": {
+            "side": "F.Cu",
+            "z_min": 0.004945,
+            "z_max": 0.006045,
+            "z_center": 0.005495,
+            "fcu_ok": true
+          },
+          "D6": {
+            "side": "F.Cu",
+            "z_min": 0.004945,
+            "z_max": 0.006045,
+            "z_center": 0.005495,
+            "fcu_ok": true
+          },
+          "J1": {
+            "side": "B.Cu",
+            "z_min": 5e-06,
+            "z_max": 0.004265,
+            "z_center": 0.002135
+          },
+          "R1": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304,
+            "bcu_ok": true
+          },
+          "R2": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304,
+            "bcu_ok": true
+          },
+          "C1": {
+            "side": "B.Cu",
+            "z_min": 0.002015,
+            "z_max": 0.003265,
+            "z_center": 0.00264,
+            "bcu_ok": true
+          },
+          "U1": {
+            "side": "B.Cu",
+            "z_min": 0.001515,
+            "z_max": 0.003265,
+            "z_center": 0.00239
+          },
+          "Q1": {
+            "side": "B.Cu",
+            "z_min": 0.002065,
+            "z_max": 0.003265,
+            "z_center": 0.002665
+          },
+          "C2": {
+            "side": "B.Cu",
+            "z_min": 0.002015,
+            "z_max": 0.003265,
+            "z_center": 0.00264
+          },
+          "R3": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304
+          },
+          "R4": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304
+          },
+          "C3": {
+            "side": "B.Cu",
+            "z_min": 0.002015,
+            "z_max": 0.003265,
+            "z_center": 0.00264
+          },
+          "R5": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304
+          },
+          "R6": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304
+          },
+          "R7": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304
+          },
+          "R8": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304
+          },
+          "R9": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304
+          },
+          "R10": {
+            "side": "B.Cu",
+            "z_min": 0.002815,
+            "z_max": 0.003265,
+            "z_center": 0.00304
+          }
+        }
+      },
+      "detail": "正面朝 +Z：det>0、Root Z 轴朝上、F.Cu 元件在板顶之上（7 颗）、B.Cu 元件在板底之下（3 颗）"
+    },
+    {
+      "id": "C1-10",
+      "category": "C1 资产/零文字",
+      "title": "渲染契约 1920×1080 / 30 fps / 帧 1..900",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "resolution 1920×1080@100%，fps 30，frame_start 1，frame_end 900",
+      "measured": {
+        "resolution": [
+          1920,
+          1080
+        ],
+        "resolution_percentage": 100,
+        "fps": 30.0,
+        "frame_start": 1,
+        "frame_end": 900,
+        "engine": "CYCLES"
+      },
+      "detail": "渲染契约一致"
+    },
+    {
+      "id": "C2-01",
+      "category": "C2 接地/Wheelie",
+      "title": "f1..f68 后轮轮胎底面贴桌",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "Z ∈ [-0.004, +0.006] m（零穿桌零浮空）",
+      "measured": {
+        "frames_checked": 68,
+        "frames_missing": [],
+        "min": {
+          "frame": 1,
+          "z": 0.0
+        },
+        "max": {
+          "frame": 22,
+          "z": 2.3e-05
+        },
+        "violations": 0,
+        "violation_sample": [],
+        "lo": -0.004,
+        "hi": 0.006,
+        "wheel_mesh": "Bike_Wheel_Rear",
+        "method": "name"
+      },
+      "detail": "后轮 底面 Z ∈ [-0.0040, 0.0060] 全程合规（min=0.0000@f1, max=0.0000@f22）"
+    },
+    {
+      "id": "C2-02",
+      "category": "C2 接地/Wheelie",
+      "title": "f1..f68 前轮轮胎底面贴桌",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "Z ∈ [-0.004, +0.006] m",
+      "measured": {
+        "frames_checked": 68,
+        "frames_missing": [],
+        "min": {
+          "frame": 7,
+          "z": -0.0
+        },
+        "max": {
+          "frame": 22,
+          "z": 2.3e-05
+        },
+        "violations": 0,
+        "violation_sample": [],
+        "lo": -0.004,
+        "hi": 0.006,
+        "wheel_mesh": "Bike_Wheel_Front",
+        "method": "name"
+      },
+      "detail": "前轮 底面 Z ∈ [-0.0040, 0.0060] 全程合规（min=-0.0000@f7, max=0.0000@f22）"
+    },
+    {
+      "id": "C2-03",
+      "category": "C2 接地/Wheelie",
+      "title": "f125..f345 后轮轮胎底面贴桌",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "Z ∈ [-0.004, +0.006] m",
+      "measured": {
+        "frames_checked": 221,
+        "frames_missing": [],
+        "min": {
+          "frame": 210,
+          "z": 0.0
+        },
+        "max": {
+          "frame": 190,
+          "z": 2.4e-05
+        },
+        "violations": 0,
+        "violation_sample": [],
+        "lo": -0.004,
+        "hi": 0.006,
+        "wheel_mesh": "Bike_Wheel_Rear",
+        "method": "name"
+      },
+      "detail": "后轮 底面 Z ∈ [-0.0040, 0.0060] 全程合规（min=0.0000@f210, max=0.0000@f190）"
+    },
+    {
+      "id": "C2-04",
+      "category": "C2 接地/Wheelie",
+      "title": "f125..f345 前轮轮胎底面贴桌",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "Z ∈ [-0.004, +0.006] m",
+      "measured": {
+        "frames_checked": 221,
+        "frames_missing": [],
+        "min": {
+          "frame": 209,
+          "z": 0.0
+        },
+        "max": {
+          "frame": 190,
+          "z": 2.4e-05
+        },
+        "violations": 0,
+        "violation_sample": [],
+        "lo": -0.004,
+        "hi": 0.006,
+        "wheel_mesh": "Bike_Wheel_Front",
+        "method": "name"
+      },
+      "detail": "前轮 底面 Z ∈ [-0.0040, 0.0060] 全程合规（min=0.0000@f209, max=0.0000@f190）"
+    },
+    {
+      "id": "C2-05",
+      "category": "C2 接地/Wheelie",
+      "title": "f90（wheelie 峰值）后轮仍贴桌",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "后轮底面 Z ∈ [-0.004, +0.006] m",
+      "measured": {
+        "frame": 90,
+        "rear_z": 0.0
+      },
+      "detail": "f90 后轮贴桌 Z=0.0000"
+    },
+    {
+      "id": "C2-06",
+      "category": "C2 接地/Wheelie",
+      "title": "f90（wheelie 峰值）前轮明显离地",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "前轮底面 Z >= 0.015 m",
+      "measured": {
+        "frame": 90,
+        "front_z": 0.031016,
+        "lift_vs_rear": 0.031016
+      },
+      "detail": "f90 前轮离地 Z=0.0310 >= 0.015"
+    },
+    {
+      "id": "C2-07",
+      "category": "C2 接地/Wheelie",
+      "title": "Acts 1–2 鹈鹕 + 单车整体零穿桌（抽样）",
+      "level": "WARN",
+      "status": "PASS",
+      "expected": "hero 全部网格 min_z >= -0.004 m",
+      "measured": {
+        "samples": 35,
+        "min": {
+          "frame": 1,
+          "z": 0.0
+        },
+        "limit": -0.004
+      },
+      "detail": "hero 整体最低点 Z=0.0000@f1（零穿桌）"
+    },
+    {
+      "id": "C3-01",
+      "category": "C3 猛砸/硬切",
+      "title": "f260 压板悬停于画面上方",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "压板底面 z ∈ [0.14, 0.22] m",
+      "measured": {
+        "frame": 260,
+        "press_bottom_z": 0.1765
+      },
+      "detail": "f260 压板悬停 Z=0.1765 ∈ [0.14, 0.22]"
+    },
+    {
+      "id": "C3-02",
+      "category": "C3 猛砸/硬切",
+      "title": "f350..f450 压板底面严丝合缝贴桌",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "压板底面 z ∈ [-0.003, +0.003] m（逐帧）",
+      "measured": {
+        "frames_checked": 101,
+        "frames_missing": [],
+        "min": {
+          "frame": 350,
+          "z": 0.0
+        },
+        "max": {
+          "frame": 351,
+          "z": 0.001
+        },
+        "violations": 0,
+        "violation_sample": [],
+        "lo": -0.003,
+        "hi": 0.003
+      },
+      "detail": "压板底面全程贴桌（min=0.0000@f350, max=0.0010@f351）"
+    },
+    {
+      "id": "C3-03",
+      "category": "C3 猛砸/硬切",
+      "title": "f350 鹈鹕仍可见或恰在 f350/f351 切换",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "f350 可见；或 f349 可见且 f351 已隐藏（硬切零穿帮）",
+      "measured": {
+        "f349_visible": true,
+        "f350_visible": true,
+        "f351_visible": false
+      },
+      "detail": "f350 鹈鹕仍可见"
+    },
+    {
+      "id": "C3-04",
+      "category": "C3 猛砸/硬切",
+      "title": "f351..f900 鹈鹕严格隐藏",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "全部 hero 网格 hide_render == True 且 hide_viewport == True（逐帧）",
+      "measured": {
+        "frames_checked": 550,
+        "hero_leak_frames": [],
+        "hero_leak_count": 0,
+        "hero_meshes": 12
+      },
+      "detail": "f351..f900 鹈鹕 12 个网格逐帧严格隐藏"
+    },
+    {
+      "id": "C3-05",
+      "category": "C3 猛砸/硬切",
+      "title": "f351..f900 真实 PCB 严格显示",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "全部真实 PCB 网格 + LED 特效网格 hide_render == False 且 hide_viewport == False（逐帧）",
+      "measured": {
+        "frames_checked": 550,
+        "pcb_hidden_frames": [],
+        "pcb_hidden_count": 0,
+        "pcb_meshes": 32
+      },
+      "detail": "f351..f900 真实 PCB 32 个网格逐帧严格显示"
+    },
+    {
+      "id": "C3-06",
+      "category": "C3 猛砸/硬切",
+      "title": "显隐通道 CONSTANT 插值（防布尔插值泄漏）",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "hero 与 PCB 的 hide_render / hide_viewport fcurve 所有关键帧 interpolation == 'CONSTANT'",
+      "measured": {
+        "hide_fcurves_checked": 88,
+        "non_constant": [],
+        "count": 0
+      },
+      "detail": "88 条显隐 fcurve 全部 CONSTANT 插值"
+    },
+    {
+      "id": "C3-07",
+      "category": "C3 猛砸/硬切",
+      "title": "f370 至少 6 颗贴片电阻 / 焊锡珠处于桌面上方弹跳态",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "FX_BounceSMD_* / FX_BounceSolder_* 中世界 min_z >= 0.001 m 的数量 >= 6",
+      "measured": {
+        "frame": 370,
+        "total": 18,
+        "airborne": 18,
+        "airborne_names": [
+          "FX_BounceSMD_00",
+          "FX_BounceSMD_01",
+          "FX_BounceSMD_02",
+          "FX_BounceSMD_03",
+          "FX_BounceSMD_04",
+          "FX_BounceSMD_05",
+          "FX_BounceSMD_06",
+          "FX_BounceSMD_07",
+          "FX_BounceSMD_08",
+          "FX_BounceSMD_09",
+          "FX_BounceSolder_00",
+          "FX_BounceSolder_01",
+          "FX_BounceSolder_02",
+          "FX_BounceSolder_03",
+          "FX_BounceSolder_04",
+          "FX_BounceSolder_05",
+          "FX_BounceSolder_06",
+          "FX_BounceSolder_07"
+        ],
+        "z_mm": {
+          "FX_BounceSMD_00": 13.344,
+          "FX_BounceSMD_01": 17.401,
+          "FX_BounceSMD_02": 16.825,
+          "FX_BounceSMD_03": 18.653,
+          "FX_BounceSMD_04": 16.254,
+          "FX_BounceSMD_05": 18.964,
+          "FX_BounceSMD_06": 17.533,
+          "FX_BounceSMD_07": 16.855,
+          "FX_BounceSMD_08": 15.29,
+          "FX_BounceSMD_09": 16.291,
+          "FX_BounceSolder_00": 16.884,
+          "FX_BounceSolder_01": 15.765,
+          "FX_BounceSolder_02": 15.87,
+          "FX_BounceSolder_03": 17.058,
+          "FX_BounceSolder_04": 15.984,
+          "FX_BounceSolder_05": 17.769,
+          "FX_BounceSolder_06": 16.656,
+          "FX_BounceSolder_07": 7.512
+        },
+        "min_air_z": 0.001
+      },
+      "detail": "f370 有 18 颗弹跳件处于桌面上方（>= 6）"
+    },
+    {
+      "id": "C3-08",
+      "category": "C3 猛砸/硬切",
+      "title": "f350..f450 全部弹跳件零穿桌",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "所有 FX_BounceSMD_* / FX_BounceSolder_* 世界 min_z >= -0.0005 m",
+      "measured": {
+        "frames_checked": 101,
+        "floor_min": -0.0005,
+        "worst": {
+          "frame": 379,
+          "name": "FX_BounceSolder_05",
+          "z": -0.000376
+        },
+        "violations": 0,
+        "violation_sample": []
+      },
+      "detail": "全部弹跳件零穿桌（最低 Z=-0.00038）"
+    },
+    {
+      "id": "C4-01",
+      "category": "C4 PCB 贴桌",
+      "title": "f515/540/660/740/860 真实 PCB 整体底面严格贴桌",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "PCB 整体 min_z ∈ [-0.003, +0.003] m",
+      "measured": {
+        "frames": [
+          {
+            "frame": 515,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          },
+          {
+            "frame": 540,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          },
+          {
+            "frame": 660,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          },
+          {
+            "frame": 740,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          },
+          {
+            "frame": 860,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          }
+        ],
+        "z_range": [
+          -0.003,
+          0.003
+        ]
+      },
+      "detail": "5 帧 PCB 底面全部贴桌（min_z=f515:0.00001, f540:0.00001, f660:0.00001, f740:0.00001, f860:0.00001）"
+    },
+    {
+      "id": "C4-02",
+      "category": "C4 PCB 贴桌",
+      "title": "f515/540/660/740/860 压板完全退出",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "压板底面 z >= 0.30 m",
+      "measured": {
+        "frames": [
+          {
+            "frame": 515,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          },
+          {
+            "frame": 540,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          },
+          {
+            "frame": 660,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          },
+          {
+            "frame": 740,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          },
+          {
+            "frame": 860,
+            "pcb_min_z": 5e-06,
+            "pcb_bbox_min": [
+              -0.065764,
+              -0.054047,
+              5e-06
+            ],
+            "pcb_bbox_max": [
+              0.065764,
+              0.054048,
+              0.016545
+            ],
+            "press_bottom_z": 0.34
+          }
+        ],
+        "press_min": 0.3
+      },
+      "detail": "5 帧压板全部退出（z >= 0.30）"
+    },
+    {
+      "id": "C4-03",
+      "category": "C4 PCB 贴桌",
+      "title": "真实 PCB 零漂移",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "上述 5 帧 PCB 世界包围盒 6 个面极差 < 0.0002 m",
+      "measured": {
+        "drift_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tol": 0.0002,
+        "max_drift_mm": 0.0
+      },
+      "detail": "PCB 零漂移（最大 0.0000 mm）"
+    },
+    {
+      "id": "C5-01",
+      "category": "C5 LED 对齐",
+      "title": "D1–D6 透镜发光锚点对齐 manifest",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "透镜几何中心（slot0 面顶部 60% 区域 XY 中心）与 film_spec.PCB_COMPONENTS_WORLD 水平距离 <= 0.002 m",
+      "measured": {
+        "frames": [
+          740,
+          860
+        ],
+        "tolerance_m": 0.002,
+        "per_ref_err_mm": {
+          "D1": {
+            "740": 1.27,
+            "860": 1.27
+          },
+          "D2": {
+            "740": 1.27,
+            "860": 1.27
+          },
+          "D3": {
+            "740": 0.0,
+            "860": 0.0
+          },
+          "D4": {
+            "740": 0.0,
+            "860": 0.0
+          },
+          "D5": {
+            "740": 0.0,
+            "860": 0.0
+          },
+          "D6": {
+            "740": 0.0,
+            "860": 0.0
+          }
+        },
+        "worst": {
+          "ref": "D2",
+          "err_mm": 1.27
+        },
+        "detail": {
+          "D1": {
+            "740": {
+              "lens_center": [
+                0.027183,
+                0.000943,
+                0.016545
+              ],
+              "manifest": [
+                0.025913,
+                0.000943,
+                0.0125
+              ],
+              "err_mm": 1.27,
+              "lens_faces": 341,
+              "mesh": "=>[0:1:1:9]"
+            },
+            "860": {
+              "lens_center": [
+                0.027183,
+                0.000943,
+                0.016545
+              ],
+              "manifest": [
+                0.025913,
+                0.000943,
+                0.0125
+              ],
+              "err_mm": 1.27,
+              "lens_faces": 341,
+              "mesh": "=>[0:1:1:9]"
+            }
+          },
+          "D2": {
+            "740": {
+              "lens_center": [
+                -0.058817,
+                0.005643,
+                0.016545
+              ],
+              "manifest": [
+                -0.060087,
+                0.005643,
+                0.0125
+              ],
+              "err_mm": 1.27,
+              "lens_faces": 341,
+              "mesh": "=>[0:1:1:3]"
+            },
+            "860": {
+              "lens_center": [
+                -0.058817,
+                0.005643,
+                0.016545
+              ],
+              "manifest": [
+                -0.060087,
+                0.005643,
+                0.0125
+              ],
+              "err_mm": 1.27,
+              "lens_faces": 341,
+              "mesh": "=>[0:1:1:3]"
+            }
+          },
+          "D3": {
+            "740": {
+              "lens_center": [
+                -0.027772,
+                0.033216,
+                0.006045
+              ],
+              "manifest": [
+                -0.027772,
+                0.033216,
+                0.0058
+              ],
+              "err_mm": 0.0,
+              "lens_faces": 53,
+              "mesh": "=>[0:1:1:7].002"
+            },
+            "860": {
+              "lens_center": [
+                -0.027772,
+                0.033216,
+                0.006045
+              ],
+              "manifest": [
+                -0.027772,
+                0.033216,
+                0.0058
+              ],
+              "err_mm": 0.0,
+              "lens_faces": 53,
+              "mesh": "=>[0:1:1:7].002"
+            }
+          },
+          "D4": {
+            "740": {
+              "lens_center": [
+                -0.014667,
+                0.043091,
+                0.006045
+              ],
+              "manifest": [
+                -0.014667,
+                0.043091,
+                0.0058
+              ],
+              "err_mm": 0.0,
+              "lens_faces": 53,
+              "mesh": "=>[0:1:1:7].003"
+            },
+            "860": {
+              "lens_center": [
+                -0.014667,
+                0.043091,
+                0.006045
+              ],
+              "manifest": [
+                -0.014667,
+                0.043091,
+                0.0058
+              ],
+              "err_mm": 0.0,
+              "lens_faces": 53,
+              "mesh": "=>[0:1:1:7].003"
+            }
+          },
+          "D5": {
+            "740": {
+              "lens_center": [
+                0.001183,
+                0.047338,
+                0.006045
+              ],
+              "manifest": [
+                0.001183,
+                0.047338,
+                0.0058
+              ],
+              "err_mm": 0.0,
+              "lens_faces": 53,
+              "mesh": "=>[0:1:1:7]"
+            },
+            "860": {
+              "lens_center": [
+                0.001183,
+                0.047338,
+                0.006045
+              ],
+              "manifest": [
+                0.001183,
+                0.047338,
+                0.0058
+              ],
+              "err_mm": 0.0,
+              "lens_faces": 53,
+              "mesh": "=>[0:1:1:7]"
+            }
+          },
+          "D6": {
+            "740": {
+              "lens_center": [
+                -0.046217,
+                0.019643,
+                0.006045
+              ],
+              "manifest": [
+                -0.046217,
+                0.019643,
+                0.0058
+              ],
+              "err_mm": 0.0,
+              "lens_faces": 53,
+              "mesh": "=>[0:1:1:7].001"
+            },
+            "860": {
+              "lens_center": [
+                -0.046217,
+                0.019643,
+                0.006045
+              ],
+              "manifest": [
+                -0.046217,
+                0.019643,
+                0.0058
+              ],
+              "err_mm": 0.0,
+              "lens_faces": 53,
+              "mesh": "=>[0:1:1:7].001"
+            }
+          }
+        }
+      },
+      "detail": "6 颗 LED 透镜锚点最大偏差 1.270 mm <= 2 mm"
+    },
+    {
+      "id": "C5-02",
+      "category": "C5 LED 对齐",
+      "title": "D1–D6 点光源锚点对齐 manifest",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "LED_D{n}_Point 世界 XY 与 film_spec.PCB_COMPONENTS_WORLD 水平距离 <= 0.002 m",
+      "measured": {
+        "frames": [
+          740,
+          860
+        ],
+        "tolerance_m": 0.002,
+        "per_ref_err_mm": {
+          "D1": {
+            "740": 1.27,
+            "860": 1.27
+          },
+          "D2": {
+            "740": 1.27,
+            "860": 1.27
+          },
+          "D3": {
+            "740": 0.0,
+            "860": 0.0
+          },
+          "D4": {
+            "740": 0.0,
+            "860": 0.0
+          },
+          "D5": {
+            "740": 0.0,
+            "860": 0.0
+          },
+          "D6": {
+            "740": 0.0,
+            "860": 0.0
+          }
+        },
+        "worst": {
+          "ref": "D2",
+          "err_mm": 1.27
+        }
+      },
+      "detail": "6 颗 LED 点光源最大偏差 1.270 mm <= 2 mm"
+    },
+    {
+      "id": "C5-03",
+      "category": "C5 LED 对齐",
+      "title": "D1–D6 footprint（glb 空物体）参考偏差",
+      "level": "WARN",
+      "status": "WARN",
+      "expected": "记录 footprint 与 manifest 的水平偏差（仅参考，不判定）",
+      "measured": {
+        "per_ref_err_mm": {
+          "D1": 0.0,
+          "D2": 0.0,
+          "D3": 0.0,
+          "D4": 0.0,
+          "D5": 0.0,
+          "D6": 0.0
+        }
+      },
+      "detail": "footprint 参考偏差（仅记录）"
+    },
+    {
+      "id": "C5-04",
+      "category": "C5 LED 对齐",
+      "title": "f740 及之前 6 颗 LED 全灭",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "材质 led_D{n} Value == 0、点光源 energy == 0、D1 聚光 energy == 0、光束 beam_power == 0",
+      "measured": {
+        "frames_checked": 740,
+        "lit_events": 0,
+        "lit_sample": [],
+        "eps": 0.0001
+      },
+      "detail": "f1..f740 全部 LED / 聚光 / 光束通道为 0（全灭）"
+    },
+    {
+      "id": "C5-05",
+      "category": "C5 LED 对齐",
+      "title": "f779（DING 前一刻）仍全灭",
+      "level": "WARN",
+      "status": "PASS",
+      "expected": "f779 全部 LED 通道为 0",
+      "measured": {
+        "frame": 779,
+        "nodes": {
+          "D1": 0.0,
+          "D2": 0.0,
+          "D3": 0.0,
+          "D4": 0.0,
+          "D5": 0.0,
+          "D6": 0.0
+        },
+        "spot": 0.0,
+        "beam": 0.0
+      },
+      "detail": "f779 仍全灭"
+    },
+    {
+      "id": "C5-06",
+      "category": "C5 LED 对齐",
+      "title": "f783..f900 D1/D2 常亮",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "点亮过渡（f780..786）后 D1/D2 功率持续 >= 0.05，且 f787..f900 稳态 min >= 0.5、波动 <= 0.35",
+      "measured": {
+        "frames": [
+          783,
+          900
+        ],
+        "refs": {
+          "D1": {
+            "lit_min": 1.0,
+            "steady_min": 1.0,
+            "steady_max": 1.0,
+            "steady_range": 0.0,
+            "samples": 118,
+            "ok": true
+          },
+          "D2": {
+            "lit_min": 1.0,
+            "steady_min": 1.0,
+            "steady_max": 1.0,
+            "steady_range": 0.0,
+            "samples": 118,
+            "ok": true
+          }
+        },
+        "lit_min": 0.05,
+        "steady_min": 0.5,
+        "steady_range": 0.35
+      },
+      "detail": "D1/D2 点亮后常亮（稳态 min>=0.50）"
+    },
+    {
+      "id": "C5-07",
+      "category": "C5 LED 对齐",
+      "title": "f780..f900 D3–D6 存在真实明暗交替闪烁",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "每颗峰值 >= 0.5、峰谷幅度 >= 0.3，且明暗状态切换次数 >= 2",
+      "measured": {
+        "frames": [
+          780,
+          900
+        ],
+        "refs": {
+          "D3": {
+            "peak": 1.15,
+            "valley": 0.18,
+            "amplitude": 0.97,
+            "transitions": 8,
+            "samples": 121,
+            "ok": true
+          },
+          "D4": {
+            "peak": 1.15,
+            "valley": 0.18,
+            "amplitude": 0.97,
+            "transitions": 10,
+            "samples": 121,
+            "ok": true
+          },
+          "D5": {
+            "peak": 1.15,
+            "valley": 0.18,
+            "amplitude": 0.97,
+            "transitions": 8,
+            "samples": 121,
+            "ok": true
+          },
+          "D6": {
+            "peak": 1.15,
+            "valley": 0.18,
+            "amplitude": 0.97,
+            "transitions": 10,
+            "samples": 121,
+            "ok": true
+          }
+        },
+        "amp_min": 0.3,
+        "peak_min": 0.5,
+        "transitions_min": 2
+      },
+      "detail": "D3–D6 均存在真实明暗交替闪烁"
+    },
+    {
+      "id": "C5-08",
+      "category": "C5 LED 对齐",
+      "title": "Phase A（D3/D5）与 Phase B（D4/D6）反相交替",
+      "level": "WARN",
+      "status": "PASS",
+      "expected": "存在 A 明显亮于 B 的帧，也存在 B 明显亮于 A 的帧（各 >= 3 帧）",
+      "measured": {
+        "frames_compared": 121,
+        "a_brighter": 58,
+        "b_brighter": 49
+      },
+      "detail": "Phase A / Phase B 存在反相交替（A 亮 58 帧 / B 亮 49 帧）"
+    },
+    {
+      "id": "C6-01",
+      "category": "C6 道具对位",
+      "title": "f735/740/860 USB-C 线缆前端距 J1 <= 5 mm",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "Prop_USBC_Cable 插头前端（网格 +Y 极值点与物体原点）到 film_spec J1 的距离 <= 0.005 m",
+      "measured": {
+        "frames": [
+          {
+            "frame": 735,
+            "origin": [
+              -0.056317,
+              -0.003707,
+              0.0016
+            ],
+            "mesh_front": [
+              -0.056317,
+              -0.003707,
+              0.0016
+            ],
+            "j1": [
+              -0.056317,
+              -0.004907,
+              0.0018
+            ],
+            "dist_origin_mm": 1.2166,
+            "dist_front_mm": 1.2166,
+            "hidden": false
+          },
+          {
+            "frame": 740,
+            "origin": [
+              -0.056317,
+              -0.003707,
+              0.0016
+            ],
+            "mesh_front": [
+              -0.056317,
+              -0.003707,
+              0.0016
+            ],
+            "j1": [
+              -0.056317,
+              -0.004907,
+              0.0018
+            ],
+            "dist_origin_mm": 1.2166,
+            "dist_front_mm": 1.2166,
+            "hidden": false
+          },
+          {
+            "frame": 860,
+            "origin": [
+              -0.056317,
+              -0.003707,
+              0.0016
+            ],
+            "mesh_front": [
+              -0.056317,
+              -0.003707,
+              0.0016
+            ],
+            "j1": [
+              -0.056317,
+              -0.004907,
+              0.0018
+            ],
+            "dist_origin_mm": 1.2166,
+            "dist_front_mm": 1.2166,
+            "hidden": false
+          }
+        ],
+        "tolerance_m": 0.005,
+        "worst_mm": 1.2166
+      },
+      "detail": "USB-C 前端距 J1 最大 1.217 mm <= 5 mm"
+    },
+    {
+      "id": "C6-02",
+      "category": "C6 道具对位",
+      "title": "f775/860 LDR 遮光帽中心距 LDR1 <= 4 mm",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "Prop_LDR_Cap 水平中心与 film_spec LDR1 的水平距离 <= 0.004 m",
+      "measured": {
+        "frames": [
+          {
+            "frame": 775,
+            "cap_center": [
+              -0.014807,
+              0.006443
+            ],
+            "origin_xy": [
+              -0.014807,
+              0.006443
+            ],
+            "ldr1": [
+              -0.017357,
+              0.006443,
+              0.0085
+            ],
+            "dist_mm": 2.55,
+            "dist_origin_mm": 2.55,
+            "cap_min_z": 0.00498,
+            "board_top_z": 0.00495,
+            "hidden": false,
+            "z_ok": true
+          },
+          {
+            "frame": 860,
+            "cap_center": [
+              -0.014807,
+              0.006443
+            ],
+            "origin_xy": [
+              -0.014807,
+              0.006443
+            ],
+            "ldr1": [
+              -0.017357,
+              0.006443,
+              0.0085
+            ],
+            "dist_mm": 2.55,
+            "dist_origin_mm": 2.55,
+            "cap_min_z": 0.00498,
+            "board_top_z": 0.00495,
+            "hidden": false,
+            "z_ok": true
+          }
+        ],
+        "tolerance_m": 0.004,
+        "worst_mm": 2.55
+      },
+      "detail": "遮光帽中心距 LDR1 最大 2.550 mm <= 4 mm"
+    },
+    {
+      "id": "C6-03",
+      "category": "C6 道具对位",
+      "title": "f775/860 遮光帽底面贴板且零穿桌",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "cap 世界 min_z ∈ [-0.0005, board_top + 0.0015] m",
+      "measured": {
+        "frames": [
+          {
+            "frame": 775,
+            "cap_center": [
+              -0.014807,
+              0.006443
+            ],
+            "origin_xy": [
+              -0.014807,
+              0.006443
+            ],
+            "ldr1": [
+              -0.017357,
+              0.006443,
+              0.0085
+            ],
+            "dist_mm": 2.55,
+            "dist_origin_mm": 2.55,
+            "cap_min_z": 0.00498,
+            "board_top_z": 0.00495,
+            "hidden": false,
+            "z_ok": true
+          },
+          {
+            "frame": 860,
+            "cap_center": [
+              -0.014807,
+              0.006443
+            ],
+            "origin_xy": [
+              -0.014807,
+              0.006443
+            ],
+            "ldr1": [
+              -0.017357,
+              0.006443,
+              0.0085
+            ],
+            "dist_mm": 2.55,
+            "dist_origin_mm": 2.55,
+            "cap_min_z": 0.00498,
+            "board_top_z": 0.00495,
+            "hidden": false,
+            "z_ok": true
+          }
+        ],
+        "board_top_z": 0.00495,
+        "z_range": [
+          -0.0005,
+          0.00645
+        ]
+      },
+      "detail": "遮光帽底面贴板且零穿桌"
+    },
+    {
+      "id": "C7-01",
+      "category": "C7 关键帧构图",
+      "title": "f90 hero（鹈鹕 + 单车）NDC 安全区",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "全部顶点 NDC x/y ∈ [0.03, 0.97] 且位于相机前方",
+      "measured": {
+        "frame": 90,
+        "camera": "Cam_Main",
+        "safe": [
+          0.03,
+          0.97
+        ],
+        "subjects": {
+          "hero": {
+            "verts": 400970,
+            "ndc_min": [
+              0.3301,
+              0.15
+            ],
+            "ndc_max": [
+              0.662,
+              0.7516
+            ],
+            "depth_min": 0.53682,
+            "depth_max": 0.65934,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          }
+        }
+      },
+      "detail": "f90 主体全部落在 NDC [0.03, 0.97] 安全区内"
+    },
+    {
+      "id": "C7-02",
+      "category": "C7 关键帧构图",
+      "title": "f260 hero + 压板本体（ram）NDC 安全区",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "hero 与 Press_RamBlock(+HazardBand) 全部顶点 NDC ∈ [0.03, 0.97]",
+      "measured": {
+        "frame": 260,
+        "camera": "Cam_Main",
+        "safe": [
+          0.03,
+          0.97
+        ],
+        "subjects": {
+          "hero": {
+            "verts": 400970,
+            "ndc_min": [
+              0.3775,
+              0.1062
+            ],
+            "ndc_max": [
+              0.6084,
+              0.5693
+            ],
+            "depth_min": 0.74297,
+            "depth_max": 0.83479,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          },
+          "press_ram": {
+            "verts": 168,
+            "ndc_min": [
+              0.3197,
+              0.6162
+            ],
+            "ndc_max": [
+              0.7081,
+              0.8676
+            ],
+            "depth_min": 0.70925,
+            "depth_max": 0.90326,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          },
+          "press_flange": {
+            "verts": 496,
+            "ndc_min": [
+              0.3413,
+              0.7519
+            ],
+            "ndc_max": [
+              0.6796,
+              0.94
+            ],
+            "depth_min": 0.72374,
+            "depth_max": 0.89487,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "WARN"
+          },
+          "press_upper": {
+            "verts": 288,
+            "ndc_min": [
+              0.4193,
+              0.8344
+            ],
+            "ndc_max": [
+              0.5807,
+              4.4764
+            ],
+            "depth_min": 0.76349,
+            "depth_max": 0.95355,
+            "outside": 240,
+            "outside_ratio": 0.83333,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "outside_sample": [
+              {
+                "ndc": [
+                  0.4896,
+                  1.2513
+                ],
+                "depth": 0.8592
+              },
+              {
+                "ndc": [
+                  0.4896,
+                  1.3097
+                ],
+                "depth": 0.86103
+              },
+              {
+                "ndc": [
+                  0.4974,
+                  1.2507
+                ],
+                "depth": 0.85972
+              },
+              {
+                "ndc": [
+                  0.4974,
+                  1.3091
+                ],
+                "depth": 0.86155
+              },
+              {
+                "ndc": [
+                  0.5052,
+                  1.2508
+                ],
+                "depth": 0.85962
+              },
+              {
+                "ndc": [
+                  0.5052,
+                  1.3092
+                ],
+                "depth": 0.86145
+              }
+            ],
+            "level": "WARN"
+          }
+        }
+      },
+      "detail": "f260 主体全部落在 NDC [0.03, 0.97] 安全区内"
+    },
+    {
+      "id": "C7-03",
+      "category": "C7 关键帧构图",
+      "title": "f370 压板本体（ram）NDC 安全区",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "Press_RamBlock(+HazardBand) 全部顶点 NDC ∈ [0.03, 0.97]",
+      "measured": {
+        "frame": 370,
+        "camera": "Cam_Main",
+        "safe": [
+          0.03,
+          0.97
+        ],
+        "subjects": {
+          "press_ram": {
+            "verts": 168,
+            "ndc_min": [
+              0.2742,
+              0.2786
+            ],
+            "ndc_max": [
+              0.7327,
+              0.5839
+            ],
+            "depth_min": 0.59691,
+            "depth_max": 0.80076,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          },
+          "press_flange": {
+            "verts": 496,
+            "ndc_min": [
+              0.2973,
+              0.4787
+            ],
+            "ndc_max": [
+              0.7016,
+              0.6608
+            ],
+            "depth_min": 0.60389,
+            "depth_max": 0.78163,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "WARN"
+          },
+          "press_upper": {
+            "verts": 288,
+            "ndc_min": [
+              0.3876,
+              0.5896
+            ],
+            "ndc_max": [
+              0.5842,
+              8.1246
+            ],
+            "depth_min": 0.43283,
+            "depth_max": 0.73711,
+            "outside": 240,
+            "outside_ratio": 0.83333,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "outside_sample": [
+              {
+                "ndc": [
+                  0.4702,
+                  1.136
+                ],
+                "depth": 0.70117
+              },
+              {
+                "ndc": [
+                  0.47,
+                  1.2125
+                ],
+                "depth": 0.69753
+              },
+              {
+                "ndc": [
+                  0.4797,
+                  1.1358
+                ],
+                "depth": 0.70194
+              },
+              {
+                "ndc": [
+                  0.4796,
+                  1.2122
+                ],
+                "depth": 0.69829
+              },
+              {
+                "ndc": [
+                  0.4892,
+                  1.1357
+                ],
+                "depth": 0.70209
+              },
+              {
+                "ndc": [
+                  0.4892,
+                  1.2122
+                ],
+                "depth": 0.69844
+              }
+            ],
+            "level": "WARN"
+          },
+          "bouncers": {
+            "verts": 1536,
+            "ndc_min": [
+              0.096,
+              0.2331
+            ],
+            "ndc_max": [
+              0.8713,
+              0.5433
+            ],
+            "depth_min": 0.5123,
+            "depth_max": 0.89877,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "WARN"
+          },
+          "sparks": {
+            "verts": 192,
+            "ndc_min": [
+              0.0572,
+              0.1245
+            ],
+            "ndc_max": [
+              0.9693,
+              0.6604
+            ],
+            "depth_min": 0.48584,
+            "depth_max": 0.96805,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "WARN"
+          },
+          "smoke": {
+            "verts": 2268,
+            "ndc_min": [
+              0.175,
+              0.3254
+            ],
+            "ndc_max": [
+              0.7788,
+              0.5922
+            ],
+            "depth_min": 0.5658,
+            "depth_max": 0.82706,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "WARN"
+          }
+        }
+      },
+      "detail": "f370 主体全部落在 NDC [0.03, 0.97] 安全区内"
+    },
+    {
+      "id": "C7-04",
+      "category": "C7 关键帧构图",
+      "title": "f540 真实 PCB NDC 安全区",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "真实 PCB 全部顶点 NDC ∈ [0.03, 0.97]",
+      "measured": {
+        "frame": 540,
+        "camera": "Cam_Main",
+        "safe": [
+          0.03,
+          0.97
+        ],
+        "subjects": {
+          "pcb": {
+            "verts": 97517,
+            "ndc_min": [
+              0.2151,
+              0.1131
+            ],
+            "ndc_max": [
+              0.8255,
+              0.7266
+            ],
+            "depth_min": 0.32982,
+            "depth_max": 0.42609,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          }
+        }
+      },
+      "detail": "f540 主体全部落在 NDC [0.03, 0.97] 安全区内"
+    },
+    {
+      "id": "C7-05",
+      "category": "C7 关键帧构图",
+      "title": "f740 真实 PCB + USB-C 插头 NDC 安全区",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "PCB 与插头（线缆局部 y >= -0.020 m 段）全部顶点 NDC ∈ [0.03, 0.97]",
+      "measured": {
+        "frame": 740,
+        "camera": "Cam_Main",
+        "safe": [
+          0.03,
+          0.97
+        ],
+        "subjects": {
+          "pcb": {
+            "verts": 97517,
+            "ndc_min": [
+              0.3465,
+              0.36
+            ],
+            "ndc_max": [
+              0.7744,
+              0.6941
+            ],
+            "depth_min": 0.3944,
+            "depth_max": 0.49055,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          },
+          "usbc_plug": {
+            "verts": 172,
+            "ndc_min": [
+              0.3659,
+              0.4165
+            ],
+            "ndc_max": [
+              0.4101,
+              0.4935
+            ],
+            "depth_min": 0.41307,
+            "depth_max": 0.43158,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          }
+        }
+      },
+      "detail": "f740 主体全部落在 NDC [0.03, 0.97] 安全区内"
+    },
+    {
+      "id": "C7-06",
+      "category": "C7 关键帧构图",
+      "title": "f860 真实 PCB + 遮光帽 + USB-C 插头 NDC 安全区",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "PCB / Prop_LDR_Cap / 插头全部顶点 NDC ∈ [0.03, 0.97]",
+      "measured": {
+        "frame": 860,
+        "camera": "Cam_Main",
+        "safe": [
+          0.03,
+          0.97
+        ],
+        "subjects": {
+          "pcb": {
+            "verts": 97517,
+            "ndc_min": [
+              0.2202,
+              0.2576
+            ],
+            "ndc_max": [
+              0.6379,
+              0.4439
+            ],
+            "depth_min": 0.39792,
+            "depth_max": 0.50838,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          },
+          "ldr_cap": {
+            "verts": 360,
+            "ndc_min": [
+              0.3517,
+              0.3605
+            ],
+            "ndc_max": [
+              0.3848,
+              0.4162
+            ],
+            "depth_min": 0.45212,
+            "depth_max": 0.46415,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          },
+          "usbc_plug": {
+            "verts": 172,
+            "ndc_min": [
+              0.2396,
+              0.2706
+            ],
+            "ndc_max": [
+              0.2843,
+              0.3193
+            ],
+            "depth_min": 0.41505,
+            "depth_max": 0.43565,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "FAIL"
+          },
+          "led_points": {
+            "verts": 6,
+            "ndc_min": [
+              0.2354,
+              0.38
+            ],
+            "ndc_max": [
+              0.4914,
+              0.455
+            ],
+            "depth_min": 0.43775,
+            "depth_max": 0.50123,
+            "outside": 0,
+            "outside_ratio": 0.0,
+            "behind_camera": 0,
+            "non_finite": 0,
+            "level": "WARN"
+          }
+        }
+      },
+      "detail": "f860 主体全部落在 NDC [0.03, 0.97] 安全区内"
+    },
+    {
+      "id": "C7-07",
+      "category": "C7 关键帧构图",
+      "title": "6 张关键帧均存在激活相机",
+      "level": "FAIL",
+      "status": "PASS",
+      "expected": "scene.camera（或 timeline marker 绑定相机）非空",
+      "measured": {
+        "cameras": [
+          {
+            "frame": 90,
+            "camera": "Cam_Main",
+            "camera_type": "PERSP",
+            "lens_mm": 50.0
+          },
+          {
+            "frame": 260,
+            "camera": "Cam_Main",
+            "camera_type": "PERSP",
+            "lens_mm": 50.0
+          },
+          {
+            "frame": 370,
+            "camera": "Cam_Main",
+            "camera_type": "PERSP",
+            "lens_mm": 50.0
+          },
+          {
+            "frame": 540,
+            "camera": "Cam_Main",
+            "camera_type": "PERSP",
+            "lens_mm": 60.0
+          },
+          {
+            "frame": 740,
+            "camera": "Cam_Main",
+            "camera_type": "PERSP",
+            "lens_mm": 50.0
+          },
+          {
+            "frame": 860,
+            "camera": "Cam_Main",
+            "camera_type": "PERSP",
+            "lens_mm": 50.0
+          }
+        ],
+        "missing": []
+      },
+      "detail": "6 张关键帧均有激活相机"
+    },
+    {
+      "id": "C7-08",
+      "category": "C7 关键帧构图",
+      "title": "关键帧次要主体 NDC 明细（法兰 / 弹跳件 / 火花 / 烟 / LED）",
+      "level": "WARN",
+      "status": "WARN",
+      "expected": "仅记录 NDC 包围盒与出画比例，不判定",
+      "measured": {
+        "secondary_subjects": [
+          {
+            "frame": 260,
+            "subject": "press_flange",
+            "camera": "Cam_Main",
+            "ndc_min": [
+              0.3413,
+              0.7519
+            ],
+            "ndc_max": [
+              0.6796,
+              0.94
+            ],
+            "outside": 0,
+            "verts": 496
+          },
+          {
+            "frame": 260,
+            "subject": "press_upper",
+            "camera": "Cam_Main",
+            "ndc_min": [
+              0.4193,
+              0.8344
+            ],
+            "ndc_max": [
+              0.5807,
+              4.4764
+            ],
+            "outside": 240,
+            "verts": 288
+          },
+          {
+            "frame": 370,
+            "subject": "press_flange",
+            "camera": "Cam_Main",
+            "ndc_min": [
+              0.2973,
+              0.4787
+            ],
+            "ndc_max": [
+              0.7016,
+              0.6608
+            ],
+            "outside": 0,
+            "verts": 496
+          },
+          {
+            "frame": 370,
+            "subject": "press_upper",
+            "camera": "Cam_Main",
+            "ndc_min": [
+              0.3876,
+              0.5896
+            ],
+            "ndc_max": [
+              0.5842,
+              8.1246
+            ],
+            "outside": 240,
+            "verts": 288
+          },
+          {
+            "frame": 370,
+            "subject": "bouncers",
+            "camera": "Cam_Main",
+            "ndc_min": [
+              0.096,
+              0.2331
+            ],
+            "ndc_max": [
+              0.8713,
+              0.5433
+            ],
+            "outside": 0,
+            "verts": 1536
+          },
+          {
+            "frame": 370,
+            "subject": "sparks",
+            "camera": "Cam_Main",
+            "ndc_min": [
+              0.0572,
+              0.1245
+            ],
+            "ndc_max": [
+              0.9693,
+              0.6604
+            ],
+            "outside": 0,
+            "verts": 192
+          },
+          {
+            "frame": 370,
+            "subject": "smoke",
+            "camera": "Cam_Main",
+            "ndc_min": [
+              0.175,
+              0.3254
+            ],
+            "ndc_max": [
+              0.7788,
+              0.5922
+            ],
+            "outside": 0,
+            "verts": 2268
+          },
+          {
+            "frame": 860,
+            "subject": "led_points",
+            "camera": "Cam_Main",
+            "ndc_min": [
+              0.2354,
+              0.38
+            ],
+            "ndc_max": [
+              0.4914,
+              0.455
+            ],
+            "outside": 0,
+            "verts": 6
+          }
+        ]
+      },
+      "detail": "次要主体 NDC 明细（仅记录）"
+    }
+  ]
+}
