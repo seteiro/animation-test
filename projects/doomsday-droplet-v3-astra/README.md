@@ -1,4 +1,6 @@
-# 《三体 · 末日之战：木星舰队与水滴》V3（The Doomsday Battle · 2205）— Astra (MAX)
+# 🚀 Sci-Fi Day 02 / 30 · 《三体 · 末日之战：木星舰队与水滴》V3（The Doomsday Battle · 2205）— Astra (MAX)
+
+> **科幻 Day 30 系列 · Day 02 / 30** ｜ ← 上一期：[Day 01 · 《三体 · 红岸基地》（1971）](../red-coast-base-astra/) ｜ 下一期：[Day 03 · 《沙丘 · 厄拉科斯：沙虫觉醒》V3](../dune-arrakis-v3-astra/) →
 
 一部由 **Astra (`gpt-6.3-astra` / xhigh MAX)** 多代理工程打造的 **48 秒 2.39:1 CinemaScope《三体》太空史诗短片 V3 导演剪辑版**（`1920×804 · 24 fps · 1,152 帧 · Blender 4.3.2 Cycles OptiX 96 spp + OpenVDB · 48 kHz 立体声原声`）。
 

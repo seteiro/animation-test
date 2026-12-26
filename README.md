@@ -15,12 +15,27 @@
   <a href="https://www.blender.org/"><img src="https://img.shields.io/badge/Blender-4.3%2B-Cycles%20OptiX-orange.svg" alt="Blender 4.3+ Cycles OptiX"></a>
   <img src="https://img.shields.io/badge/Assets-100%25%20Pure--Code-brightgreen.svg" alt="100% Pure-Code Assets">
   <img src="https://img.shields.io/badge/Projects-Parallel%20Showcase-8b5cf6.svg" alt="Parallel Project Showcase">
+  <a href="#-sci-fi-day-30-series--科幻-day-30-系列"><img src="https://img.shields.io/badge/Sci--Fi%20Day%2030-Day%2003%20%2F%2030-0ea5e9.svg" alt="Sci-Fi Day 30: 3 / 30"></a>
   <a href="projects/red-octopus-christmas-m4/output/audit_report_red_octopus.json"><img src="https://img.shields.io/badge/MiniMax%20Contact%20Audit-68%20PASS%20%2F%200%20FAIL-brightgreen.svg" alt="MiniMax Contact Audit: 68 PASS / 0 FAIL"></a>
 </p>
 
 ---
 
-## 📊 Projects / 作品目录
+## 🚀 Sci-Fi Day 30 Series / 科幻 Day 30 系列
+
+**30-Day Pure-Code Sci-Fi Cinema Challenge · 30 天纯代码硬核科幻短片计划（当前进度：`Day 03 / 30`）**  
+每天（每期）用纯代码 + Blender Cycles / 物理仿真打造一部经典科幻名场面短片，持续更新至 Day 30。
+
+| Day | Project / 项目 | Film / 短片 | Model &amp; Creative Stack / 模型与创作栈 | Frozen Spec / 冻结规格 | Verification / 验收 | Preview / 预览 |
+|---|---|---|---|---|---|---|
+| **Day 01** | **[red-coast-base-astra](projects/red-coast-base-astra/)** | **《三体 · 红岸基地》（1971）**<br>*Red Coast Base · 1971* | **Astra (MAX)** · 4 路并发纯代码建模 + 3 轮可视化闭环 QA | **12 s · 1920×1080 · 24 fps**<br>Blender 4.3 Cycles OptiX (48 SPP) · 28m 巨型抛物面天线 34°→56° 俯仰 + f172 太阳增益高能微波冲天点火 · 1971 做旧红砖地堡 · 324 棵覆雪青松 · 48 kHz 原声 | 5 机位 QA 审片（`qa_report.json`）+ 3 轮视觉做旧迭代 + 4K 壁纸复核 | [🎬 MP4](demos/red-coast-base-astra-preview.mp4) · [🖼️ QA](demos/red-coast-base-astra-qa.png) |
+| **Day 02** | **[doomsday-droplet-v3-astra](projects/doomsday-droplet-v3-astra/)** | **《三体 · 末日之战：木星舰队与水滴》V3**<br>*The Doomsday Battle · 2205* | **Astra (MAX)** · 多代理工程 + NASA 3D Resources + OpenVDB + SpaceshipGenerator | **48 s · 1920×804 (2.39:1) · 24 fps**<br>Blender 4.3 Cycles OptiX (96 SPP) · 8 舰级木星联合舰队 · 绝对镜面水滴 · 48 激光跳弹 + 0.62s 真空死寂 · 50 艘破碎舰体 + 864 残骸 + 30 组 OpenVDB 爆炸火云 · `-15.0 LUFS` 原声 | `film_48s_v3_qa.json`（`1,152` 帧 · `0` 解码错误 · `0` 黑帧 · `-1.7 dBTP`）+ 全片 24 格故事板终审 | [🎬 MP4](demos/doomsday-droplet-v3-astra-preview.mp4) · [🖼️ QA](demos/doomsday-droplet-v3-astra-qa.png) |
+| **Day 03** | **[dune-arrakis-v3-astra](projects/dune-arrakis-v3-astra/)** | **《沙丘 · 厄拉科斯：沙虫觉醒》V3**<br>*Arrakis · Shai-Hulud Rising* | **Astra (MAX)** · 多代理工程 + NVIDIA Newton 1.9 Implicit MPM + OpenVDB + Poly Haven CC0 2K 真实扫描沙地 | **48 s · 1920×804 (2.39:1) · 24 fps**<br>Blender 4.3/4.5 Cycles OptiX (96 SPP) · 15 镜 14 刀 · 1,440 活体蠕动晶牙 · 225k 360° 沙瀑 · 4 组 VDB · 48 kHz 原创配乐与 Foley | `--verify` 几何/碰撞断言 + `qa_motion_v3.py --master`（`1,152` 帧 · `0` 冻结窗口）+ 6 镜 1:1 原图终审 | [🎬 MP4](demos/dune-arrakis-v3-astra-preview.mp4) · [🖼️ QA](demos/dune-arrakis-v3-astra-qa.png) |
+| **Day 04–30** | *Coming Soon* | *科幻 Day 30 持续更新中...* | — | — | — | — |
+
+---
+
+## 📊 Special Shorts &amp; Creative Benchmarks / 特别篇与创意短片
 
 **Parallel Model Showcase Table · 并行作品总览**
 每个 `projects/<project-slug>/` 都是完整、独立、可复现的短片项目；模型与工具链是作品署名，不是排行榜名次。新增任意题材、任意模型的短片，都沿用同一套目录与发布契约。
@@ -29,12 +44,9 @@
 |---|---|---|---|---|---|
 | **[red-octopus-christmas-m4](projects/red-octopus-christmas-m4/)** | **《圣诞小红章鱼的礼物工坊》**<br>*Preparing Christmas Gifts* | **MiniMax-M4 (MAX)** · 多代理并行纯代码制作 | **30 s · 1920×1080 · 24 fps**<br>Blender 4.3 Cycles OptiX · 48 kHz 立体声 | **68 PASS / 0 FAIL / 0 WARN**<br>物理接触 + 6 机位构图审计 | [🎬 MP4](demos/red-octopus-christmas-m4-preview.mp4) · [🖼️ QA](demos/red-octopus-christmas-m4-qa.png) |
 | **[stepfun-christmas-v2-step5](projects/stepfun-christmas-v2-step5/)** | **《抢救金勾大作战 · Christmas is Saved!》v2.4** | **Step-5 (MAX) × DeepSeek-V4.1-Flash (MAX) + StepAudio-2.5-TTS**<br>Step-5 实现 · DeepSeek 独立审计 · StepAudio 英文配音 | **30 s · 1920×1080 · 24 fps**<br>Cycles OptiX · 约 63k 顶点 · 450 束松针高定树 · 一体化流线大肥鱼骑乘 · 电影暖光泛晕 · 英文配音 + 双语字幕 | DeepSeek 独立边界审计<br>发布门禁：`summary.fail == 0` + 720 帧完整性 + 人工 QA | [🎬 MP4](demos/stepfun-christmas-v2-step5-preview.mp4) · [🖼️ QA](demos/stepfun-christmas-v2-step5-qa.png) |
-| **[dune-arrakis-v3-astra](projects/dune-arrakis-v3-astra/)** | **《沙丘 · 厄拉科斯：沙虫觉醒》V3**<br>*Arrakis · Shai-Hulud Rising* | **Astra (MAX)** · 多代理工程 + NVIDIA Newton 1.9 Implicit MPM + OpenVDB + Poly Haven CC0 2K 真实扫描沙地 | **48 s · 1920×804 (2.39:1) · 24 fps**<br>Blender 4.3/4.5 Cycles OptiX (96 SPP) · 15 镜 14 刀 · 1,440 活体蠕动晶牙 · 225k 360° 沙瀑 · 4 组 VDB · 48 kHz 原创配乐与 Foley | `--verify` 几何/碰撞断言 + `qa_motion_v3.py --master`（`1,152` 帧 · `0` 冻结窗口）+ 6 镜 1:1 原图终审 | [🎬 MP4](demos/dune-arrakis-v3-astra-preview.mp4) · [🖼️ QA](demos/dune-arrakis-v3-astra-qa.png) |
 | **[xmas-pelican-pcb-comedy-m4](projects/xmas-pelican-pcb-comedy-m4/)** | **《鹈鹕被液压机按成圣诞 PCB》**<br>*Xmas Pelican PCB Comedy* | **MiniMax-M4 (MAX)** · 多代理并行纯代码 + 真实双层 PCB `xmas_pelican.glb` 硬切 + 84 BPM 慵懒圣诞爵士与方案 C 震天轰隆隆 | **30 s · 1920×1080 · 30 fps**<br>Blender 4.3 Cycles OptiX (48 SPP) · 蓬松白羽圣诞帽鹈鹕 & 镀铬单车 · 液压压板砸扁硬切真 PCB · 6 颗真焊盘 LED 点亮 · 双波 C0 整屏剧震 · 零文字叠加 | **48 PASS / 0 FAIL**<br>50 项物理接触 + 真 PCB/LED 对齐审计 + 6 关键帧原图终审 + MP4 四频段响度验证 | [🎬 MP4](demos/xmas-pelican-pcb-comedy-m4-preview.mp4) · [🖼️ QA](demos/xmas-pelican-pcb-comedy-m4-qa.png) |
-| **[red-coast-base-astra](projects/red-coast-base-astra/)** | **《三体 · 红岸基地》（1971）**<br>*Red Coast Base · 1971* | **Astra (MAX)** · 4 路并发纯代码建模 + 3 轮可视化闭环 QA | **12 s · 1920×1080 · 24 fps**<br>Blender 4.3 Cycles OptiX (48 SPP) · 28m 巨型抛物面天线 34°→56° 俯仰 + f172 太阳增益高能微波冲天点火 · 1971 做旧红砖地堡 · 324 棵覆雪青松 · 48 kHz 原声 | 5 机位 QA 审片（`qa_report.json`）+ 3 轮视觉做旧迭代 + 4K 壁纸复核 | [🎬 MP4](demos/red-coast-base-astra-preview.mp4) · [🖼️ QA](demos/red-coast-base-astra-qa.png) |
-| **[doomsday-droplet-v3-astra](projects/doomsday-droplet-v3-astra/)** | **《三体 · 末日之战：木星舰队与水滴》V3**<br>*The Doomsday Battle · 2205* | **Astra (MAX)** · 多代理工程 + NASA 3D Resources + OpenVDB + SpaceshipGenerator | **48 s · 1920×804 (2.39:1) · 24 fps**<br>Blender 4.3 Cycles OptiX (96 SPP) · 8 舰级木星联合舰队 · 绝对镜面水滴 · 48 激光跳弹 + 0.62s 真空死寂 · 50 艘破碎舰体 + 864 残骸 + 30 组 OpenVDB 爆炸火云 · `-15.0 LUFS` 原声 | `film_48s_v3_qa.json`（`1,152` 帧 · `0` 解码错误 · `0` 黑帧 · `-1.7 dBTP`）+ 全片 24 格故事板终审 | [🎬 MP4](demos/doomsday-droplet-v3-astra-preview.mp4) · [🖼️ QA](demos/doomsday-droplet-v3-astra-qa.png) |
 
-> 六个项目平级并列：覆盖温馨圣诞盲盒喜剧、真实硬件 PCB 硬切短片、高动态救援配音、1971 红岸基地雪夜发射、木星轨道水滴末日之战与沙丘 2.39:1 隐式 MPM 科幻大片。它们共享复现、审计和发布标准，不共享创作源码，也不互相覆盖。
+> 所有项目平级并列：涵盖「科幻 Day 30 系列」（Day 01 红岸基地 · Day 02 木星舰队末日之战 · Day 03 沙丘厄拉科斯）与温馨圣诞喜剧、真实硬件 PCB 硬切短片及高动态救援配音。它们共享复现、审计和发布标准，不共享创作源码，也不互相覆盖。
 
 ---
 
@@ -164,7 +176,7 @@ python3 tools/distributed_render_mux.py qa-sheet \
 
 未配置 `STEPFUN_API_KEY` 或跳过可选 TTS 时，把 `mux` 的 `--audio` 改为 `output/stepfun_christmas_v2_30s.wav`，即可用纯 Python 合成的 48 kHz 原声配乐完整复现。TTS 公开入口必须只从环境变量读取凭据；尚未完成移植的制作快照不要直接发布。
 
-### 3 · Astra (MAX) —《沙丘 · 厄拉科斯：沙虫觉醒》V3
+### Sci-Fi Day 03 / 30 · Astra (MAX) —《沙丘 · 厄拉科斯：沙虫觉醒》V3
 
 ```bash
 cd animation-test/projects/dune-arrakis-v3-astra
@@ -227,7 +239,7 @@ blender -b xmas_pelican_m4.blend --factory-startup --python-exit-code 1 \
 python3 src/mux_cozy_jazz_m4.py
 ```
 
-### 5 · Astra (MAX) —《三体 · 红岸基地》（1971）
+### Sci-Fi Day 01 / 30 · Astra (MAX) —《三体 · 红岸基地》（1971）
 
 ```bash
 cd animation-test/projects/red-coast-base-astra
@@ -238,7 +250,7 @@ python3 src/make_audio.py
 blender -b red_coast_base.blend -P src/render_movie.py
 ```
 
-### 6 · Astra (MAX) —《三体 · 末日之战：木星舰队与水滴》V3
+### Sci-Fi Day 02 / 30 · Astra (MAX) —《三体 · 末日之战：木星舰队与水滴》V3
 
 ```bash
 cd animation-test/projects/doomsday-droplet-v3-astra

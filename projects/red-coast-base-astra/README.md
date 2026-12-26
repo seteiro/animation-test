@@ -1,4 +1,6 @@
-# 《三体 · 红岸基地》（Red Coast Base · 1971）— Astra (MAX)
+# 🚀 Sci-Fi Day 01 / 30 · 《三体 · 红岸基地》（Red Coast Base · 1971）— Astra (MAX)
+
+> **科幻 Day 30 系列 · Day 01 / 30** ｜ 下一期：[Day 02 · 《三体 · 末日之战：木星舰队与水滴》V3](../doomsday-droplet-v3-astra/) →
 
 一部由 **Astra (`gpt-6.3-astra` / xhigh MAX)** 4 路并发纯代码打造的 **12 秒《三体》硬核历史科幻电影短片**（`1920×1080 · 24 fps · 288 帧 · Blender 4.3.2 Cycles OptiX + AgX Punchy · 48 kHz 立体声原创配乐`）。
 

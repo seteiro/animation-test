@@ -1,4 +1,6 @@
-# Arrakis · Shai-Hulud Rising (Dune V3)
+# 🚀 Sci-Fi Day 03 / 30 · Arrakis · Shai-Hulud Rising (Dune V3)
+
+> **科幻 Day 30 系列 · Day 03 / 30** ｜ ← 上一期：[Day 02 · 《三体 · 末日之战：木星舰队与水滴》V3](../doomsday-droplet-v3-astra/) ｜ 下一期：*Day 04 · Coming Soon*
 
 **《沙丘 · 厄拉科斯：沙虫觉醒》— 48 秒 2.39:1 电影级纯代码 3D 科幻短片**
 
