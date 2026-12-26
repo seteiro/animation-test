@@ -17,7 +17,7 @@
 | **时长 / 分辨率 / 帧率** | **30.00 s · 1920×1080 · 30 fps · 900 帧**（全程零画面文字/字幕） |
 | **渲染与色彩** | Blender 4.3 Cycles **OptiX** + GPU OpenImageDenoise + BURLEY SSS + AgX + Fog Glow 柔晕 |
 | **3D 英雄角色** | 100% 程序化细分曲面构建：蓬松层叠白羽圣诞帽鹈鹕 + 镀铬金刚架迷你单车（31 根纯 FK 骨骼，零 Driver） |
-| **真实硬件 PCB** | 第 4–5 幕直接导入真实双层 PCB 模型 `assets/xmas_pelican.glb`（31 个网格，131.5 × 108.1 mm，ENIG 沉金 + 深绿阻焊），6 颗真焊盘 LED（`D1–D6`）、光敏电阻 `LDR1` 与 `J1` USB-C 全部对齐 `assets/components_manifest.json` |
+| **真实硬件 PCB** | 第 4–5 幕直接导入独立硬件仓 [`seteiro/hardware-test`](https://github.com/seteiro/hardware-test/tree/main/pcb/02-xmas-pelican-bike-light) 中的真实双层 PCB 模型 `xmas_pelican.glb`（31 个网格，131.5 × 108.1 mm，ENIG 沉金 + 深绿阻焊），6 颗真焊盘 LED（`D1–D6`）、光敏电阻 `LDR1` 与 `J1` USB-C 全部对齐 `components_manifest.json` |
 | **音频与震动定稿** | **84 BPM 慵懒圣诞爵士三重奏**（Rhodes 电钢 + 拨弦大贝斯 + 柔铃）× **方案 C 震撼轰隆隆**（6.0s 天暗大片铜管滚雷 + 重工业压机轰鸣与两波 C0 整屏剧震；11.0–11.4s 暴跌 `55.3 dB` 喜剧死寂气口；11.67s 砸地 `+22.8 dB` 钢砸实木桌爆裂 + 2 帧冲击闪白与 `+5.5%` 剧震） |
 | **独立审计门禁** | `tools/contact_audit.py`：**48 PASS / 0 FAIL**（零 FONT、零 Driver、零 NaN、轮胎贴地、压板/换板无缝切换、真 PCB 零漂移、6 LED 焊盘精度、USB-C 与遮光帽零穿模、6 关键帧全在 NDC 安全区） |
 
@@ -38,8 +38,7 @@
 ```text
 projects/xmas-pelican-pcb-comedy-m4/
 ├── assets/
-│   ├── xmas_pelican.glb                 # 真实双层圣诞鹈鹕 PCB 3D 模型（31 网格）
-│   └── components_manifest.json         # D1-D6 / LDR1 / J1 精确元件坐标清单
+│   └── README.md                        # 硬件 PCB 模型位于 seteiro/hardware-test（拉取与环境变量说明）
 ├── src/
 │   ├── film_spec.py                     # 单一冻结契约（坐标映射、节拍、边界）
 │   ├── mod_pelican_bike.py              # 程序化 3D 鹈鹕 + 镀铬迷你单车 + 31 骨 FK 绑定
@@ -67,7 +66,13 @@ projects/xmas-pelican-pcb-comedy-m4/
 ```bash
 cd projects/xmas-pelican-pcb-comedy-m4
 
-# 1. 构建完整 900 帧总装工程（含真实 assets/xmas_pelican.glb）
+# 0. 获取伴生硬件仓中的真实 PCB 模型（或设置 XMAS_PELICAN_HARDWARE_DIR 指向本地 hardware-test 克隆）
+curl -L -o assets/xmas_pelican.glb \
+  https://raw.githubusercontent.com/seteiro/hardware-test/main/pcb/02-xmas-pelican-bike-light/build/xmas_pelican.glb
+curl -L -o assets/components_manifest.json \
+  https://raw.githubusercontent.com/seteiro/hardware-test/main/pcb/02-xmas-pelican-bike-light/build/components_manifest.json
+
+# 1. 构建完整 900 帧总装工程（含真实 xmas_pelican.glb）
 blender -b --factory-startup -P src/build_film.py
 
 # 2. 纯 CPU 50 项独立物理与真 PCB 审计（目标 0 FAIL）

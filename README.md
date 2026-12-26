@@ -199,7 +199,10 @@ python3 tools/qa_motion_v3.py ./output/dune_arrakis_48s_v3_final.mp4 \
 ```bash
 cd animation-test/projects/xmas-pelican-pcb-comedy-m4
 
-# 1. 构建 900 帧工程（真实导入 assets/xmas_pelican.glb）并跑 50 项纯 CPU 审计（0 FAIL）
+# 0. 获取伴生硬件仓（seteiro/hardware-test）中的真实 PCB 模型（或设置 XMAS_PELICAN_HARDWARE_DIR）
+export XMAS_PELICAN_HARDWARE_DIR=/path/to/hardware-test/pcb/02-xmas-pelican-bike-light/build
+
+# 1. 构建 900 帧工程（真实导入 xmas_pelican.glb）并跑 50 项纯 CPU 审计（0 FAIL）
 blender -b --factory-startup -P src/build_film.py
 blender -b --factory-startup -P tools/contact_audit.py -- \
   --blend xmas_pelican_m4.blend --report output/audit_report.json

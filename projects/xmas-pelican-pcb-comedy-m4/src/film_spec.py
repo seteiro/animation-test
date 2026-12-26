@@ -9,7 +9,23 @@ PROJECT_ROOT = WORK_DIR
 SRC_DIR = os.path.join(WORK_DIR, "src")
 OUT_DIR = os.path.join(WORK_DIR, "output")
 KEYFRAMES_DIR = os.path.join(WORK_DIR, "keyframes")
-ASSETS_DIR = os.path.join(WORK_DIR, "assets")
+
+# Hardware PCB assets live in the companion hardware repo:
+#   https://github.com/seteiro/hardware-test/tree/main/pcb/02-xmas-pelican-bike-light/build
+# Override with XMAS_PELICAN_HARDWARE_DIR or place files in ./assets/.
+def _resolve_hardware_dir():
+    env_dir = os.environ.get("XMAS_PELICAN_HARDWARE_DIR", "").strip()
+    if env_dir:
+        return env_dir
+    for cand in (
+        os.path.join(WORK_DIR, "assets"),
+        os.path.normpath(os.path.join(WORK_DIR, "..", "..", "..", "hardware-test", "pcb", "02-xmas-pelican-bike-light", "build")),
+    ):
+        if os.path.isfile(os.path.join(cand, "xmas_pelican.glb")):
+            return cand
+    return os.path.join(WORK_DIR, "assets")
+
+ASSETS_DIR = _resolve_hardware_dir()
 
 REAL_PCB_GLB = os.path.join(ASSETS_DIR, "xmas_pelican.glb")
 MANIFEST_JSON = os.path.join(ASSETS_DIR, "components_manifest.json")
