@@ -1,0 +1,49 @@
+{
+  "device": "METAL / Apple M5 (GPU - 10 cores)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "samples": 48,
+  "blender": "4.3.2",
+  "shots": [
+    {
+      "file": "01_hero_establish.png",
+      "frame": 24,
+      "camera": "RedCoast_HeroCam",
+      "seconds": 16.66
+    },
+    {
+      "file": "02_dish_closeup.png",
+      "frame": 150,
+      "camera": "QA_02_dish_closeup",
+      "seconds": 17.152
+    },
+    {
+      "file": "03_bunker_detail.png",
+      "frame": 100,
+      "camera": "QA_03_bunker_detail",
+      "seconds": 19.008
+    },
+    {
+      "file": "04_beam_climax.png",
+      "frame": 240,
+      "camera": "RedCoast_HeroCam",
+      "seconds": 18.651
+    },
+    {
+      "file": "05_aerial_overview.png",
+      "frame": 200,
+      "camera": "QA_05_aerial_overview",
+      "seconds": 23.436
+    }
+  ],
+  "total_render_seconds": 94.907,
+  "complete": true,
+  "estimate": {
+    "frames": 288,
+    "seconds_at_720p": 5031.0,
+    "seconds_at_1080p": 11319.8,
+    "method": "Hero shots weighted by pre/post ignition frames, scaled by pixel count. First frame includes startup costs. Excludes encoding."
+  }
+}

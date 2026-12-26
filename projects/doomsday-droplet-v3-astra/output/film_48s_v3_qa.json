@@ -1,0 +1,37 @@
+{
+  "title": "THE DOOMSDAY BATTLE · 2205 (48s V3 Final Cut — 8-Class Fleet + Close Blast + Full-Screen Total Annihilation Inferno)",
+  "file": "./output/doomsday_battle_48s_v3_final.mp4",
+  "bytes": 307037837,
+  "sha256": "bb61cd8dd439754749343c74be364d83210e46f9659b9248ecb63e5af6037ec5",
+  "duration_sec": 48.0,
+  "frames": 1152,
+  "fps": 24,
+  "resolution": "1920x804",
+  "samples_per_pixel": 96,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "bitrate_kbps": 50915,
+    "crf": 16,
+    "faststart": true
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "lufs": -15.0,
+    "lra_lu": 11.3,
+    "true_peak_dbfs": -1.7
+  },
+  "act6b_v3_upgrade": {
+    "new_frames": 120,
+    "broken_hulls": 50,
+    "debris_elements": 864,
+    "finale_vdb_volumes": 30,
+    "render_minutes_on_5070ti": 64.5
+  },
+  "full_decode_errors": 0,
+  "black_frames_detected": 0
+}
