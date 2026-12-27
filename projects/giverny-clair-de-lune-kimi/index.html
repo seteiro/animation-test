@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giverny — Water Lilies &amp; Japanese Footbridge</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23233f31'/%3E%3Cpath%20d='M5%2020c4-8%2018-8%2022%200'%20fill='none'%20stroke='%237fa489'%20stroke-width='2.5'%20stroke-linecap='round'/%3E%3Ccircle%20cx='21'%20cy='9'%20r='3'%20fill='%23e8d9a0'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js",
+      "three/addons/": "./vendor/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="canvas-root" aria-hidden="true"></div>
+
+  <div id="hud">
+    <div class="cinema-caption" aria-label="Giverny by Kimi K3.2 Flash">GIVERNY <span aria-hidden="true">·</span> KIMI K3.2 FLASH</div>
+    <div id="sun-pill" role="group" aria-label="Time of day and sound">
+      <div class="sun-row">
+        <input id="sun-slider" type="range" min="0" max="1" step="0.001" value="0.22" aria-label="Time of day from Morning through Noon and Golden to Moon" />
+        <button id="audio-toggle" type="button" title="Play Clair de Lune (M)" aria-label="Toggle Clair de Lune felt piano and ambience" aria-pressed="false">♪</button>
+        <button id="hud-toggle" type="button" title="Hide interface (H)" aria-label="Hide interface">H</button>
+      </div>
+      <div class="sun-labels" role="group" aria-label="Time of day presets">
+        <button type="button" class="time-label" data-time="0.12" data-label="Morning">Morning</button>
+        <span class="sep" aria-hidden="true">·</span>
+        <button type="button" class="time-label" data-time="0.42" data-label="Noon">Noon</button>
+        <span class="sep" aria-hidden="true">·</span>
+        <button type="button" class="time-label" data-time="0.70" data-label="Golden">Golden</button>
+        <span class="sep" aria-hidden="true">·</span>
+        <button type="button" class="time-label" data-time="0.96" data-label="Moon">Moon</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
