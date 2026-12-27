@@ -1,0 +1,425 @@
+{
+  "tool": "contact_audit.py",
+  "task": "CLOCK-DIRECTOR-06",
+  "blend": "clocktower_heart.blend",
+  "blender": "4.3.2",
+  "generated_at": "2026-12-27T18:01:42",
+  "contract": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "frames": [
+      1,
+      720
+    ],
+    "qa_keyframes": [
+      84,
+      198,
+      288,
+      432,
+      576,
+      684
+    ],
+    "hero_socket_xyz": [
+      0.0,
+      1.28,
+      0.86
+    ]
+  },
+  "summary": {
+    "total": 55,
+    "pass": 55,
+    "fail": 0,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "id": "C1.1",
+      "group": "C1",
+      "title": "分辨率 1920x1080 @100%",
+      "status": "PASS",
+      "detail": "1920x1080 @100%"
+    },
+    {
+      "id": "C1.2",
+      "group": "C1",
+      "title": "帧率 24 fps",
+      "status": "PASS",
+      "detail": "24/1.0"
+    },
+    {
+      "id": "C1.3",
+      "group": "C1",
+      "title": "帧范围 1..720",
+      "status": "PASS",
+      "detail": "f1..f720"
+    },
+    {
+      "id": "C1.4",
+      "group": "C1",
+      "title": "零 FONT 物体",
+      "status": "PASS",
+      "detail": "0 个"
+    },
+    {
+      "id": "C1.5",
+      "group": "C1",
+      "title": "零 Driver",
+      "status": "PASS",
+      "detail": "0 个"
+    },
+    {
+      "id": "C1.6",
+      "group": "C1",
+      "title": "零 NaN / Inf (物体矩阵 / 顶点 / 关键帧)",
+      "status": "PASS",
+      "detail": "全部有限"
+    },
+    {
+      "id": "C1.7",
+      "group": "C1",
+      "title": "视图变换 Standard (赛璐璐冷蓝/暖金反差)",
+      "status": "PASS",
+      "detail": "Standard"
+    },
+    {
+      "id": "C1.8",
+      "group": "C1",
+      "title": "合成器锁定 CPU",
+      "status": "PASS",
+      "detail": "CPU"
+    },
+    {
+      "id": "C1.9",
+      "group": "C1",
+      "title": "场景相机 = HeroCam",
+      "status": "PASS",
+      "detail": "HeroCam"
+    },
+    {
+      "id": "C2.0",
+      "group": "C2",
+      "title": "ClockRobot 网格可定位",
+      "status": "PASS",
+      "detail": "65 个部件"
+    },
+    {
+      "id": "C2.1",
+      "group": "C2",
+      "title": "f84 站姿最低点贴 Z=0",
+      "status": "PASS",
+      "detail": "min_z = +0.00000 m"
+    },
+    {
+      "id": "C2.2",
+      "group": "C2",
+      "title": "f84 站位 ≈ act1_stand_pos",
+      "status": "PASS",
+      "detail": "root = (-0.160, 0.680, 0.000), 偏差 0.063 m"
+    },
+    {
+      "id": "C2.3",
+      "group": "C2",
+      "title": "f684 Act 4 坐姿最低点贴 Z=0",
+      "status": "PASS",
+      "detail": "min_z = -0.00000 m"
+    },
+    {
+      "id": "C2.4",
+      "group": "C2",
+      "title": "f684 落座于 act4_rest_pos",
+      "status": "PASS",
+      "detail": "root = (1.720, 1.080, 0.000), 偏差 0.0000 m"
+    },
+    {
+      "id": "C3.1",
+      "group": "C3",
+      "title": "9 颗契约齿轮全部存在",
+      "status": "PASS",
+      "detail": "9 / 9"
+    },
+    {
+      "id": "C3.2",
+      "group": "C3",
+      "title": "齿轮位置对齐 GEARS_CONTRACT",
+      "status": "PASS",
+      "detail": "最大偏差 0.0000 mm"
+    },
+    {
+      "id": "C3.3",
+      "group": "C3",
+      "title": "齿数 / 模数属性与契约一致",
+      "status": "PASS",
+      "detail": "9/9 一致"
+    },
+    {
+      "id": "C3.4",
+      "group": "C3",
+      "title": "f84 全组按契约齿比转动",
+      "status": "PASS",
+      "detail": "最大齿比误差 8.98e-06"
+    },
+    {
+      "id": "C3.5",
+      "group": "C3",
+      "title": "f84 9 颗齿轮均在转动",
+      "status": "PASS",
+      "detail": "9 / 9"
+    },
+    {
+      "id": "C3.6",
+      "group": "C3",
+      "title": "f288 全组停转 (且自 f204 卡死)",
+      "status": "PASS",
+      "detail": "9 / 9"
+    },
+    {
+      "id": "C3.7",
+      "group": "C3",
+      "title": "f576 齿轮组重启 (小齿轮已被心脏齿轮取代)",
+      "status": "PASS",
+      "detail": "8 / 8"
+    },
+    {
+      "id": "C4.1",
+      "group": "C4",
+      "title": "4 个城区灯光功率节点可定位",
+      "status": "PASS",
+      "detail": "4 个城区"
+    },
+    {
+      "id": "C4.2",
+      "group": "C4",
+      "title": "f84 四城区全部点亮 (power ≈ 1.0)",
+      "status": "PASS",
+      "detail": "1.000, 1.000, 1.000, 1.000"
+    },
+    {
+      "id": "C4.3",
+      "group": "C4",
+      "title": "f288 四城区全部熄灭 (power ≤ 0.05)",
+      "status": "PASS",
+      "detail": "0.020, 0.020, 0.020, 0.020"
+    },
+    {
+      "id": "C4.4",
+      "group": "C4",
+      "title": "f684 四城区全部重燃 (power ≥ 1.2)",
+      "status": "PASS",
+      "detail": "1.750, 1.750, 1.750, 1.750"
+    },
+    {
+      "id": "C5.0",
+      "group": "C5",
+      "title": "Hero_HeartGear 存在",
+      "status": "PASS",
+      "detail": "Hero_HeartGear"
+    },
+    {
+      "id": "C5.1",
+      "group": "C5",
+      "title": "f576 心脏精准锁入 (0.0, 1.28, 0.86)",
+      "status": "PASS",
+      "detail": "(0.00000, 1.28000, 0.86000) 偏差 0.0001 mm"
+    },
+    {
+      "id": "C5.2",
+      "group": "C5",
+      "title": "f576 心脏随齿轮组旋转",
+      "status": "PASS",
+      "detail": "Δrot_y = +0.007784 rad"
+    },
+    {
+      "id": "C5.3",
+      "group": "C5",
+      "title": "f560..f720 心脏始终锁在轴心",
+      "status": "PASS",
+      "detail": "最大偏差 0.0002 mm"
+    },
+    {
+      "id": "C6.84.cam",
+      "group": "C6",
+      "title": "f84 相机位于塔内自由空间 (无穿墙)",
+      "status": "PASS",
+      "detail": "cam = (-2.100, -3.327, 0.850)"
+    },
+    {
+      "id": "C6.84.Robot_ChestAnchor",
+      "group": "C6",
+      "title": "f84 主体 Robot_ChestAnchor NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.559, 0.258, depth 4.40 m)"
+    },
+    {
+      "id": "C6.84.Robot_ChestAnchor.los",
+      "group": "C6",
+      "title": "f84 相机→Robot_ChestAnchor 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    },
+    {
+      "id": "C6.84.Head_Shell",
+      "group": "C6",
+      "title": "f84 主体 Head_Shell NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.540, 0.368, depth 4.48 m)"
+    },
+    {
+      "id": "C6.84.Head_Shell.los",
+      "group": "C6",
+      "title": "f84 相机→Head_Shell 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    },
+    {
+      "id": "C6.198.cam",
+      "group": "C6",
+      "title": "f198 相机位于塔内自由空间 (无穿墙)",
+      "status": "PASS",
+      "detail": "cam = (-0.879, 1.148, 1.003)"
+    },
+    {
+      "id": "C6.198.Hero_Pinion_Shaft",
+      "group": "C6",
+      "title": "f198 主体 Hero_Pinion_Shaft NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.057, 0.324, depth 0.79 m)"
+    },
+    {
+      "id": "C6.198.Hero_Pinion_Shaft.los",
+      "group": "C6",
+      "title": "f198 相机→Hero_Pinion_Shaft 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    },
+    {
+      "id": "C6.198.Head_Shell",
+      "group": "C6",
+      "title": "f198 主体 Head_Shell NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.787, 0.503, depth 0.84 m)"
+    },
+    {
+      "id": "C6.198.Head_Shell.los",
+      "group": "C6",
+      "title": "f198 相机→Head_Shell 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    },
+    {
+      "id": "C6.288.cam",
+      "group": "C6",
+      "title": "f288 相机位于塔内自由空间 (无穿墙)",
+      "status": "PASS",
+      "detail": "cam = (-0.950, 1.057, 1.080)"
+    },
+    {
+      "id": "C6.288.Head_Shell",
+      "group": "C6",
+      "title": "f288 主体 Head_Shell NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.775, 0.426, depth 0.93 m)"
+    },
+    {
+      "id": "C6.288.Head_Shell.los",
+      "group": "C6",
+      "title": "f288 相机→Head_Shell 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    },
+    {
+      "id": "C6.432.cam",
+      "group": "C6",
+      "title": "f432 相机位于塔内自由空间 (无穿墙)",
+      "status": "PASS",
+      "detail": "cam = (0.876, -2.352, 0.940)"
+    },
+    {
+      "id": "C6.432.Head_Shell",
+      "group": "C6",
+      "title": "f432 主体 Head_Shell NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.455, 0.519, depth 2.87 m)"
+    },
+    {
+      "id": "C6.432.Head_Shell.los",
+      "group": "C6",
+      "title": "f432 相机→Head_Shell 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    },
+    {
+      "id": "C6.432.Hero_HeartGear",
+      "group": "C6",
+      "title": "f432 主体 Hero_HeartGear NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.434, 0.187, depth 2.79 m)"
+    },
+    {
+      "id": "C6.432.Hero_HeartGear.los",
+      "group": "C6",
+      "title": "f432 相机→Hero_HeartGear 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    },
+    {
+      "id": "C6.576.cam",
+      "group": "C6",
+      "title": "f576 相机位于塔内自由空间 (无穿墙)",
+      "status": "PASS",
+      "detail": "cam = (0.000, -3.564, 1.492)"
+    },
+    {
+      "id": "C6.576.Hero_HeartGear",
+      "group": "C6",
+      "title": "f576 主体 Hero_HeartGear NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.500, 0.270, depth 4.82 m)"
+    },
+    {
+      "id": "C6.576.Hero_HeartGear.los",
+      "group": "C6",
+      "title": "f576 相机→Hero_HeartGear 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    },
+    {
+      "id": "C6.684.cam",
+      "group": "C6",
+      "title": "f684 相机位于塔内自由空间 (无穿墙)",
+      "status": "PASS",
+      "detail": "cam = (0.700, -3.950, 1.250)"
+    },
+    {
+      "id": "C6.684.Head_Shell",
+      "group": "C6",
+      "title": "f684 主体 Head_Shell NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.704, 0.303, depth 5.03 m)"
+    },
+    {
+      "id": "C6.684.Head_Shell.los",
+      "group": "C6",
+      "title": "f684 相机→Head_Shell 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    },
+    {
+      "id": "C6.684.Robot_ChestAnchor",
+      "group": "C6",
+      "title": "f684 主体 Robot_ChestAnchor NDC 在视野内",
+      "status": "PASS",
+      "detail": "ndc = (0.703, 0.215, depth 4.95 m)"
+    },
+    {
+      "id": "C6.684.Robot_ChestAnchor.los",
+      "group": "C6",
+      "title": "f684 相机→Robot_ChestAnchor 视线无穿墙",
+      "status": "PASS",
+      "detail": "无建筑遮挡"
+    }
+  ],
+  "seconds": 0.07
+}

@@ -46,6 +46,7 @@
 | **[red-octopus-christmas-m4](projects/red-octopus-christmas-m4/)** | **《圣诞小红章鱼的礼物工坊》**<br>*Preparing Christmas Gifts* | **MiniMax-M4 (MAX)** · 多代理并行纯代码制作 | **30 s · 1920×1080 · 24 fps**<br>Blender 4.3 Cycles OptiX · 48 kHz 立体声 | **68 PASS / 0 FAIL / 0 WARN**<br>物理接触 + 6 机位构图审计 | [🎬 MP4](demos/red-octopus-christmas-m4-preview.mp4) · [🖼️ QA](demos/red-octopus-christmas-m4-qa.png) |
 | **[stepfun-christmas-v2-step5](projects/stepfun-christmas-v2-step5/)** | **《抢救金勾大作战 · Christmas is Saved!》v2.4** | **Step-5 (MAX) × DeepSeek-V4.1-Flash (MAX) + StepAudio-2.5-TTS**<br>Step-5 实现 · DeepSeek 独立审计 · StepAudio 英文配音 | **30 s · 1920×1080 · 24 fps**<br>Cycles OptiX · 约 63k 顶点 · 450 束松针高定树 · 一体化流线大肥鱼骑乘 · 电影暖光泛晕 · 英文配音 + 双语字幕 | DeepSeek 独立边界审计<br>发布门禁：`summary.fail == 0` + 720 帧完整性 + 人工 QA | [🎬 MP4](demos/stepfun-christmas-v2-step5-preview.mp4) · [🖼️ QA](demos/stepfun-christmas-v2-step5-qa.png) |
 | **[xmas-pelican-pcb-comedy-m4](projects/xmas-pelican-pcb-comedy-m4/)** | **《鹈鹕被液压机按成圣诞 PCB》**<br>*Xmas Pelican PCB Comedy* | **MiniMax-M4 (MAX)** · 多代理并行纯代码 + 真实双层 PCB `xmas_pelican.glb` 硬切 + 84 BPM 慵懒圣诞爵士与方案 C 震天轰隆隆 | **30 s · 1920×1080 · 30 fps**<br>Blender 4.3 Cycles OptiX (48 SPP) · 蓬松白羽圣诞帽鹈鹕 & 镀铬单车 · 液压压板砸扁硬切真 PCB · 6 颗真焊盘 LED 点亮 · 双波 C0 整屏剧震 · 零文字叠加 | **48 PASS / 0 FAIL**<br>50 项物理接触 + 真 PCB/LED 对齐审计 + 6 关键帧原图终审 + MP4 四频段响度验证 | [🎬 MP4](demos/xmas-pelican-pcb-comedy-m4-preview.mp4) · [🖼️ QA](demos/xmas-pelican-pcb-comedy-m4-qa.png) |
+| **[clocktower-heart-m4](projects/clocktower-heart-m4/)** | **《钟楼小机器人换心》**<br>*The Clocktower Robot's Heart* | **MiniMax-M4 (MAX)** · 多代理并行纯代码（三渲二赛璐璐 + 气刷柔光 + 30s 程序化配乐）· Antigravity 总控编排 + Nano Banana 概念参考图 | **30 s · 1920×1080 · 24 fps**<br>Blender 4.3 Cycles OptiX (48 SPP) · 9 齿轮精确渐开线啮合 · 底部铰链炉门胸舱 + 实体掏心/推心（最大间隙 `0.74 cm`）· 眼灯断电闪烁与虚弱演技 · 177 座都市多米诺熄灯/重燃 · 零文字叠加 | **55 PASS / 0 FAIL / 0 WARN**<br>独立 55 项机械/接触/视线审计 + 720 帧 0 黑帧/0 静帧对 + 奇偶平滑比 `1.00–1.04×` | [🎬 MP4](demos/clocktower-heart-m4-preview.mp4) · [🖼️ QA](demos/clocktower-heart-m4-qa.png) |
 
 > 所有项目平级并列：涵盖「科幻 Day 30 系列」（Day 01 红岸基地 · Day 02 木星舰队末日之战 · Day 03 沙丘厄拉科斯）与温馨圣诞喜剧、真实硬件 PCB 硬切短片及高动态救援配音。它们共享复现、审计和发布标准，不共享创作源码，也不互相覆盖。
 
@@ -70,6 +71,8 @@
 ```text
 animation-test/
 ├── demos/                                  # 全库统一预览入口
+│   ├── clocktower-heart-m4-preview.mp4
+│   ├── clocktower-heart-m4-qa.png
 │   ├── doomsday-droplet-v3-astra-preview.mp4
 │   ├── doomsday-droplet-v3-astra-qa.png
 │   ├── dune-arrakis-v3-astra-preview.mp4
@@ -80,18 +83,23 @@ animation-test/
 │   ├── red-octopus-christmas-m4-qa.png
 │   ├── stepfun-christmas-v2-step5-preview.mp4
 │   ├── stepfun-christmas-v2-step5-qa.png
+│   ├── voight-kampff-v4-m4-preview.mp4
+│   ├── voight-kampff-v4-m4-qa.png
 │   ├── xmas-pelican-pcb-comedy-m4-preview.mp4
 │   └── xmas-pelican-pcb-comedy-m4-qa.png
 ├── projects/
+│   ├── clocktower-heart-m4/                # MiniMax-M4 (MAX) 三渲二治愈系《钟楼小机器人换心》30s 短片
 │   ├── doomsday-droplet-v3-astra/          # Astra (MAX) 三体·末日之战木星舰队 V3 48s 宽银幕短片
 │   ├── dune-arrakis-v3-astra/              # Astra (MAX) 科幻大场面 + Newton MPM 独立短片项目
 │   ├── red-coast-base-astra/               # Astra (MAX) 三体·红岸基地 1971 雪夜发射短片
 │   ├── red-octopus-christmas-m4/            # MiniMax-M4 (MAX) 独立短片项目
 │   ├── stepfun-christmas-v2-step5/          # Step-5 × DeepSeek + StepAudio 独立短片项目
+│   ├── voight-kampff-v4-m4/                # Antigravity × MiniMax-M4 (MAX) 银翼杀手审讯室 V4
 │   └── xmas-pelican-pcb-comedy-m4/          # MiniMax-M4 (MAX) 真实 PCB 硬切喜剧独立短片项目
 ├── shared/
 │   └── blender_studio_kit/                 # 可复用 Blender 工业工具与公共契约
 ├── skills/
+│   ├── blender-anime-npr-workflow/         # 三渲二动漫赛璐璐、描边与动态夸张可复用 Skill
 │   └── blender-code-animation/             # 多代理纯代码动画 Skill
 ├── tools/
 │   └── repo_sanitize_check.py              # 零依赖全仓脱敏扫描器
@@ -240,6 +248,33 @@ blender -b xmas_pelican_m4.blend --factory-startup --python-exit-code 1 \
 python3 src/mux_cozy_jazz_m4.py
 ```
 
+### 5 · MiniMax-M4 (MAX) —《钟楼小机器人换心》
+
+```bash
+cd animation-test/projects/clocktower-heart-m4
+
+# 1. 构建并打包 720 帧三渲二工程（同时出 6 张 CPU 快速 QA 关键帧）
+blender -b --factory-startup --python-exit-code 1 -P src/build_film.py -- --tag qa
+
+# 2. 55 项独立纯 CPU 硬审计（目标: 55 PASS / 0 FAIL / 0 WARN）
+blender -b clocktower_heart.blend --python-exit-code 1 \
+  -P tools/contact_audit.py -- --report output/audit_report.json
+
+# 3. 合成 30.000s / 48kHz 原创配乐与坍塌音效（自带 6 路四频段审计）
+python3 src/make_soundtrack.py
+
+# 4. NVIDIA GPU (OptiX / CUDA) 全片 720 帧断点续渲 + VSE 压制无声母带
+blender -b clocktower_heart.blend --threads 4 \
+  -P tools/render_gpu_optix.py -- \
+  --mode full --start 1 --end 720 --out-dir ./frames --samples 48 --device auto \
+  --encode-mp4 ./output/clocktower_heart_silent.mp4
+
+# 5. 音视频合流
+ffmpeg -y -i output/clocktower_heart_silent.mp4 -i output/clocktower_heart_30s.wav \
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -ac 2 \
+  -movflags +faststart clocktower_heart_30s.mp4
+```
+
 ### Sci-Fi Day 01 / 30 · Astra (MAX) —《三体 · 红岸基地》（1971）
 
 ```bash
@@ -292,7 +327,7 @@ projects/<project-slug>/
 
 ## 🧠 Reusable Blender Skill / 可复用动画 Skill
 
-将 [`skills/blender-code-animation/`](skills/blender-code-animation/) 复制到 Agent Skills 目录（如 `~/.agents/skills/`、`~/.claude/skills/` 或 `~/.gemini/config/skills/`），即可复用 **契约冻结 → 角色/道具/配乐并行 → 目视门禁 → 分幕动画 → 独立审计 → OptiX 渲染** 的完整工作流。跨项目公共工具约定位于 `shared/blender_studio_kit/`。
+将 [`skills/blender-code-animation/`](skills/blender-code-animation/) 与 [`skills/blender-anime-npr-workflow/`](skills/blender-anime-npr-workflow/) 复制到 Agent Skills 目录（如 `~/.agents/skills/`、`~/.claude/skills/` 或 `~/.gemini/config/skills/`），即可复用 **契约冻结 → 角色/道具/配乐并行 → 三渲二赛璐璐与气刷柔光 → 目视门禁 → 分幕动画 → 独立审计 → OptiX 渲染** 的完整工作流。跨项目公共工具约定位于 `shared/blender_studio_kit/`。
 
 ---
 
