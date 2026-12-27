@@ -1,26 +1,41 @@
 <h1 align="center">animation-test 🎬🐙🐳</h1>
 
 <p align="center">
-  <strong>Multi-Model Pure-Code 3D Animation Benchmark &amp; Open-Source Studio</strong><br>
-  多模型纯代码 3D 动画并行展示库 + 可复用 Blender 动画 Skill &amp; 工业工具包
+  <strong>Open-Source AI Animation &amp; Video Studio — Two Parallel Creative Tracks</strong><br>
+  双轨并行开源 AI 动画与影像工作室：Track A「LLM + Blender / WebGL 纯代码 3D 动画」｜ Track B「AI 视频模型影视工作流」
 </p>
 
 <p align="center">
-  An open-source collection of AI-coded 3D animated short films — one project per folder, every project on equal footing.<br>
-  一个持续生长的开源动画短片作品库：每个项目独立成片、独立复现，不做模型排名或优劣榜。
+  Two parallel tracks inside <code>main</code> — pure-code 3D animation benchmarks alongside AI video cinema workflows, organized by creative themes (Sci-Fi Day 30, Dragon Raja, etc.).<br>
+  一个持续生长的双轨开源作品库：在 <code>main</code> 内将「LLM + Blender 纯代码动画」与「视频生成模型工作流」平行并列，各自按主题系列独立沉淀。
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.blender.org/"><img src="https://img.shields.io/badge/Blender-4.3%2B-Cycles%20OptiX-orange.svg" alt="Blender 4.3+ Cycles OptiX"></a>
-  <img src="https://img.shields.io/badge/Assets-100%25%20Pure--Code-brightgreen.svg" alt="100% Pure-Code Assets">
-  <img src="https://img.shields.io/badge/Projects-Parallel%20Showcase-8b5cf6.svg" alt="Parallel Project Showcase">
-  <a href="#-the-kimi-flash-challenge-kimiflash-special--kimi-参赛特供"><img src="https://img.shields.io/badge/Kimi_Flash_Challenge-%23KimiFlash_Special-111827.svg" alt="Kimi Flash Challenge Special"></a>
-  <a href="#-sci-fi-day-30-series--科幻-day-30-系列"><img src="https://img.shields.io/badge/Sci--Fi%20Day%2030-Day%2004%20%2F%2030-0ea5e9.svg" alt="Sci-Fi Day 30: 4 / 30"></a>
-  <a href="projects/red-octopus-christmas-m4/output/audit_report_red_octopus.json"><img src="https://img.shields.io/badge/MiniMax%20Contact%20Audit-68%20PASS%20%2F%200%20FAIL-brightgreen.svg" alt="MiniMax Contact Audit: 68 PASS / 0 FAIL"></a>
+  <a href="#-track-a--llm--blender--webgl纯代码-3d-动画线"><img src="https://img.shields.io/badge/Track_A-LLM_%2B_Blender_3D-orange.svg" alt="Track A: LLM + Blender"></a>
+  <a href="#-track-b--ai-video-cinema视频模型影视工作流线"><img src="https://img.shields.io/badge/Track_B-AI_Video_Cinema-e11d48.svg" alt="Track B: AI Video Cinema"></a>
+  <a href="#-sci-fi-day-30-series--科幻-day-30-系列"><img src="https://img.shields.io/badge/Theme-Sci--Fi_Day_30_(04%2F30)-0ea5e9.svg" alt="Sci-Fi Day 30"></a>
+  <a href="#-dragon-raja-series--龙族主题"><img src="https://img.shields.io/badge/Theme-Dragon_Raja_龙族-dc2626.svg" alt="Dragon Raja"></a>
 </p>
 
 ---
+
+# 🎬 Track B · AI Video Cinema（视频模型影视工作流线）
+
+> 与 Track A（LLM + Blender 纯代码 3D 动画）完全平行，专注 **Midjourney v8.2 + Kling 3.0 Omni / MiniMax H3 / Gemini Omni 1.2 + Blender 两段式光学辉光/冲击后期 + 程序化音效 + 自动防卡死 QA** 的端到端 AI 视频影视管线。  
+> 通用脚本见 [`ai-video/pipeline/`](ai-video/pipeline/)，Agent 技能见 [`skills/ai-video-workflow/`](skills/ai-video-workflow/)。
+
+## 🐉 Dragon Raja Series / 龙族主题
+
+| Project / 项目 | Film / 短片 | Model &amp; Workflow Stack / 模型与工作流 | Frozen Spec / 冻结规格 | Verification / 验收 | Preview / 预览 |
+|---|---|---|---|---|---|
+| **[dragon-raja/uesugi-erii](ai-video/dragon-raja/uesugi-erii/)** | **《龙族 · 上杉绘梨衣》个人向概念短片**<br>*Uesugi Erii · Starlight Wedding* | **Midjourney v8.2（可见浏览器防风控自动化）+ Kling 3.0 Omni（首尾帧变天 / 单镜静→爆）+ Blender 4.3 两段式光学辉光/震动后期** | **40 s · 1920×1080 · 24 fps**<br>单镜晴空→血红末日黑龙变天 · `8.25s` 斩云重爆 · 90° 极高空流金莲花 · 冰蓝晶刃撕开 30m 流金星河 · 星辰幻影路明非消散婚礼 · CPU `FOG_GLOW` + 横向宽银幕光丝 + 程序化 Sub-Boom/剑鸣音效 | `qa_audit.py`（`960` 帧 · `0` 黑帧 · `0` 卡顿 · `0.000s` 音画漂移）+ 关键帧 1:1 像素复核 | [🎬 MP4](demos/uesugi-erii-dragonraja-preview.mp4) · [🖼️ QA](demos/uesugi-erii-dragonraja-qa.jpg) · [📂 Prompts &amp; Pipeline](ai-video/dragon-raja/uesugi-erii/) |
+
+![Uesugi Erii — Dragon Raja AI Video Cinema Showcase](demos/uesugi-erii-dragonraja-qa.jpg)
+
+---
+
+# 🧩 Track A · LLM + Blender / WebGL（纯代码 3D 动画线）
 
 ## ⚡ The Kimi Flash Challenge (`#KimiFlash`) Special / Kimi 参赛特供
 
