@@ -1,0 +1,65 @@
+{
+  "project": "voight-kampff-v4-m4",
+  "day": 4,
+  "duration_s": 24.0,
+  "fps": 24,
+  "resolution": "1920x804",
+  "frames": 576,
+  "v4_geometry_checks": "21/21 PASS (0.0000 mm grounding error, 0 NaN transforms, 0 oversized Cycles materials)",
+  "proof_128spp_audit": {
+    "S01": {
+      "luma_mean": 32.3,
+      "p05": 3.7,
+      "p50": 18.7,
+      "p95": 121.3,
+      "clip_pct": 0.0,
+      "crush_pct": 4.083,
+      "laplacian_std": 7.79,
+      "texturecheck_note": "module 'texturecheck' has no attribute 'inspect'",
+      "size_kb": 1695
+    },
+    "S02": {
+      "luma_mean": 43.01,
+      "p05": 5.9,
+      "p50": 26.0,
+      "p95": 142.5,
+      "clip_pct": 0.0,
+      "crush_pct": 0.851,
+      "laplacian_std": 10.13,
+      "texturecheck_note": "module 'texturecheck' has no attribute 'inspect'",
+      "size_kb": 1547
+    },
+    "S03": {
+      "luma_mean": 45.35,
+      "p05": 5.9,
+      "p50": 25.0,
+      "p95": 168.5,
+      "clip_pct": 0.0,
+      "crush_pct": 2.378,
+      "laplacian_std": 11.91,
+      "texturecheck_note": "module 'texturecheck' has no attribute 'inspect'",
+      "size_kb": 1644
+    },
+    "S04": {
+      "luma_mean": 56.67,
+      "p05": 6.3,
+      "p50": 29.0,
+      "p95": 187.7,
+      "clip_pct": 0.0,
+      "crush_pct": 0.535,
+      "laplacian_std": 4.27,
+      "texturecheck_note": "module 'texturecheck' has no attribute 'inspect'",
+      "size_kb": 1402
+    }
+  },
+  "final_master_motion_qa": {
+    "status": "QA_MOTION_PASS",
+    "frames": 576,
+    "black_count": 0,
+    "freeze_windows": [],
+    "min_mad": 1.2202,
+    "mean_mad": 2.2171,
+    "mean_luma": 45.53,
+    "sha256": "3fd0c73a262b6b4920acc226ef2f3b1b29b2c3a2f0270f48d92c10f5df1dd5ea"
+  }
+}
