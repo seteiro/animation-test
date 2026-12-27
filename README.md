@@ -15,9 +15,23 @@
   <a href="https://www.blender.org/"><img src="https://img.shields.io/badge/Blender-4.3%2B-Cycles%20OptiX-orange.svg" alt="Blender 4.3+ Cycles OptiX"></a>
   <img src="https://img.shields.io/badge/Assets-100%25%20Pure--Code-brightgreen.svg" alt="100% Pure-Code Assets">
   <img src="https://img.shields.io/badge/Projects-Parallel%20Showcase-8b5cf6.svg" alt="Parallel Project Showcase">
+  <a href="#-the-kimi-flash-challenge-kimiflash-special--kimi-参赛特供"><img src="https://img.shields.io/badge/Kimi_Flash_Challenge-%23KimiFlash_Special-111827.svg" alt="Kimi Flash Challenge Special"></a>
   <a href="#-sci-fi-day-30-series--科幻-day-30-系列"><img src="https://img.shields.io/badge/Sci--Fi%20Day%2030-Day%2004%20%2F%2030-0ea5e9.svg" alt="Sci-Fi Day 30: 4 / 30"></a>
   <a href="projects/red-octopus-christmas-m4/output/audit_report_red_octopus.json"><img src="https://img.shields.io/badge/MiniMax%20Contact%20Audit-68%20PASS%20%2F%200%20FAIL-brightgreen.svg" alt="MiniMax Contact Audit: 68 PASS / 0 FAIL"></a>
 </p>
+
+---
+
+## ⚡ The Kimi Flash Challenge (`#KimiFlash`) Special / Kimi 参赛特供
+
+> **Special WebGL2 Contest Entry for [`@KimiProduct` The Kimi Flash Challenge (`#KimiFlash`)](https://x.com/KimiProduct/status/2135345140579590287)** — built with **Kimi K3.2 Flash**, 100% pure code, zero external 3D models, zero external textures, zero audio files, zero build step.  
+> **为 Kimi K3.2 Flash 官方挑战赛（`#KimiFlash`）特别制作的纯代码实时 3D 参赛特供作品**，支持浏览器一键交互试玩。
+
+| Project / 项目 | Experience / 作品 | Model &amp; Creative Stack / 模型与创作栈 | Frozen Spec / 冻结规格 | Verification / 验收 | Play &amp; Preview / 试玩与预览 |
+|---|---|---|---|---|---|
+| **[giverny-clair-de-lune-kimi](projects/giverny-clair-de-lune-kimi/)** | **《吉维尼 · 月光》**<br>*Giverny · Clair de Lune* | **Kimi K3.2 Flash** · 100% 纯代码 Three.js r170 + GLSL + Web Audio API（零外部模型/贴图/音频/构建步骤） | **实时 4× MSAA WebGL2 · 26 s 1080p 30fps 成片**<br>1280×1280 HalfFloat 真实平面镜面反射（Lengyel 斜裁）· 晨雾/正午/黄昏/月夜四时光影 · 368 串全 3D 立体紫藤 + 1,350 根立体垂柳枝 + 8,150 株草叶 + 75 只月夜萤火虫 · 实时合成德彪西《月光》毡音钢琴 | Playwright WebGL2 全景/特写 0 报错（`samples=4`, `glError=0`）+ 26 s 1080p 成片 0 黑帧/0 静帧/1:1 像素复核 | [🌐 Live Demo](https://seteiro.github.io/animation-test/projects/giverny-clair-de-lune-kimi/) · [🎬 MP4](demos/giverny-clair-de-lune-kimi-preview.mp4) · [🖼️ QA](demos/giverny-clair-de-lune-kimi-qa.png) |
+
+![Giverny Clair de Lune — Kimi K3.2 Flash 4-Mood QA](demos/giverny-clair-de-lune-kimi-qa.png)
 
 ---
 
@@ -77,6 +91,8 @@ animation-test/
 │   ├── doomsday-droplet-v3-astra-qa.png
 │   ├── dune-arrakis-v3-astra-preview.mp4
 │   ├── dune-arrakis-v3-astra-qa.png
+│   ├── giverny-clair-de-lune-kimi-preview.mp4
+│   ├── giverny-clair-de-lune-kimi-qa.png
 │   ├── red-coast-base-astra-preview.mp4
 │   ├── red-coast-base-astra-qa.png
 │   ├── red-octopus-christmas-m4-preview.mp4
@@ -91,6 +107,7 @@ animation-test/
 │   ├── clocktower-heart-m4/                # MiniMax-M4 (MAX) 三渲二治愈系《钟楼小机器人换心》30s 短片
 │   ├── doomsday-droplet-v3-astra/          # Astra (MAX) 三体·末日之战木星舰队 V3 48s 宽银幕短片
 │   ├── dune-arrakis-v3-astra/              # Astra (MAX) 科幻大场面 + Newton MPM 独立短片项目
+│   ├── giverny-clair-de-lune-kimi/         # Kimi K3.2 Flash (#KimiFlash) 参赛特供 · 纯代码写实 3D《吉维尼·月光》WebGL2 实时交互场景
 │   ├── red-coast-base-astra/               # Astra (MAX) 三体·红岸基地 1971 雪夜发射短片
 │   ├── red-octopus-christmas-m4/            # MiniMax-M4 (MAX) 独立短片项目
 │   ├── stepfun-christmas-v2-step5/          # Step-5 × DeepSeek + StepAudio 独立短片项目
