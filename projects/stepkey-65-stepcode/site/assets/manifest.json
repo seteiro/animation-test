@@ -1,0 +1,10 @@
+{
+  "hero": "assets/hero_f560.jpg",
+  "exploded": "assets/exploded_f60.jpg",
+  "qa_sheet": "assets/v3_sheet.jpg",
+  "qa_version": "qa_v3",
+  "audio": "assets/stepkey65_24s.wav",
+  "audit": "assets/audit_report.json",
+  "mp4_ready": true,
+  "comparison": "assets/v2_vs_v3.jpg"
+}

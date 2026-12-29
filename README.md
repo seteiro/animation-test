@@ -76,6 +76,7 @@
 | **[stepfun-christmas-v2-step5](projects/stepfun-christmas-v2-step5/)** | **《抢救金勾大作战 · Christmas is Saved!》v2.4** | **Step-5 (MAX) × DeepSeek-V4.1-Flash (MAX) + StepAudio-2.5-TTS**<br>Step-5 实现 · DeepSeek 独立审计 · StepAudio 英文配音 | **30 s · 1920×1080 · 24 fps**<br>Cycles OptiX · 约 63k 顶点 · 450 束松针高定树 · 一体化流线大肥鱼骑乘 · 电影暖光泛晕 · 英文配音 + 双语字幕 | DeepSeek 独立边界审计<br>发布门禁：`summary.fail == 0` + 720 帧完整性 + 人工 QA | [🎬 MP4](demos/stepfun-christmas-v2-step5-preview.mp4) · [🖼️ QA](demos/stepfun-christmas-v2-step5-qa.png) |
 | **[xmas-pelican-pcb-comedy-m4](projects/xmas-pelican-pcb-comedy-m4/)** | **《鹈鹕被液压机按成圣诞 PCB》**<br>*Xmas Pelican PCB Comedy* | **MiniMax-M4 (MAX)** · 多代理并行纯代码 + 真实双层 PCB `xmas_pelican.glb` 硬切 + 84 BPM 慵懒圣诞爵士与方案 C 震天轰隆隆 | **30 s · 1920×1080 · 30 fps**<br>Blender 4.3 Cycles OptiX (48 SPP) · 蓬松白羽圣诞帽鹈鹕 & 镀铬单车 · 液压压板砸扁硬切真 PCB · 6 颗真焊盘 LED 点亮 · 双波 C0 整屏剧震 · 零文字叠加 | **48 PASS / 0 FAIL**<br>50 项物理接触 + 真 PCB/LED 对齐审计 + 6 关键帧原图终审 + MP4 四频段响度验证 | [🎬 MP4](demos/xmas-pelican-pcb-comedy-m4-preview.mp4) · [🖼️ QA](demos/xmas-pelican-pcb-comedy-m4-qa.png) |
 | **[clocktower-heart-m4](projects/clocktower-heart-m4/)** | **《钟楼小机器人换心》**<br>*The Clocktower Robot's Heart* | **MiniMax-M4 (MAX)** · 多代理并行纯代码（三渲二赛璐璐 + 气刷柔光 + 30s 程序化配乐）· Antigravity 总控编排 + Nano Banana 概念参考图 | **30 s · 1920×1080 · 24 fps**<br>Blender 4.3 Cycles OptiX (48 SPP) · 9 齿轮精确渐开线啮合 · 底部铰链炉门胸舱 + 实体掏心/推心（最大间隙 `0.74 cm`）· 眼灯断电闪烁与虚弱演技 · 177 座都市多米诺熄灯/重燃 · 零文字叠加 | **55 PASS / 0 FAIL / 0 WARN**<br>独立 55 项机械/接触/视线审计 + 720 帧 0 黑帧/0 静帧对 + 奇偶平滑比 `1.00–1.04×` | [🎬 MP4](demos/clocktower-heart-m4-preview.mp4) · [🖼️ QA](demos/clocktower-heart-m4-qa.png) |
+| **[stepkey-65-stepcode](projects/stepkey-65-stepcode/)** | **《STEP-KEY 65》v3.1**<br>*Pure-Code Industrial Design Macro Film* | **Step Code Desktop (Step-5 MAX, 13 并行子智能体)** · 100% 纯代码 Blender + 4K 沉金 PCB + 3D SMD 元器件 + 程序化 Thocky 机械键盘 ASMR + 静态发布会页 | **24 s · 1920×1080 · 24 fps (`1.33×` 超采样)**<br>Blender 4.3/4.5 Cycles OptiX (128 SPP · `2560×1440 → Lanczos 1080p` · `BLACKMAN_HARRIS 1.85` · `RGB_ALBEDO_NORMAL ACCURATE`) · 67 颗透明机械轴 + 双质感微磨砂/抛光烟熏键帽 + 拉丝香槟金定位板 + 菱形滚花双黄铜旋钮 + 四层阶梯金回车键 + 零文字叠加 | **21 PASS / 0 FAIL (接触审计) + 46/46 发布门禁**<br>时域边缘稳定审计 PASS + 576 帧 0 黑帧/0 静帧对 + 精确 `24.00s` 音画对齐 | [🎬 MP4](demos/stepkey-65-stepcode-preview.mp4) · [🖼️ QA](demos/stepkey-65-stepcode-qa.png) · [🌐 Launch Site](projects/stepkey-65-stepcode/site/index.html) |
 
 > 所有项目平级并列：涵盖「科幻 Day 30 系列」（Day 01 红岸基地 · Day 02 木星舰队末日之战 · Day 03 沙丘厄拉科斯）与温馨圣诞喜剧、真实硬件 PCB 硬切短片及高动态救援配音。它们共享复现、审计和发布标准，不共享创作源码，也不互相覆盖。
 
@@ -114,6 +115,8 @@ animation-test/
 │   ├── red-octopus-christmas-m4-qa.png
 │   ├── stepfun-christmas-v2-step5-preview.mp4
 │   ├── stepfun-christmas-v2-step5-qa.png
+│   ├── stepkey-65-stepcode-preview.mp4
+│   ├── stepkey-65-stepcode-qa.png
 │   ├── voight-kampff-v4-m4-preview.mp4
 │   ├── voight-kampff-v4-m4-qa.png
 │   ├── xmas-pelican-pcb-comedy-m4-preview.mp4
@@ -126,6 +129,7 @@ animation-test/
 │   ├── red-coast-base-astra/               # Astra (MAX) 三体·红岸基地 1971 雪夜发射短片
 │   ├── red-octopus-christmas-m4/            # MiniMax-M4 (MAX) 独立短片项目
 │   ├── stepfun-christmas-v2-step5/          # Step-5 × DeepSeek + StepAudio 独立短片项目
+│   ├── stepkey-65-stepcode/                 # Step Code Desktop (13 子智能体并行) 工业设计微距《STEP-KEY 65》v3.1 超采样短片 + 发布会页
 │   ├── voight-kampff-v4-m4/                # Antigravity × MiniMax-M4 (MAX) 银翼杀手审讯室 V4
 │   └── xmas-pelican-pcb-comedy-m4/          # MiniMax-M4 (MAX) 真实 PCB 硬切喜剧独立短片项目
 ├── shared/

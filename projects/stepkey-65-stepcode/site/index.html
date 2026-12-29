@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070809">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta name="description" content="STEP-KEY 65 v3 — a 67-key study in obsidian, titanium, and controlled motion. Compare v2 and v3 finishes, explore the hardware contract, and watch the 24-second film.">
+  <title>STEP—KEY 65 / V3 Finish</title>
+  <style>
+    :root {
+      --bg: #070809;
+      --panel: #0d0f11;
+      --panel-2: #131619;
+      --ink: #f3efe7;
+      --muted: #a5a39d;
+      --champagne: #c9a66b;
+      --amber: #ff9e3d;
+      --violet: #a78bfa;
+      --line: rgba(243, 239, 231, 0.14);
+      --line-strong: rgba(243, 239, 231, 0.24);
+      --radius: 22px;
+      --max: 1240px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 78% 8%, rgba(201, 166, 107, 0.09), transparent 28rem),
+        radial-gradient(circle at 8% 42%, rgba(167, 139, 250, 0.045), transparent 32rem),
+        linear-gradient(180deg, #08090a 0%, #070809 45%, #090a0b 100%);
+    }
+    [hidden] { display: none !important; }
+    img, video { display: block; max-width: 100%; }
+    button, input { font: inherit; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--champagne); color: #090a0b; }
+    :focus-visible { outline: 2px solid var(--champagne); outline-offset: 4px; }
+
+    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--bg);
+      transform: translateY(-160%);
+      transition: transform 180ms ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--champagne);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 16px rgba(255, 158, 61, 0.7);
+    }
+    .section { padding: clamp(76px, 10vw, 148px) 0; }
+    .section--tight { padding-top: clamp(54px, 7vw, 92px); }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: clamp(30px, 5vw, 58px);
+    }
+    .section-head__copy { max-width: 720px; }
+    .section-index {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--champagne);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2.25rem, 5.4vw, 4.9rem);
+      font-weight: 560;
+      letter-spacing: -0.055em;
+      line-height: 0.98;
+    }
+    h3 {
+      margin-bottom: 10px;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .lede {
+      max-width: 620px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.7vw, 1.16rem);
+      line-height: 1.7;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 620;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .button:hover { background: rgba(243, 239, 231, 0.06); border-color: var(--champagne); }
+    .button:active { transform: translateY(1px); }
+    .button--primary { background: var(--champagne); border-color: var(--champagne); color: #111214; }
+    .button--primary:hover { background: #dcbd88; border-color: #dcbd88; }
+    .button svg { width: 16px; height: 16px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(243, 239, 231, 0.08);
+      background: rgba(7, 8, 9, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -0.03em; }
+    .brand__mark {
+      position: relative;
+      width: 25px;
+      height: 25px;
+      border: 1px solid var(--champagne);
+      border-radius: 7px;
+      transform: rotate(-8deg);
+    }
+    .brand__mark::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--amber);
+      border-radius: 3px;
+    }
+    .brand__count {
+      align-self: flex-start;
+      color: var(--champagne);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.04em;
+    }
+    .nav__links { display: flex; align-items: center; gap: 28px; }
+    .nav__links a {
+      position: relative;
+      padding: 8px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 560;
+      transition: color 160ms ease;
+    }
+    .nav__links a:hover { color: var(--ink); }
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      left: 0;
+      height: 1px;
+      background: var(--champagne);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+    .nav__links a:hover::after { transform: scaleX(1); }
+    .nav__cta { min-height: 40px; padding-inline: 16px; font-size: 0.8rem; }
+
+    .hero { position: relative; padding: clamp(54px, 8vw, 112px) 0 clamp(46px, 7vw, 88px); }
+    .hero__grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(36px, 6vw, 82px); }
+    .hero h1 {
+      margin-bottom: 0;
+      font-size: clamp(3.8rem, 8.3vw, 7.7rem);
+      font-weight: 570;
+      letter-spacing: -0.075em;
+      line-height: 0.86;
+    }
+    .hero h1 em { color: var(--champagne); font-style: normal; }
+    .hero__lede { max-width: 540px; margin: 28px 0 0; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.14rem); line-height: 1.75; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero__stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin: clamp(38px, 6vw, 64px) 0 0;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .hero__stats div { padding-right: 12px; }
+    .hero__stats dt {
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .hero__stats dd { margin: 7px 0 0; font-size: clamp(1rem, 2vw, 1.28rem); font-weight: 620; letter-spacing: -0.03em; }
+
+    .media-frame {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(201, 166, 107, 0.16), transparent 42%),
+        linear-gradient(145deg, #15181b, #090a0b 70%);
+    }
+    .media-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(243, 239, 231, 0.08);
+      border-radius: inherit;
+    }
+    .media-frame img { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: rgba(243, 239, 231, 0.34);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .media-fallback__stage { position: relative; width: min(76%, 540px); aspect-ratio: 3.4 / 1; }
+    .media-fallback__stage::before,
+    .media-fallback__stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201, 166, 107, 0.5);
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 22px, rgba(243, 239, 231, 0.12) 22px 23px),
+        repeating-linear-gradient(0deg, transparent 0 22px, rgba(243, 239, 231, 0.1) 22px 23px),
+        rgba(201, 166, 107, 0.05);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+      transform: perspective(620px) rotateX(52deg) rotateZ(-11deg);
+    }
+    .media-fallback__stage::after { inset: 14% -5% -12% 5%; opacity: 0.35; transform: perspective(620px) rotateX(52deg) rotateZ(-11deg) translateZ(-30px); }
+    .media-fallback__label { position: absolute; right: 0; bottom: 0; left: 0; }
+    .hero__media {
+      min-height: 480px;
+      aspect-ratio: 1.08 / 1;
+      border: 1px solid var(--line);
+      border-radius: clamp(20px, 3vw, 34px);
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.42);
+      transform: perspective(1200px) rotateY(-3deg) rotateX(1deg);
+    }
+    .hero__tag {
+      position: absolute;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border: 1px solid rgba(243, 239, 231, 0.18);
+      border-radius: 999px;
+      background: rgba(7, 8, 9, 0.68);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .hero__tag--top { top: 22px; left: 22px; }
+    .hero__tag--bottom { right: 22px; bottom: 22px; color: var(--champagne); }
+    .hero__tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px rgba(255, 158, 61, 0.8); }
+
+    .contract-strip { border-block: 1px solid var(--line); background: rgba(13, 15, 17, 0.5); }
+    .contract-strip__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 28px; padding: 18px 0; }
+    .contract-strip span { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .contract-strip b { color: var(--champagne); font-weight: 600; }
+    .contract-strip b { color: var(--champagne); font-weight: 600; }
+
+    .compare {
+      --pos: 50%;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: #0b0d0f;
+      cursor: ew-resize;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .compare.is-focused { outline: 2px solid var(--champagne); outline-offset: 5px; }
+    .compare__layer { position: absolute; inset: 0; }
+    .compare__layer--exploded { z-index: 2; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+    .compare__layer--assembled { z-index: 1; }
+    .compare__layer .media-fallback { background: radial-gradient(circle at 38% 45%, rgba(255, 158, 61, 0.13), transparent 38%), #0c0e10; }
+    .compare__layer--assembled .media-fallback { background: radial-gradient(circle at 62% 45%, rgba(201, 166, 107, 0.16), transparent 40%), #0a0b0d; }
+    .compare__shade {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(7, 8, 9, 0.34), transparent 26%, transparent 70%, rgba(7, 8, 9, 0.58));
+    }
+    .compare__labels {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      left: 20px;
+      z-index: 4;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+    .compare__label {
+      padding: 8px 11px;
+      border: 1px solid rgba(243, 239, 231, 0.2);
+      border-radius: 999px;
+      background: rgba(7, 8, 9, 0.66);
+      backdrop-filter: blur(10px);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .compare__label:first-child { color: var(--amber); }
+    .compare__label:last-child { color: var(--champagne); }
+    .compare__handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      z-index: 5;
+      width: 2px;
+      background: rgba(243, 239, 231, 0.9);
+      box-shadow: 0 0 24px rgba(243, 239, 231, 0.24);
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+    .compare__handle::after {
+      content: "↔";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(243, 239, 231, 0.5);
+      border-radius: 50%;
+      background: rgba(7, 8, 9, 0.84);
+      color: var(--ink);
+      font-size: 1rem;
+      transform: translate(-50%, -50%);
+      backdrop-filter: blur(10px);
+    }
+    .compare__range {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .compare__meta { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 16px; }
+    .compare__help { margin: 0; color: var(--muted); font-size: 0.82rem; }
+    .compare__output { color: var(--champagne); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.72rem; letter-spacing: 0.08em; white-space: nowrap; }
+
+    .finish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .finish-card {
+      overflow: hidden;
+      padding: clamp(22px, 3vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(19, 22, 25, 0.94), rgba(11, 13, 15, 0.96));
+    }
+    .finish-card__top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .finish-card__top b { color: var(--champagne); font-weight: 600; }
+    .finish-card__swatch { height: 116px; margin-bottom: 24px; border: 1px solid var(--line); border-radius: 15px; }
+    .finish-card--v2 .finish-card__swatch { background: radial-gradient(circle at 72% 28%, rgba(255, 158, 61, 0.78), transparent 24%), linear-gradient(125deg, #201b16, #a88750 52%, #3a2b1b); }
+    .finish-card--v3 .finish-card__swatch { background: radial-gradient(circle at 74% 26%, rgba(200, 176, 136, 0.52), transparent 22%), linear-gradient(125deg, #040608, #2c3038 54%, #111419); }
+    .finish-card h3 { font-size: clamp(1.35rem, 2.6vw, 2rem); }
+    .finish-card p { max-width: 52ch; color: var(--muted); font-size: 0.86rem; }
+    .finish-card__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 24px 0 0; }
+    .finish-card__stats div { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(7, 8, 9, 0.34); }
+    .finish-card__stats dt { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .finish-card__stats dd { margin: 6px 0 0; font-size: 0.78rem; font-weight: 600; }
+    .finish-comparison { margin: 0; }
+    .finish-comparison__media { width: 100%; aspect-ratio: 24 / 7; }
+    .finish-comparison__media img { object-fit: contain; background: #0a0c0e; }
+    .finish-comparison figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding-top: 14px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.04em; }
+    .finish-comparison figcaption .button { min-height: 40px; padding-inline: 15px; font-size: 0.74rem; }
+
+    .split { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(34px, 6vw, 78px); align-items: start; }
+    .split__sticky { position: sticky; top: 108px; }
+    .player-card, .film-slot, .audit-card, .spec-card, .qa-card, .repro-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(19, 22, 25, 0.94), rgba(11, 13, 15, 0.96));
+    }
+    .player-card { padding: clamp(22px, 4vw, 38px); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.24); }
+    .player-card__head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 30px; }
+    .player-card__title { margin: 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
+    .player-card__state { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .transport { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 22px; }
+    .play-button {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      place-items: center;
+      border: 1px solid var(--champagne);
+      border-radius: 50%;
+      background: var(--champagne);
+      color: #111214;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+    .play-button:hover { background: #dcbd88; transform: scale(1.03); }
+    .play-button:active { transform: scale(0.98); }
+    .play-button svg { width: 22px; height: 22px; }
+    .timeline { min-width: 0; }
+    .time-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 8px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.68rem; }
+    .time-row span:first-child { color: var(--ink); }
+    input[type="range"] {
+      --fill: 0%;
+      width: 100%;
+      height: 32px;
+      margin: 0;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--champagne) 0 var(--fill), rgba(243, 239, 231, 0.16) var(--fill) 100%);
+    }
+    input[type="range"]::-moz-range-track { height: 4px; border-radius: 999px; background: rgba(243, 239, 231, 0.16); }
+    input[type="range"]::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--champagne); }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 16px;
+      height: 16px;
+      margin-top: -6px;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 2px solid #111214;
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 0 0 1px var(--champagne);
+    }
+    input[type="range"]::-moz-range-thumb { width: 13px; height: 13px; border: 2px solid #111214; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px var(--champagne); }
+    .compare__range::-webkit-slider-runnable-track { background: transparent; }
+    .compare__range::-moz-range-track { background: transparent; }
+    .player-divider { height: 1px; margin: 28px 0 22px; background: var(--line); }
+    .volume-row { display: grid; grid-template-columns: auto minmax(90px, 180px) auto; align-items: center; justify-content: end; gap: 14px; }
+    .volume-row label { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .text-button { min-height: 40px; padding: 0 4px; border: 0; background: transparent; color: var(--muted); font-size: 0.76rem; cursor: pointer; }
+    .text-button:hover { color: var(--ink); }
+    .status-line { min-height: 20px; margin: 20px 0 0; color: var(--muted); font-size: 0.78rem; }
+
+    .film-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr); gap: 22px; }
+    .film-slot { position: relative; min-height: 390px; overflow: hidden; background: radial-gradient(circle at 50% 38%, rgba(201, 166, 107, 0.12), transparent 46%), #0a0c0e; }
+    .film-slot__fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: clamp(24px, 5vw, 54px); text-align: center; }
+    .film-slot__content { max-width: 430px; }
+    .film-slot__icon { display: grid; width: 66px; height: 66px; margin: 0 auto 24px; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--champagne); }
+    .film-slot__icon svg { width: 22px; height: 22px; margin-left: 3px; }
+    .film-slot h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.04em; }
+    .film-slot p { color: var(--muted); font-size: 0.9rem; }
+    .film-slot .button { margin-top: 12px; }
+    .film-slot video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; object-fit: contain; }
+    .film-status { position: absolute; right: 18px; bottom: 14px; left: 18px; z-index: 4; margin: 0; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.62rem; letter-spacing: 0.04em; text-align: center; pointer-events: none; }
+    .film-slot.is-ready .film-status { padding: 7px 10px; border-radius: 999px; background: rgba(7, 8, 9, 0.76); }
+    .audit-card { display: flex; flex-direction: column; padding: clamp(22px, 3.5vw, 34px); }
+    .audit-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 8px;
+      min-height: 38px;
+      padding: 8px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .audit-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .audit-badge.is-pass { border-color: rgba(147, 197, 125, 0.5); background: rgba(147, 197, 125, 0.08); color: #b9e3a8; }
+    .audit-badge.is-review { border-color: rgba(255, 158, 61, 0.5); background: rgba(255, 158, 61, 0.08); color: var(--amber); }
+    .audit-card h3 { margin-top: 26px; }
+    .audit-card p { color: var(--muted); font-size: 0.84rem; }
+    .audit-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: auto 0 0; padding-top: 28px; }
+    .audit-metrics div { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(7, 8, 9, 0.34); }
+    .audit-metrics dt { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .audit-metrics dd { margin: 8px 0 0; font-size: 1.8rem; font-weight: 580; letter-spacing: -0.05em; }
+    .audit-metrics dd { margin: 8px 0 0; font-size: 1.8rem; font-weight: 580; letter-spacing: -0.05em; }
+
+    .spec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .hardware-detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .detail-card { padding: clamp(22px, 2.6vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(19, 22, 25, 0.94), rgba(11, 13, 15, 0.96)); }
+    .detail-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .detail-card__top b { color: var(--champagne); font-weight: 600; }
+    .detail-card h3 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); }
+    .detail-card p { color: var(--muted); font-size: 0.82rem; }
+    .detail-card__stats { display: grid; gap: 10px; margin: 22px 0 0; }
+    .detail-card__stats div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .detail-card__stats dt { color: var(--muted); font-size: 0.7rem; }
+    .detail-card__stats dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.72rem; text-align: right; }
+    .spec-card { min-height: 184px; padding: 24px; }
+    .spec-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 34px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .spec-card__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--champagne); box-shadow: 0 0 12px rgba(201, 166, 107, 0.35); }
+    .spec-card:nth-child(2) .spec-card__dot { background: var(--amber); box-shadow: 0 0 12px rgba(255, 158, 61, 0.4); }
+    .spec-card:nth-child(3) .spec-card__dot { background: var(--violet); box-shadow: 0 0 12px rgba(167, 139, 250, 0.4); }
+    .spec-card strong { display: block; font-size: clamp(1.45rem, 3vw, 2.15rem); font-weight: 570; letter-spacing: -0.05em; line-height: 1.05; }
+    .spec-card p { margin: 10px 0 0; color: var(--muted); font-size: 0.78rem; }
+    .material-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .material-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.62rem; letter-spacing: 0.05em; }
+    .material-chip i { width: 10px; height: 10px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 50%; }
+
+    .key-register { margin-top: 22px; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: rgba(13, 15, 17, 0.74); }
+    .key-register__head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+    .key-register__head h3 { margin: 0; }
+    .key-register__count { color: var(--champagne); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.08em; }
+    .keyboard-scroll { overflow-x: auto; padding-bottom: 10px; scrollbar-color: var(--champagne) rgba(243, 239, 231, 0.08); }
+    .keyboard { min-width: 780px; padding: clamp(14px, 2.4vw, 24px); border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, #15181b, #0a0c0e); box-shadow: inset 0 1px rgba(255, 255, 255, 0.04), 0 24px 60px rgba(0, 0, 0, 0.3); }
+    .key-row { display: flex; gap: 6px; margin: 0 0 6px; padding: 0; list-style: none; }
+    .key-row:last-child { margin-bottom: 0; }
+    .keycap {
+      display: flex;
+      flex: var(--u, 1) 1 0;
+      min-width: 0;
+      height: 52px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 7px 8px;
+      border: 1px solid rgba(243, 239, 231, 0.15);
+      border-radius: 7px;
+      background: linear-gradient(180deg, #22262a, #14171a);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.06), 0 3px 0 #050607;
+      color: #dedbd4;
+      font-size: 0.66rem;
+      line-height: 1;
+    }
+    .keycap small { overflow: hidden; max-width: 100%; color: #777a7d; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.43rem; letter-spacing: -0.02em; text-overflow: ellipsis; white-space: nowrap; }
+    .keycap--hero { border-color: rgba(255, 158, 61, 0.7); background: linear-gradient(180deg, #3a281b, #20170f); color: #ffd2a1; box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 3px 0 #090604, 0 0 18px rgba(255, 158, 61, 0.1); }
+    .keycap--hero small { color: #b9824d; }
+    .key-hint { margin: 12px 0 0; color: var(--muted); font-size: 0.74rem; }
+
+    .qa-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr); gap: 22px; align-items: stretch; }
+    .qa-card { overflow: hidden; }
+    .qa-card__media { position: relative; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line); }
+    .qa-card__media .media-fallback__stage { width: min(62%, 460px); }
+    .qa-card__body { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 22px; }
+    .qa-card__body p { margin: 0; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.64rem; letter-spacing: 0.06em; }
+    .qa-card__body .button { min-height: 40px; padding-inline: 15px; font-size: 0.76rem; }
+    .shot-list { margin: 0; padding: 0; list-style: none; }
+    .shot-list li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .shot-list li:first-child { padding-top: 0; border-top: 0; }
+    .shot-list span { color: var(--champagne); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.04em; }
+    .shot-list strong { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: 600; }
+    .shot-list p { margin: 0; color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
+
+    .repro-card { overflow: hidden; }
+    .repro-card__head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+    .repro-card__head h3 { margin: 0; }
+    .repro-card__head span { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.64rem; letter-spacing: 0.06em; }
+    pre { margin: 0; overflow-x: auto; padding: clamp(20px, 4vw, 34px); color: #d8d4cb; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: clamp(0.72rem, 1.4vw, 0.82rem); line-height: 1.75; tab-size: 2; }
+    pre .comment { color: #777a7d; }
+    .repro-note { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 18px 24px; border-top: 1px solid var(--line); color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.62rem; letter-spacing: 0.04em; }
+    .repro-note b { color: var(--champagne); font-weight: 600; }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 34px 0 42px; }
+    .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer__inner p { margin: 0; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.64rem; letter-spacing: 0.05em; }
+    .footer__links { display: flex; gap: 18px; }
+    .footer__links a { color: var(--muted); font-size: 0.76rem; }
+    .footer__links a:hover { color: var(--ink); }
+
+    @media (max-width: 1020px) {
+      .nav__links { gap: 18px; }
+      .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; }
+      .hero__media { width: 100%; min-height: 0; }
+      .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hardware-detail-grid { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; }
+      .split__sticky { position: static; }
+      .film-grid, .qa-grid { grid-template-columns: 1fr; }
+      .audit-metrics { margin-top: 24px; }
+    }
+    @media (max-width: 1100px) {
+      .hero__media { transform: none; }
+    }
+    @media (max-width: 860px) {
+      .nav__links { display: none; }
+      .hero__media { transform: none; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .nav { min-height: 62px; }
+      .nav__links { display: none; }
+      .hero__grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(3.6rem, 17vw, 6rem); }
+      .hero__media { min-height: 0; aspect-ratio: 1.2 / 1; transform: none; }
+      .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+      .section-head { align-items: start; flex-direction: column; gap: 18px; }
+      .compare { aspect-ratio: 4 / 3; }
+      .finish-grid { grid-template-columns: 1fr; }
+      .finish-comparison__media { aspect-ratio: 4 / 3; min-height: 0; }
+      .compare__labels { top: 12px; right: 12px; left: 12px; }
+      .compare__label { padding: 7px 9px; font-size: 0.54rem; }
+      .compare__meta { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .player-card__head { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .volume-row { grid-template-columns: auto minmax(80px, 1fr) auto; }
+      .film-slot { min-height: 340px; }
+      .key-register__head { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .qa-card__body { align-items: flex-start; flex-direction: column; }
+      .repro-card__head { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .footer__inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .hero__actions .button { width: 100%; }
+      .spec-grid { grid-template-columns: 1fr; }
+      .finish-card__stats { grid-template-columns: 1fr; }
+      .spec-card { min-height: 158px; }
+      .transport { grid-template-columns: 1fr; gap: 16px; }
+      .play-button { width: 56px; height: 56px; }
+      .volume-row { grid-template-columns: 1fr auto; }
+      .volume-row label { grid-column: 1 / -1; }
+      .shot-list li { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#overview" aria-label="STEP-KEY 65 home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>STEP—KEY</span>
+        <span class="brand__count">65</span>
+      </a>
+      <div class="nav__links">
+        <a href="#comparison">Compare</a>
+        <a href="#finishes">Finishes</a>
+        <a href="#sound">Sound</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#qa">QA</a>
+        <a href="#reproduce">Reproduce</a>
+      </div>
+      <a class="button button--primary nav__cta" href="#film">Watch the film</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">V3 finish study / 24 second product film</p>
+          <h1 id="hero-title">Every layer.<br><em>One gesture.</em></h1>
+          <p class="hero__lede">A 67-key study in obsidian, titanium, and controlled motion. The exploded f60 resolves into the assembled f560 — one precise landing at a time.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#comparison">Explore the build <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#sound">Listen to the ASMR <span aria-hidden="true">→</span></a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>Keys</dt><dd>67</dd></div>
+            <div><dt>Master</dt><dd>24 fps</dd></div>
+            <div><dt>Render</dt><dd>96 spp</dd></div>
+            <div><dt>Tilt</dt><dd>5°</dd></div>
+          </dl>
+        </div>
+        <div class="hero__media media-frame">
+          <div class="media-fallback" aria-hidden="true">
+            <div class="media-fallback__stage"></div>
+            <span class="media-fallback__label">V3 / assembled hero render</span>
+          </div>
+          <img src="assets/hero_f560.jpg" alt="Assembled f560 keyboard with a champagne chassis and amber hero key" fetchpriority="high" decoding="async" onerror="this.hidden=true">
+          <span class="hero__tag hero__tag--top"><i aria-hidden="true"></i> V3 / obsidian finish</span>
+          <span class="hero__tag hero__tag--bottom">1920 × 1080 · 96 spp</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="contract-strip" aria-label="Film contract summary">
+      <div class="container contract-strip__inner">
+        <span><b>01</b> frozen spec</span>
+        <span><b>67</b> keys / 5 rows</span>
+        <span><b>16u</b> main matrix</span>
+        <span><b>4.0 mm</b> hero press</span>
+        <span><b>16 spp</b> QA sampling</span>
+      </div>
+    </div>
+
+    <section class="section" id="comparison" aria-labelledby="comparison-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="section-index">01 / ASSEMBLY</span>
+            <h2 id="comparison-title">Exploded f60.<br>Assembled f560.</h2>
+            <p class="lede">Drag the reveal to move between the floating layer stack and the finished instrument. The comparison is pointer, touch, and keyboard operable.</p>
+          </div>
+          <span class="pill">Frame contract / 001—576</span>
+        </div>
+
+        <div class="compare" id="compareStage">
+          <div class="compare__layer compare__layer--assembled media-frame">
+            <div class="media-fallback" aria-hidden="true">
+              <div class="media-fallback__stage"></div>
+              <span class="media-fallback__label">F560 / assembled</span>
+            </div>
+            <img src="assets/hero_f560.jpg" alt="Assembled f560 keyboard" decoding="async" onerror="this.hidden=true">
+          </div>
+          <div class="compare__layer compare__layer--exploded media-frame">
+            <div class="media-fallback" aria-hidden="true">
+              <div class="media-fallback__stage"></div>
+              <span class="media-fallback__label">F60 / exploded layer stack</span>
+            </div>
+            <img src="assets/exploded_f60.jpg" alt="Exploded f60 keyboard showing keycaps, switches, PCB, and chassis separated" decoding="async" onerror="this.hidden=true">
+          </div>
+          <div class="compare__shade" aria-hidden="true"></div>
+          <div class="compare__labels" aria-hidden="true">
+            <span class="compare__label">Exploded / f60</span>
+            <span class="compare__label">Assembled / f560</span>
+          </div>
+          <div class="compare__handle" aria-hidden="true"></div>
+          <input class="compare__range" id="compareRange" type="range" min="0" max="100" step="1" value="50" aria-label="Exploded f60 versus assembled f560 reveal" aria-describedby="compareHelp">
+        </div>
+        <div class="compare__meta">
+          <p class="compare__help" id="compareHelp">Drag anywhere on the image. Focus the slider and use arrow keys, Home, or End.</p>
+          <output class="compare__output" id="compareValue" for="compareRange">50% exploded</output>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="finishes" aria-labelledby="finishes-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="section-index">02 / FINISH STUDY</span>
+            <h2 id="finishes-title">V2 warmth.<br>V3 restraint.</h2>
+            <p class="lede">The same 67-key geometry and six-frame camera contract, re-finished for v3. Compare the earlier champagne/amber study with the final obsidian, titanium, and smoked-glass palette.</p>
+          </div>
+          <span class="pill">V2 ↔ V3 / six-frame review</span>
+        </div>
+
+        <div class="finish-grid">
+          <article class="finish-card finish-card--v2">
+            <div class="finish-card__top"><span>V2 / earlier study</span><b>Warm</b></div>
+            <div class="finish-card__swatch" aria-hidden="true"></div>
+            <h3>Champagne and amber.</h3>
+            <p>A warmer material read with champagne metal, amber light, and a slate base. Kept as the reference side of the finish comparison.</p>
+            <dl class="finish-card__stats">
+              <div><dt>Base</dt><dd>Slate</dd></div>
+              <div><dt>Metal</dt><dd>Champagne</dd></div>
+              <div><dt>Light</dt><dd>Amber</dd></div>
+            </dl>
+          </article>
+
+          <article class="finish-card finish-card--v3">
+            <div class="finish-card__top"><span>V3 / final finish</span><b>Low-glare</b></div>
+            <div class="finish-card__swatch" aria-hidden="true"></div>
+            <h3>Obsidian and titanium.</h3>
+            <p>A darker, more controlled surface palette with obsidian, titanium, brushed champagne accents, and softer amber/violet LED tones.</p>
+            <dl class="finish-card__stats">
+              <div><dt>Base</dt><dd>Obsidian</dd></div>
+              <div><dt>Metal</dt><dd>Titanium</dd></div>
+              <div><dt>Glass</dt><dd>Smoked</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <figure class="finish-comparison">
+          <div class="finish-comparison__media media-frame">
+            <div class="media-fallback" aria-hidden="true">
+              <div class="media-fallback__stage"></div>
+              <span class="media-fallback__label">V2 ↔ V3 / finish comparison pending</span>
+            </div>
+            <img id="finishComparisonImage" alt="Side-by-side v2 and v3 finish comparison across six QA frames" loading="lazy" decoding="async" hidden>
+          </div>
+          <figcaption>
+            <span id="finishComparisonStatus" role="status" aria-live="polite">Waiting for the packaged v3 review. Expected asset: assets/v2_vs_v3.jpg.</span>
+            <a class="button" id="finishComparisonOpen" href="assets/v2_vs_v3.jpg" target="_blank" rel="noopener" hidden>Open full comparison <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="sound" aria-labelledby="sound-title">
+      <div class="container split">
+        <div class="split__sticky">
+            <span class="section-index">03 / SOUND</span>
+          <h2 id="sound-title">Listen to<br>the mechanism.</h2>
+          <p class="lede">A custom, local-only ASMR transport. The 24-second WAV is requested only after you press play.</p>
+          <div class="material-row" aria-label="Audio specifications">
+            <span class="material-chip"><i style="background:#ff9e3d" aria-hidden="true"></i>24.0 s</span>
+            <span class="material-chip"><i style="background:#c9a66b" aria-hidden="true"></i>Local WAV</span>
+            <span class="material-chip"><i style="background:#a78bfa" aria-hidden="true"></i>No autoplay</span>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <audio id="asmrAudio" preload="none" aria-hidden="true"></audio>
+          <div class="player-card__head">
+            <p class="player-card__title">STEP—KEY 65 / mechanism ASMR</p>
+            <span class="player-card__state" id="audioState">Ready</span>
+          </div>
+          <div class="transport">
+            <button class="play-button" id="audioToggle" type="button" aria-label="Play ASMR audio">
+              <svg id="audioPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+              <svg id="audioPauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+            </button>
+            <div class="timeline">
+              <input id="audioSeek" type="range" min="0" max="24" step="0.01" value="0" aria-label="Seek through ASMR audio">
+              <div class="time-row"><span id="audioCurrent">0:00</span><span id="audioDuration">0:24</span></div>
+            </div>
+          </div>
+          <div class="player-divider"></div>
+          <div class="volume-row">
+            <label for="audioVolume">Volume</label>
+            <input id="audioVolume" type="range" min="0" max="1" step="0.01" value="0.72" aria-label="ASMR volume">
+            <button class="text-button" id="audioMute" type="button" aria-label="Mute ASMR audio">Mute</button>
+          </div>
+          <p class="status-line" id="audioStatus" role="status" aria-live="polite">Local WAV ready. Nothing plays until you ask.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="film" aria-labelledby="film-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="section-index">04 / MOTION</span>
+            <h2 id="film-title">The full 24 seconds.</h2>
+            <p class="lede">A local MP4 stage with no eager media request. Load the 24-second render when you want it; if the file is absent, the page stays usable and says so.</p>
+          </div>
+          <span class="pill">MP4 / user-intent loading</span>
+        </div>
+
+        <div class="film-grid">
+          <div class="film-slot" id="filmSlot">
+            <video id="filmVideo" playsinline controls preload="none" aria-label="STEP-KEY 65 24-second product film" hidden></video>
+            <div class="film-slot__fallback" id="filmFallback">
+              <div class="film-slot__content">
+                <span class="film-slot__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
+                <h3>24 seconds. Zero autoplay.</h3>
+                <p>The MP4 is attached only after a deliberate press. Native playback controls appear once the local file is ready.</p>
+                <button class="button button--primary" id="loadFilm" type="button">Load the film</button>
+              </div>
+            </div>
+            <p class="film-status" id="filmStatus" role="status" aria-live="polite">Waiting for user intent.</p>
+          </div>
+
+          <aside class="audit-card" aria-labelledby="audit-title">
+            <span class="audit-badge" id="auditBadge">Audit / pending</span>
+            <h3 id="audit-title">QA gate</h3>
+            <p id="auditNote">Fetching the local audit report. A pass state is never assumed.</p>
+            <dl class="audit-metrics">
+              <div><dt>Fail</dt><dd id="auditFail">—</dd></div>
+              <div><dt>Warn</dt><dd id="auditWarn">—</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="hardware" aria-labelledby="hardware-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="section-index">05 / HARDWARE</span>
+            <h2 id="hardware-title">Small numbers.<br>Exact outcomes.</h2>
+            <p class="lede">The page reads from the same frozen contract as the film: geometry in metres, a 19.05 mm pitch, 67 keys, and a root-only 5° tilt.</p>
+          </div>
+          <span class="pill">Source / src/film_spec.py</span>
+        </div>
+
+        <div class="hardware-detail-grid">
+          <article class="detail-card">
+            <div class="detail-card__top"><span>Matrix</span><b>67 positions</b></div>
+            <h3>67 keys. One frozen grid.</h3>
+            <p>Five rows share a 19.05 mm pitch. Sixty-six smoked-glass caps surround a stepped 2.25u metal Enter with 4.0 mm press travel.</p>
+            <dl class="detail-card__stats">
+              <div><dt>Rows</dt><dd>14 / 15 / 14 / 14 / 10</dd></div>
+              <div><dt>Matrix</dt><dd>15u + 4 × 16u</dd></div>
+              <div><dt>Hero</dt><dd>R2K12 · Enter</dd></div>
+            </dl>
+          </article>
+
+          <article class="detail-card">
+            <div class="detail-card__top"><span>Lighting</span><b>67 SMD LEDs</b></div>
+            <h3>One emitter per switch.</h3>
+            <p>Each key position carries a 3.1 mm diameter SMD LED seated 0.15 mm above the PCB, with amber defaults and a violet accent every ninth emitter.</p>
+            <dl class="detail-card__stats">
+              <div><dt>Package</dt><dd>Ø3.1 × 0.7 mm</dd></div>
+              <div><dt>Count</dt><dd>67 / 67</dd></div>
+              <div><dt>Wave</dt><dd>Diagonal UID order</dd></div>
+            </dl>
+          </article>
+
+          <article class="detail-card">
+            <div class="detail-card__top"><span>Structure</span><b>CNC switch plate</b></div>
+            <h3>Machined alignment.</h3>
+            <p>A 1.5 mm plate locates all 67 switches on 16.2 × 16.2 mm apertures, seated directly on the 13.0 mm PCB top plane.</p>
+            <dl class="detail-card__stats">
+              <div><dt>Thickness</dt><dd>1.5 mm</dd></div>
+              <div><dt>Aperture</dt><dd>16.2 × 16.2 mm</dd></div>
+              <div><dt>Stack</dt><dd>13.0—14.5 mm</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="spec-grid">
+          <article class="spec-card">
+            <div class="spec-card__top"><span>Layout</span><i class="spec-card__dot" aria-hidden="true"></i></div>
+            <strong>67 keys</strong>
+            <p>5 rows · 16u primary matrix · Enter is the hero key.</p>
+          </article>
+          <article class="spec-card">
+            <div class="spec-card__top"><span>Board</span><i class="spec-card__dot" aria-hidden="true"></i></div>
+            <strong>330 × 120 × 32</strong>
+            <p>Millimetres · width × depth × height.</p>
+          </article>
+          <article class="spec-card">
+            <div class="spec-card__top"><span>Pitch</span><i class="spec-card__dot" aria-hidden="true"></i></div>
+            <strong>19.05 mm</strong>
+            <p>One frozen unit shared by every key position.</p>
+          </article>
+          <article class="spec-card">
+            <div class="spec-card__top"><span>Ergonomics</span><i class="spec-card__dot" aria-hidden="true"></i></div>
+            <strong>5° tilt</strong>
+            <p>Applied only at Keyboard_Root; parts stay local.</p>
+          </article>
+          <article class="spec-card">
+            <div class="spec-card__top"><span>PCB</span><i class="spec-card__dot" aria-hidden="true"></i></div>
+            <strong>318 × 108 × 1.6</strong>
+            <p>Millimetres · rests at 12.2 mm, floats at 73 mm.</p>
+          </article>
+          <article class="spec-card">
+            <div class="spec-card__top"><span>Switch</span><i class="spec-card__dot" aria-hidden="true"></i></div>
+            <strong>10.5 mm</strong>
+            <p>Height · rests at 14 mm, floats at 118 mm.</p>
+          </article>
+          <article class="spec-card">
+            <div class="spec-card__top"><span>Keycap</span><i class="spec-card__dot" aria-hidden="true"></i></div>
+            <strong>8.2 mm</strong>
+            <p>Height · hero cap is 9.2 mm with 4.0 mm press travel.</p>
+          </article>
+          <article class="spec-card">
+            <div class="spec-card__top"><span>Delivery</span><i class="spec-card__dot" aria-hidden="true"></i></div>
+            <strong>1920 × 1080</strong>
+            <p>24 fps · 576 frames · exactly 24.0 seconds.</p>
+          </article>
+        </div>
+
+        <div class="material-row" aria-label="Material colour register">
+          <span class="material-chip"><i style="background:#040608" aria-hidden="true"></i>Obsidian #040608</span>
+          <span class="material-chip"><i style="background:#2c3038" aria-hidden="true"></i>Titanium #2C3038</span>
+          <span class="material-chip"><i style="background:#c8b088" aria-hidden="true"></i>Champagne #C8B088</span>
+          <span class="material-chip"><i style="background:#bfa47a" aria-hidden="true"></i>Brass #BFA47A</span>
+          <span class="material-chip"><i style="background:#3a3532" aria-hidden="true"></i>Smoked glass #3A3532</span>
+          <span class="material-chip"><i style="background:#ffb26b" aria-hidden="true"></i>Amber LED #FFB26B</span>
+          <span class="material-chip"><i style="background:#9e86ff" aria-hidden="true"></i>Violet LED #9E86FF</span>
+        </div>
+
+        <div class="key-register">
+          <div class="key-register__head">
+            <h3>67-key register</h3>
+            <span class="key-register__count" id="keyCount">67 keys / 5 rows</span>
+          </div>
+          <div class="keyboard-scroll" tabindex="0" role="region" aria-label="Scrollable 67-key layout">
+            <div class="keyboard" id="keyboard"></div>
+          </div>
+          <noscript><p class="key-hint">Enable JavaScript to render the interactive key register from the frozen layout data.</p></noscript>
+          <p class="key-hint">Horizontal scroll on narrow screens. Each cap is labelled with its frozen row/key UID and width in units.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="qa" aria-labelledby="qa-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="section-index">06 / QA</span>
+            <h2 id="qa-title">Six frames.<br>One v3 sheet.</h2>
+            <p class="lede">The QA raster is 960 × 540 at 16 samples per pixel. Frames 60, 185, 250, 390, 500, and 560 cover the assembly, light wave, knob, hero press, and final settle.</p>
+          </div>
+          <span class="pill">QA / 960 × 540 · 16 spp</span>
+        </div>
+
+        <div class="qa-grid">
+          <article class="qa-card">
+            <div class="qa-card__media media-frame">
+              <div class="media-fallback" aria-hidden="true">
+                <div class="media-fallback__stage"></div>
+                <span class="media-fallback__label">V3 / six-frame QA sheet</span>
+              </div>
+              <img id="qaImage" alt="Six-frame QA contact sheet for the STEP-KEY 65 film" loading="lazy" decoding="async" hidden>
+            </div>
+            <div class="qa-card__body">
+              <p id="qaAssetLabel">Expected asset: assets/v3_sheet.jpg · frames 60 / 185 / 250 / 390 / 500 / 560</p>
+              <a class="button" id="qaOpen" href="assets/v3_sheet.jpg" target="_blank" rel="noopener" hidden>Open full sheet <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <ol class="shot-list" aria-label="Film shot contract">
+            <li><span>001—144</span><div><strong>Exploded hold</strong><p>Establish the f60 layer stack and the 67-key silhouette.</p></div></li>
+            <li><span>145—312</span><div><strong>Assembly descent</strong><p>PCB lands, switches make contact, then keycaps settle diagonally.</p></div></li>
+            <li><span>313—456</span><div><strong>Mechanism</strong><p>Amber and violet LED waves cross the board while the knob indexes through 14 ratchet steps.</p></div></li>
+            <li><span>457—576</span><div><strong>Hero gesture</strong><p>The board falls into place, the hero key presses 4.0 mm, rebounds, and the final wave resolves.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="reproduce" aria-labelledby="reproduce-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="section-index">07 / REPRODUCE</span>
+            <h2 id="reproduce-title">From spec<br>to master.</h2>
+            <p class="lede">Run from the repository root. The frozen Python contract is checked first, then the 576-frame Blender master, delivery files, and QA sheet are produced.</p>
+          </div>
+          <span class="pill">Blender 4.3+ / Python 3.9+</span>
+        </div>
+
+        <div class="repro-card">
+          <div class="repro-card__head">
+            <h3>Full reproduction commands</h3>
+            <span>bash · repository root</span>
+          </div>
+          <pre tabindex="0" aria-label="Reproduction commands"><code># 1. Verify the frozen source of truth
+python3 -m py_compile src/film_spec.py src/blender_utils.py
+python3 -c 'import sys; sys.path.insert(0,"src"); import film_spec as s; assert len(s.KEYS)==67; assert s.FRAME_END-s.FRAME_START+1==576; assert s.DURATION_SECONDS==24.0; print(f"{len(s.KEYS)} keys | {s.FPS} fps | {s.RESOLUTION[0]}x{s.RESOLUTION[1]}")'
+
+# 2. Synthesize the frame-locked 24-second ASMR
+python3 src/make_soundtrack.py
+
+# 3. Build and compress the Blender master
+blender --background --factory-startup --python src/build_film.py
+
+# 4. Run the independent 0 FAIL / 0 WARN audit
+blender -b output/stepkey65.blend --python tools/contact_audit.py
+
+# 5. Render only the six CPU QA frames and package site assets
+blender -b output/stepkey65.blend --python tools/render_qa.py -- --output output/qa_v3
+python3 tools/make_contact_sheet.py --input output/qa_v3 --output output/qa_v3/v3_sheet.jpg
+python3 tools/make_v2_v3_sheet.py
+python3 tools/qa_metrics.py --input output/qa_v3
+python3 tools/package_site_assets.py
+
+# 6. Render the full film on RTX 5070 Ti workers, then encode once
+blender -b output/stepkey65.blend --python tools/render_gpu.py -- \
+  --mode full --start 1 --end 288 --no-encode
+blender -b output/stepkey65.blend --python tools/render_gpu.py -- \
+  --mode full --start 289 --end 576 --no-encode
+blender -b output/stepkey65.blend --python tools/render_gpu.py -- \
+  --mode full --encode-only
+
+# 7. Serve this static page locally
+python3 -m http.server 8000 --directory site
+# open / on localhost</code></pre>
+          <div class="repro-note">
+            <span><b>Master</b> 1920 × 1080 / 24 fps / 576 frames</span>
+            <span><b>QA</b> 960 × 540 / 16 spp</span>
+            <span><b>Media</b> local assets only</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p>STEP—KEY 65 · F60 → F560 · frozen film contract</p>
+      <div class="footer__links">
+        <a href="#overview">Back to top</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#qa">QA sheet</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const byId = (id) => document.getElementById(id);
+      const assetBase = new URL('assets/', document.baseURI);
+      const assetUrl = (name) => new URL(name, assetBase).href;
+      const localAssetPath = (value) => (
+        typeof value === 'string' && /^assets\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value) ? value : null
+      );
+      const localAssetUrl = (value) => {
+        const path = localAssetPath(value);
+        return path ? new URL(path, document.baseURI).href : null;
+      };
+
+      const qaImage = byId('qaImage');
+      const qaOpen = byId('qaOpen');
+      const qaAssetLabel = byId('qaAssetLabel');
+      const finishComparisonImage = byId('finishComparisonImage');
+      const finishComparisonOpen = byId('finishComparisonOpen');
+      const finishComparisonStatus = byId('finishComparisonStatus');
+
+      qaImage.addEventListener('error', () => {
+        qaImage.hidden = true;
+        qaOpen.hidden = true;
+        qaAssetLabel.textContent = 'QA sheet unavailable. Expected packaged asset: assets/v3_sheet.jpg.';
+      });
+      finishComparisonImage.addEventListener('error', () => {
+        finishComparisonImage.hidden = true;
+        finishComparisonOpen.hidden = true;
+        finishComparisonStatus.textContent = 'V2 ↔ V3 comparison unavailable. Expected packaged asset: assets/v2_vs_v3.jpg.';
+      });
+
+      async function loadAssetManifest() {
+        let manifest = {};
+        try {
+          const response = await fetch(assetUrl('manifest.json'), { cache: 'no-store' });
+          if (response.ok) {
+            const data = await response.json();
+            if (data && typeof data === 'object') manifest = data;
+          }
+        } catch (_) {}
+
+        const qaPath = localAssetPath(manifest.qa_sheet) || 'assets/v2_sheet.jpg';
+        qaImage.src = localAssetUrl(qaPath);
+        qaImage.hidden = false;
+        qaOpen.href = qaPath;
+        qaOpen.hidden = false;
+        qaAssetLabel.textContent = `${qaPath} · frames 60 / 185 / 250 / 390 / 500 / 560`;
+
+        const comparisonPath = localAssetPath(manifest.comparison);
+        if (comparisonPath && comparisonPath.endsWith('/v2_vs_v3.jpg')) {
+          finishComparisonImage.src = localAssetUrl(comparisonPath);
+          finishComparisonImage.hidden = false;
+          finishComparisonOpen.href = comparisonPath;
+          finishComparisonOpen.hidden = false;
+          finishComparisonStatus.textContent = `${comparisonPath} · six matched v2/v3 frames.`;
+        } else {
+          finishComparisonStatus.textContent = 'Waiting for the packaged v3 review. Expected asset: assets/v2_vs_v3.jpg.';
+        }
+      }
+
+      const keyRows = [
+        [['Esc',1],['1',1],['2',1],['3',1],['4',1],['5',1],['6',1],['7',1],['8',1],['9',1],['0',1],['-',1],['=',1],['Backspace',2]],
+        [['Tab',1.5],['Q',1],['W',1],['E',1],['R',1],['T',1],['Y',1],['U',1],['I',1],['O',1],['P',1],['[',1],[']',1],['\\',1.5],['Home',1]],
+        [['Caps',1.75],['A',1],['S',1],['D',1],['F',1],['G',1],['H',1],['J',1],['K',1],['L',1],[';',1],["'",1],['Enter',2.25],['PgUp',1]],
+        [['Shift',2.25],['Z',1],['X',1],['C',1],['V',1],['B',1],['N',1],['M',1],[',',1],['.',1],['/',1],['Shift',1.75],['Up',1],['PgDn',1]],
+        [['Ctrl',1.25],['Win',1.25],['Alt',1.25],['Space',6.25],['Alt',1],['Fn',1],['Ctrl',1],['Left',1],['Down',1],['Right',1]]
+      ];
+
+      function renderKeyRegister() {
+        const keyboard = byId('keyboard');
+        const fragment = document.createDocumentFragment();
+        let count = 0;
+
+        keyRows.forEach((row, rowIndex) => {
+          const list = document.createElement('ol');
+          list.className = 'key-row';
+          list.setAttribute('aria-label', `Keyboard row ${rowIndex + 1}`);
+
+          row.forEach(([name, width], keyIndex) => {
+            const uid = `R${rowIndex}K${String(keyIndex).padStart(2, '0')}`;
+            const item = document.createElement('li');
+            const isHero = name === 'Enter';
+            item.className = isHero ? 'keycap keycap--hero' : 'keycap';
+            item.style.setProperty('--u', String(width));
+            item.title = `${name} · ${uid} · ${width}u`;
+            item.setAttribute('aria-label', `${name}, ${uid}, ${width} units${isHero ? ', hero key' : ''}`);
+
+            const label = document.createElement('span');
+            label.textContent = name;
+            const meta = document.createElement('small');
+            meta.textContent = `${uid} · ${width}u`;
+            item.append(label, meta);
+            list.append(item);
+            count += 1;
+          });
+
+          fragment.append(list);
+        });
+
+        keyboard.append(fragment);
+        byId('keyCount').textContent = `${count} keys / ${keyRows.length} rows`;
+      }
+
+      renderKeyRegister();
+
+      const compareStage = byId('compareStage');
+      const compareRange = byId('compareRange');
+      const compareValue = byId('compareValue');
+      let comparePointer = null;
+
+      function setComparePosition(rawValue) {
+        const value = Math.min(100, Math.max(0, Number(rawValue) || 0));
+        compareStage.style.setProperty('--pos', `${value}%`);
+        compareRange.value = String(value);
+        compareRange.setAttribute('aria-valuetext', `${Math.round(value)} percent exploded f60`);
+        compareValue.textContent = `${Math.round(value)}% exploded`;
+      }
+
+      function setCompareFromPointer(event) {
+        const rect = compareStage.getBoundingClientRect();
+        if (!rect.width) return;
+        setComparePosition(((event.clientX - rect.left) / rect.width) * 100);
+      }
+
+      compareStage.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        comparePointer = event.pointerId;
+        try { compareStage.setPointerCapture(event.pointerId); } catch (_) {}
+        setCompareFromPointer(event);
+        compareRange.focus({ preventScroll: true });
+        event.preventDefault();
+      });
+
+      compareStage.addEventListener('pointermove', (event) => {
+        if (comparePointer === event.pointerId) setCompareFromPointer(event);
+      });
+
+      function endCompareDrag(event) {
+        if (comparePointer !== event.pointerId) return;
+        comparePointer = null;
+        if (compareStage.hasPointerCapture(event.pointerId)) compareStage.releasePointerCapture(event.pointerId);
+      }
+
+      compareStage.addEventListener('pointerup', endCompareDrag);
+      compareStage.addEventListener('pointercancel', endCompareDrag);
+      compareStage.addEventListener('lostpointercapture', () => { comparePointer = null; });
+      compareRange.addEventListener('input', () => setComparePosition(compareRange.value));
+      compareRange.addEventListener('focus', () => compareStage.classList.add('is-focused'));
+      compareRange.addEventListener('blur', () => compareStage.classList.remove('is-focused'));
+      setComparePosition(50);
+
+      const audio = byId('asmrAudio');
+      const audioToggle = byId('audioToggle');
+      const audioPlayIcon = byId('audioPlayIcon');
+      const audioPauseIcon = byId('audioPauseIcon');
+      const audioSeek = byId('audioSeek');
+      const audioVolume = byId('audioVolume');
+      const audioMute = byId('audioMute');
+      const audioCurrent = byId('audioCurrent');
+      const audioDuration = byId('audioDuration');
+      const audioState = byId('audioState');
+      const audioStatus = byId('audioStatus');
+      let pendingSeek = null;
+      let seeking = false;
+      let audioFailed = false;
+
+      function formatTime(value) {
+        const seconds = Number.isFinite(value) ? Math.max(0, value) : 0;
+        const minutes = Math.floor(seconds / 60);
+        return `${minutes}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+      }
+
+      function paintRange(input) {
+        const min = Number(input.min) || 0;
+        const max = Number(input.max) || 100;
+        const percent = max > min ? ((Number(input.value) - min) / (max - min)) * 100 : 0;
+        input.style.setProperty('--fill', `${Math.min(100, Math.max(0, percent))}%`);
+      }
+
+      function updateAudioButton() {
+        const playing = !audio.paused && !audio.ended;
+        audioPlayIcon.toggleAttribute('hidden', playing);
+        audioPauseIcon.toggleAttribute('hidden', !playing);
+        audioToggle.setAttribute('aria-label', playing ? 'Pause ASMR audio' : 'Play ASMR audio');
+        audioState.textContent = playing ? 'Playing' : (audioFailed ? 'Unavailable' : (audio.paused ? 'Paused' : 'Ready'));
+      }
+
+      function updateAudioTimes() {
+        const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 24;
+        audioSeek.max = String(duration);
+        audioDuration.textContent = formatTime(duration);
+        audioCurrent.textContent = formatTime(audio.currentTime || 0);
+        if (!seeking) audioSeek.value = String(audio.currentTime || 0);
+        paintRange(audioSeek);
+      }
+
+      function updateMuteButton() {
+        const muted = audio.muted || audio.volume === 0;
+        audioMute.textContent = muted ? 'Unmute' : 'Mute';
+        audioMute.setAttribute('aria-label', muted ? 'Unmute ASMR audio' : 'Mute ASMR audio');
+      }
+
+      audio.volume = Number(audioVolume.value);
+      paintRange(audioVolume);
+      updateMuteButton();
+      updateAudioButton();
+      updateAudioTimes();
+
+      audioToggle.addEventListener('click', async () => {
+        if (!audio.paused) {
+          audio.pause();
+          return;
+        }
+
+        try {
+          audioState.textContent = 'Loading';
+          audioStatus.textContent = 'Requesting the local 24-second WAV…';
+          if (audioFailed || !audio.getAttribute('src')) {
+            audioFailed = false;
+            audio.src = assetUrl('stepkey65_24s.wav');
+            audio.load();
+          }
+          await audio.play();
+        } catch (_) {
+          audioState.textContent = 'Unavailable';
+          audioStatus.textContent = 'Audio unavailable. The local WAV could not be loaded; the rest of the page is unaffected.';
+          updateAudioButton();
+        }
+      });
+
+      audioSeek.addEventListener('pointerdown', () => { seeking = true; });
+      audioSeek.addEventListener('change', () => { seeking = false; });
+      audioSeek.addEventListener('input', () => {
+        const time = Number(audioSeek.value);
+        audioCurrent.textContent = formatTime(time);
+        paintRange(audioSeek);
+        if (audio.readyState >= 1 && Number.isFinite(audio.duration)) audio.currentTime = time;
+        else pendingSeek = time;
+      });
+
+      audioVolume.addEventListener('input', () => {
+        audio.volume = Number(audioVolume.value);
+        audio.muted = false;
+        paintRange(audioVolume);
+        updateMuteButton();
+      });
+
+      audioMute.addEventListener('click', () => {
+        if (audio.muted || audio.volume === 0) {
+          audio.muted = false;
+          if (audio.volume === 0) {
+            audio.volume = 0.72;
+            audioVolume.value = '0.72';
+          }
+        } else {
+          audio.muted = true;
+        }
+        paintRange(audioVolume);
+        updateMuteButton();
+      });
+
+      audio.addEventListener('loadedmetadata', () => {
+        if (pendingSeek !== null && Number.isFinite(audio.duration)) {
+          audio.currentTime = Math.min(pendingSeek, audio.duration);
+          pendingSeek = null;
+        }
+        updateAudioTimes();
+      });
+      audio.addEventListener('durationchange', updateAudioTimes);
+      audio.addEventListener('timeupdate', updateAudioTimes);
+      audio.addEventListener('play', () => {
+        audioStatus.textContent = 'Playing the local mechanism ASMR.';
+        updateAudioButton();
+      });
+      audio.addEventListener('playing', () => {
+        audioStatus.textContent = 'Playing the local mechanism ASMR.';
+        updateAudioButton();
+      });
+      audio.addEventListener('pause', () => {
+        if (!audioFailed) audioStatus.textContent = 'Paused. Press play to continue.';
+        updateAudioButton();
+      });
+      audio.addEventListener('ended', () => {
+        audioStatus.textContent = 'Finished. Press play to listen again.';
+        updateAudioButton();
+        updateAudioTimes();
+      });
+      audio.addEventListener('error', () => {
+        audioFailed = true;
+        audioState.textContent = 'Unavailable';
+        audioStatus.textContent = 'Audio unavailable. The local WAV could not be loaded; the rest of the page is unaffected.';
+        updateAudioButton();
+      });
+
+      const filmVideo = byId('filmVideo');
+      const filmSlot = byId('filmSlot');
+      const filmFallback = byId('filmFallback');
+      const filmStatus = byId('filmStatus');
+      const loadFilm = byId('loadFilm');
+      let filmFailed = false;
+
+      function attachFilmSource() {
+        filmVideo.querySelectorAll('source').forEach((source) => source.remove());
+        const source = document.createElement('source');
+        source.src = assetUrl('stepkey65_24s.mp4');
+        source.type = 'video/mp4';
+        source.addEventListener('error', handleFilmError);
+        filmVideo.append(source);
+      }
+
+      function handleFilmError() {
+        filmFailed = true;
+        filmVideo.hidden = true;
+        filmFallback.hidden = false;
+        filmSlot.classList.remove('is-ready');
+        loadFilm.textContent = 'Retry the film';
+        filmStatus.textContent = 'MP4 unavailable. The reserved slot is ready for assets/stepkey65_24s.mp4 when it is present.';
+      }
+
+      loadFilm.addEventListener('click', async () => {
+        filmStatus.textContent = 'Loading the local 24-second MP4…';
+        filmFallback.hidden = false;
+        filmVideo.hidden = true;
+        filmSlot.classList.remove('is-ready');
+
+        try {
+          if (filmFailed || !filmVideo.querySelector('source')) attachFilmSource();
+          filmVideo.load();
+          const playPromise = filmVideo.play();
+          if (playPromise) await playPromise;
+        } catch (_) {
+          if (!filmFailed) filmStatus.textContent = 'The local MP4 is ready. Use the native play control to begin.';
+        }
+      });
+
+      filmVideo.addEventListener('loadedmetadata', () => {
+        filmFailed = false;
+        filmVideo.hidden = false;
+        filmFallback.hidden = true;
+        filmSlot.classList.add('is-ready');
+        filmStatus.textContent = 'Local MP4 ready · 24-second product film.';
+      });
+      filmVideo.addEventListener('playing', () => {
+        filmStatus.textContent = 'Playing the local 24-second product film.';
+      });
+      filmVideo.addEventListener('error', handleFilmError);
+
+      const auditBadge = byId('auditBadge');
+      const auditFail = byId('auditFail');
+      const auditWarn = byId('auditWarn');
+      const auditNote = byId('auditNote');
+
+      async function loadAuditReport() {
+        try {
+          const response = await fetch(assetUrl('audit_report.json'), { cache: 'no-store' });
+          if (!response.ok) throw new Error('audit unavailable');
+          const report = await response.json();
+          const summary = report.summary || {};
+          const fail = summary.FAIL === undefined ? report.fail : summary.FAIL;
+          const warn = summary.WARN === undefined ? report.warn : summary.WARN;
+
+          auditFail.textContent = fail === undefined ? '—' : String(fail);
+          auditWarn.textContent = warn === undefined ? '—' : String(warn);
+
+          if (fail === 0 && warn === 0) {
+            auditBadge.textContent = 'PASS';
+            auditBadge.classList.add('is-pass');
+            auditBadge.classList.remove('is-review');
+            auditNote.textContent = 'Zero failures. Zero warnings. The local audit gate is clear.';
+          } else {
+            auditBadge.textContent = 'REVIEW';
+            auditBadge.classList.add('is-review');
+            auditBadge.classList.remove('is-pass');
+            auditNote.textContent = 'The local report contains items that require review. No pass state is shown.';
+          }
+        } catch (_) {
+          auditBadge.textContent = 'Audit / N/A';
+          auditBadge.classList.remove('is-pass', 'is-review');
+          auditFail.textContent = '—';
+          auditWarn.textContent = '—';
+          auditNote.textContent = 'Local audit report not found. No pass state has been assumed.';
+        }
+      }
+
+      loadAssetManifest();
+      loadAuditReport();
+    })();
+  </script>
+</body>
+</html>

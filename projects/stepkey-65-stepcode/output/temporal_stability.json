@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0",
+  "tool": "temporal_stability_check",
+  "status": "PASS",
+  "input": "output/qa_v3_temporal",
+  "output": "output/qa_v3_temporal/temporal_stability.json",
+  "config": {
+    "frame_naming": "f_{frame:04d}.png",
+    "sequence_frames": [
+      59,
+      60,
+      61,
+      62
+    ],
+    "single_frames": [
+      60,
+      390,
+      560
+    ],
+    "gaussian_sigma": 1.2,
+    "edge_percentile": 95.0,
+    "near_black_threshold": 0.015,
+    "clipped_threshold": 0.985,
+    "thresholds": {
+      "min_mean_luminance": 0.01,
+      "max_mean_luminance": 0.95,
+      "min_p99_luminance": 0.05,
+      "max_near_black_fraction": 0.65,
+      "max_clipped_fraction": 0.05,
+      "min_edge_energy": 0.002,
+      "max_edge_energy": 0.25,
+      "max_jitter_normalized_mse": 0.3,
+      "max_jitter_p99": 0.15
+    }
+  },
+  "metric_definitions": {
+    "luminance": "0.2126*R + 0.7152*G + 0.0722*B, with RGB normalized to [0, 1]",
+    "high_pass_detail": "luminance - gaussian_filter(luminance, sigma)",
+    "edge_mask": "Sobel gradient magnitude at or above the configured percentile",
+    "edge_energy": "RMS high-pass detail on the edge mask",
+    "edge_hf_normalized_mse": "mean((HP_a-HP_b)^2) / (0.5*mean(HP_a^2+HP_b^2) + 1e-12), evaluated on the union of adjacent edge masks",
+    "edge_hf_abs_p99": "99th percentile of abs(HP_a-HP_b) on the union of adjacent edge masks"
+  },
+  "sequence": {
+    "frames": [
+      59,
+      60,
+      61,
+      62
+    ],
+    "width": 960,
+    "height": 540,
+    "pairs": [
+      {
+        "from": 59,
+        "to": 60,
+        "edge_pixels": 29952,
+        "edge_hf_mse": 0.001299,
+        "edge_hf_normalized_mse": 0.192261,
+        "edge_hf_abs_p99": 0.125163,
+        "status": "PASS"
+      },
+      {
+        "from": 60,
+        "to": 61,
+        "edge_pixels": 29884,
+        "edge_hf_mse": 0.00137,
+        "edge_hf_normalized_mse": 0.200227,
+        "edge_hf_abs_p99": 0.130682,
+        "status": "PASS"
+      },
+      {
+        "from": 61,
+        "to": 62,
+        "edge_pixels": 30187,
+        "edge_hf_mse": 0.001485,
+        "edge_hf_normalized_mse": 0.217938,
+        "edge_hf_abs_p99": 0.135436,
+        "status": "PASS"
+      }
+    ],
+    "max_edge_hf_normalized_mse": 0.217938,
+    "max_edge_hf_abs_p99": 0.135436,
+    "status": "PASS"
+  },
+  "single_frames": [
+    {
+      "frame": 60,
+      "path": "output/qa_v3_temporal/f_0060.png",
+      "width": 960,
+      "height": 540,
+      "mean_luminance": 0.319566,
+      "p01": 0.0,
+      "p99": 0.912921,
+      "near_black_fraction": 0.234713,
+      "clipped_fraction": 0.0,
+      "edge_energy": 0.082059,
+      "high_pass_rms": 0.027551,
+      "edge_fraction": 0.050002,
+      "status": "PASS"
+    },
+    {
+      "frame": 390,
+      "path": "output/qa_v3_temporal/f_0390.png",
+      "width": 960,
+      "height": 540,
+      "mean_luminance": 0.384991,
+      "p01": 0.0,
+      "p99": 0.889264,
+      "near_black_fraction": 0.029286,
+      "clipped_fraction": 2.7e-05,
+      "edge_energy": 0.056273,
+      "high_pass_rms": 0.014793,
+      "edge_fraction": 0.05,
+      "status": "PASS"
+    },
+    {
+      "frame": 560,
+      "path": "output/qa_v3_temporal/f_0560.png",
+      "width": 960,
+      "height": 540,
+      "mean_luminance": 0.213046,
+      "p01": 0.0,
+      "p99": 0.806205,
+      "near_black_fraction": 0.13343,
+      "clipped_fraction": 0.0,
+      "edge_energy": 0.091331,
+      "high_pass_rms": 0.024291,
+      "edge_fraction": 0.05,
+      "status": "PASS"
+    }
+  ],
+  "checks": [
+    {
+      "id": "temporal:f0059-f0060",
+      "status": "PASS",
+      "detail": {
+        "edge_hf_normalized_mse": 0.192261,
+        "edge_hf_abs_p99": 0.125163,
+        "max_normalized_mse": 0.3,
+        "max_p99_abs_delta": 0.15
+      }
+    },
+    {
+      "id": "temporal:f0060-f0061",
+      "status": "PASS",
+      "detail": {
+        "edge_hf_normalized_mse": 0.200227,
+        "edge_hf_abs_p99": 0.130682,
+        "max_normalized_mse": 0.3,
+        "max_p99_abs_delta": 0.15
+      }
+    },
+    {
+      "id": "temporal:f0061-f0062",
+      "status": "PASS",
+      "detail": {
+        "edge_hf_normalized_mse": 0.217938,
+        "edge_hf_abs_p99": 0.135436,
+        "max_normalized_mse": 0.3,
+        "max_p99_abs_delta": 0.15
+      }
+    },
+    {
+      "id": "single:f0060:mean_luminance",
+      "status": "PASS",
+      "detail": {
+        "value": 0.319566,
+        "min": 0.01,
+        "max": 0.95
+      }
+    },
+    {
+      "id": "single:f0060:p99_luminance",
+      "status": "PASS",
+      "detail": {
+        "value": 0.912921,
+        "min": 0.05
+      }
+    },
+    {
+      "id": "single:f0060:near_black_fraction",
+      "status": "PASS",
+      "detail": {
+        "value": 0.234713,
+        "max": 0.65
+      }
+    },
+    {
+      "id": "single:f0060:clipped_fraction",
+      "status": "PASS",
+      "detail": {
+        "value": 0.0,
+        "max": 0.05
+      }
+    },
+    {
+      "id": "single:f0060:edge_energy",
+      "status": "PASS",
+      "detail": {
+        "value": 0.082059,
+        "min": 0.002,
+        "max": 0.25
+      }
+    },
+    {
+      "id": "single:f0390:mean_luminance",
+      "status": "PASS",
+      "detail": {
+        "value": 0.384991,
+        "min": 0.01,
+        "max": 0.95
+      }
+    },
+    {
+      "id": "single:f0390:p99_luminance",
+      "status": "PASS",
+      "detail": {
+        "value": 0.889264,
+        "min": 0.05
+      }
+    },
+    {
+      "id": "single:f0390:near_black_fraction",
+      "status": "PASS",
+      "detail": {
+        "value": 0.029286,
+        "max": 0.65
+      }
+    },
+    {
+      "id": "single:f0390:clipped_fraction",
+      "status": "PASS",
+      "detail": {
+        "value": 2.7e-05,
+        "max": 0.05
+      }
+    },
+    {
+      "id": "single:f0390:edge_energy",
+      "status": "PASS",
+      "detail": {
+        "value": 0.056273,
+        "min": 0.002,
+        "max": 0.25
+      }
+    },
+    {
+      "id": "single:f0560:mean_luminance",
+      "status": "PASS",
+      "detail": {
+        "value": 0.213046,
+        "min": 0.01,
+        "max": 0.95
+      }
+    },
+    {
+      "id": "single:f0560:p99_luminance",
+      "status": "PASS",
+      "detail": {
+        "value": 0.806205,
+        "min": 0.05
+      }
+    },
+    {
+      "id": "single:f0560:near_black_fraction",
+      "status": "PASS",
+      "detail": {
+        "value": 0.13343,
+        "max": 0.65
+      }
+    },
+    {
+      "id": "single:f0560:clipped_fraction",
+      "status": "PASS",
+      "detail": {
+        "value": 0.0,
+        "max": 0.05
+      }
+    },
+    {
+      "id": "single:f0560:edge_energy",
+      "status": "PASS",
+      "detail": {
+        "value": 0.091331,
+        "min": 0.002,
+        "max": 0.25
+      }
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "total": 18,
+    "failures": 0,
+    "max_jitter_normalized_mse": 0.217938,
+    "max_jitter_p99": 0.135436
+  }
+}

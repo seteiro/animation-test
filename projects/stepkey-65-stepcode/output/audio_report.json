@@ -1,0 +1,175 @@
+{
+  "file": "output/stepkey65_24s.wav",
+  "sha256": "9ea7f8dad7dd7c17c0598c51bb45b41108ec3fbd1732014eb8550979dab3237f",
+  "duration_seconds": 24.0,
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "bit_depth": 16,
+  "pcm_encoding": "PCM_S16LE",
+  "frame_count": 1152000,
+  "peak_dbfs": -1.9998490310736532,
+  "peak_pcm_value": 26029,
+  "target_peak_dbfs": -2.0,
+  "clipped_samples": 0,
+  "loudness": {
+    "integrated_lufs": -24.882814267344887,
+    "rms_dbfs": -25.775606097192995,
+    "k_weighted_rms_dbfs": -27.417569630454324,
+    "gating": "BS.1770 400 ms / 100 ms, -70 LUFS absolute, -10 LU relative"
+  },
+  "band_energy": [
+    {
+      "low_hz": 20,
+      "high_hz": 120,
+      "energy": 3663681962868.7515,
+      "rms_dbfs": -28.294645783008917,
+      "energy_percent": 55.98813890683013
+    },
+    {
+      "low_hz": 120,
+      "high_hz": 500,
+      "energy": 2438380323351.224,
+      "rms_dbfs": -30.06280899560999,
+      "energy_percent": 37.26316247837489
+    },
+    {
+      "low_hz": 500,
+      "high_hz": 2000,
+      "energy": 63208345050.19109,
+      "rms_dbfs": -45.92607925090813,
+      "energy_percent": 0.9659456357314078
+    },
+    {
+      "low_hz": 2000,
+      "high_hz": 10000,
+      "energy": 19815696189.465855,
+      "rms_dbfs": -50.96373009563257,
+      "energy_percent": 0.30282212321798735
+    }
+  ],
+  "events": {
+    "timing": "frame / 24",
+    "samples_per_frame": 2000,
+    "pcb_magnetic_thud_frame": 170,
+    "keycap_click_clack_events": 66,
+    "keycap_frame_range": [
+      205,
+      296
+    ],
+    "power_rise_frames": [
+      316,
+      385
+    ],
+    "knob_ratchet_sequences": [
+      {
+        "frames": [
+          368,
+          373,
+          378,
+          383,
+          387,
+          392,
+          397,
+          402
+        ],
+        "pan": -0.32
+      },
+      {
+        "frames": [
+          407,
+          412,
+          417,
+          421,
+          426,
+          431,
+          436
+        ],
+        "pan": 0.32
+      }
+    ],
+    "hero_enter_frame": 496,
+    "hero_rebound_frame": 504,
+    "warm_chord_tail_start_frame": 504
+  },
+  "checks": [
+    {
+      "name": "duration_seconds",
+      "passed": true,
+      "measured": 24.0,
+      "expected": 24.0
+    },
+    {
+      "name": "sample_rate_hz",
+      "passed": true,
+      "measured": 48000,
+      "expected": 48000
+    },
+    {
+      "name": "channels",
+      "passed": true,
+      "measured": 2,
+      "expected": 2
+    },
+    {
+      "name": "bit_depth",
+      "passed": true,
+      "measured": 16,
+      "expected": 16
+    },
+    {
+      "name": "pcm_encoding",
+      "passed": true,
+      "measured": "NONE",
+      "expected": "NONE"
+    },
+    {
+      "name": "peak_dbfs",
+      "passed": true,
+      "measured": -1.9998490310736532,
+      "expected": -2.0
+    },
+    {
+      "name": "clipped_samples",
+      "passed": true,
+      "measured": 0,
+      "expected": 0
+    },
+    {
+      "name": "integrated_loudness_lufs",
+      "passed": true,
+      "measured": -24.882814267344887,
+      "expected": "finite and -50 to -5 LUFS"
+    },
+    {
+      "name": "rms_loudness_dbfs",
+      "passed": true,
+      "measured": -25.775606097192995,
+      "expected": "finite and -60 to -1 dBFS"
+    },
+    {
+      "name": "band_20_120_hz_energy",
+      "passed": true,
+      "measured": 3663681962868.7515,
+      "expected": "finite and > 0"
+    },
+    {
+      "name": "band_120_500_hz_energy",
+      "passed": true,
+      "measured": 2438380323351.224,
+      "expected": "finite and > 0"
+    },
+    {
+      "name": "band_500_2000_hz_energy",
+      "passed": true,
+      "measured": 63208345050.19109,
+      "expected": "finite and > 0"
+    },
+    {
+      "name": "band_2000_10000_hz_energy",
+      "passed": true,
+      "measured": 19815696189.465855,
+      "expected": "finite and > 0"
+    }
+  ],
+  "failures": 0
+}

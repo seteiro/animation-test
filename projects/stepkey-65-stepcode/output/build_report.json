@@ -1,0 +1,37 @@
+{
+  "blender": "4.3.2",
+  "keys": 67,
+  "switches": 67,
+  "glass_keycaps": 66,
+  "hero_keycaps": 1,
+  "smd_leds": 67,
+  "smd_components": 146,
+  "qa_version": "v3",
+  "packed_images": 2,
+  "drivers": 0,
+  "fonts": 0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "frame_range": [
+    1,
+    576
+  ],
+  "render_samples": 128,
+  "adaptive_threshold": 0.00800000037997961,
+  "bounces": {
+    "max": 8,
+    "diffuse": 3,
+    "glossy": 4,
+    "transmission": 8,
+    "transparent": 8,
+    "volume": 2
+  },
+  "errors": [],
+  "status": "PASS",
+  "objects": 453,
+  "materials": 97,
+  "meshes": 114
+}
