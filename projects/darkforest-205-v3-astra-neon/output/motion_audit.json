@@ -1,0 +1,24 @@
+{
+  "frames": 648,
+  "black_frames": [],
+  "frozen_spans": [],
+  "frozen_windows": 0,
+  "mad_min": 1.5061,
+  "mad_max": 79.8713,
+  "resolution": "3840x1608",
+  "video_seconds": 27.0,
+  "audio_seconds": 27.0,
+  "audio_samples": 1296000,
+  "delta": 0.0,
+  "video_timing_and_size": true,
+  "audio_continuous_stereo_48k": true,
+  "before_encode": {
+    "frames": 648,
+    "black_frames": [],
+    "frozen_spans": [],
+    "frozen_windows": 0,
+    "mad_min": 1.4771,
+    "mad_max": 79.871
+  },
+  "passed": true
+}

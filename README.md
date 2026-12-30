@@ -14,7 +14,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
   <a href="#-track-a--llm--blender--webgl纯代码-3d-动画线"><img src="https://img.shields.io/badge/Track_A-LLM_%2B_Blender_3D-orange.svg" alt="Track A: LLM + Blender"></a>
   <a href="#-track-b--ai-video-cinema视频模型影视工作流线"><img src="https://img.shields.io/badge/Track_B-AI_Video_Cinema-e11d48.svg" alt="Track B: AI Video Cinema"></a>
-  <a href="#-sci-fi-day-30-series--科幻-day-30-系列"><img src="https://img.shields.io/badge/Theme-Sci--Fi_Day_30_(04%2F30)-0ea5e9.svg" alt="Sci-Fi Day 30"></a>
+  <a href="#-sci-fi-day-30-series--科幻-day-30-系列"><img src="https://img.shields.io/badge/Theme-Sci--Fi_Day_30_(05%2F30)-0ea5e9.svg" alt="Sci-Fi Day 30"></a>
   <a href="#-dragon-raja-series--龙族主题"><img src="https://img.shields.io/badge/Theme-Dragon_Raja_龙族-dc2626.svg" alt="Dragon Raja"></a>
 </p>
 
@@ -55,8 +55,8 @@
 
 ## 🚀 Sci-Fi Day 30 Series / 科幻 Day 30 系列
 
-**30-Day Pure-Code Sci-Fi Cinema Challenge · 30 天纯代码硬核科幻短片计划（当前进度：`Day 04 / 30`）**  
-每天（每期）用纯代码 + Blender Cycles / 物理仿真打造一部经典科幻名场面短片，持续更新至 Day 30。
+**30-Day Pure-Code Sci-Fi Cinema Challenge · 30 天纯代码硬核科幻短片计划（当前进度：`Day 05 / 30`）**  
+每天（每期）用纯代码 + Blender Cycles / Unreal Engine 5.8.4 Path Tracer 打造一部经典科幻名场面短片，持续更新至 Day 30。
 
 | Day | Project / 项目 | Film / 短片 | Model &amp; Creative Stack / 模型与创作栈 | Frozen Spec / 冻结规格 | Verification / 验收 | Preview / 预览 |
 |---|---|---|---|---|---|---|
@@ -64,7 +64,10 @@
 | **Day 02** | **[doomsday-droplet-v3-astra](projects/doomsday-droplet-v3-astra/)** | **《三体 · 末日之战：木星舰队与水滴》V3**<br>*The Doomsday Battle · 2205* | **Astra (MAX)** · 多代理工程 + NASA 3D Resources + OpenVDB + SpaceshipGenerator | **48 s · 1920×804 (2.39:1) · 24 fps**<br>Blender 4.3 Cycles OptiX (96 SPP) · 8 舰级木星联合舰队 · 绝对镜面水滴 · 48 激光跳弹 + 0.62s 真空死寂 · 50 艘破碎舰体 + 864 残骸 + 30 组 OpenVDB 爆炸火云 · `-15.0 LUFS` 原声 | `film_48s_v3_qa.json`（`1,152` 帧 · `0` 解码错误 · `0` 黑帧 · `-1.7 dBTP`）+ 全片 24 格故事板终审 | [🎬 MP4](demos/doomsday-droplet-v3-astra-preview.mp4) · [🖼️ QA](demos/doomsday-droplet-v3-astra-qa.png) |
 | **Day 03** | **[dune-arrakis-v3-astra](projects/dune-arrakis-v3-astra/)** | **《沙丘 · 厄拉科斯：沙虫觉醒》V3**<br>*Arrakis · Shai-Hulud Rising* | **Astra (MAX)** · 多代理工程 + NVIDIA Newton 1.9 Implicit MPM + OpenVDB + Poly Haven CC0 2K 真实扫描沙地 | **48 s · 1920×804 (2.39:1) · 24 fps**<br>Blender 4.3/4.5 Cycles OptiX (96 SPP) · 15 镜 14 刀 · 1,440 活体蠕动晶牙 · 225k 360° 沙瀑 · 4 组 VDB · 48 kHz 原创配乐与 Foley | `--verify` 几何/碰撞断言 + `qa_motion_v3.py --master`（`1,152` 帧 · `0` 冻结窗口）+ 6 镜 1:1 原图终审 | [🎬 MP4](demos/dune-arrakis-v3-astra-preview.mp4) · [🖼️ QA](demos/dune-arrakis-v3-astra-qa.png) |
 | **Day 04** | **[voight-kampff-v4-m4](projects/voight-kampff-v4-m4/)** | **《银翼杀手 · Voight-Kampff 雨夜审讯室》V4**<br>*Blade Runner · Do Androids Dream of Electric Sheep?* | **Antigravity × MiniMax-M4 (MAX)** · NVIDIA `NVlabs/nanolize` 写实套件 + Poly Haven CC0 2K 扫描 + OpenVDB 烟雾 + 程序化 RGB CRT | **24 s · 1920×804 (2.39:1) · 24 fps**<br>Blender 4.3 Cycles OptiX (96 SPP) · 18 m² 密闭审讯室 · 104,651 物理雨滴窗 · 呼吸皮腔/52mm 指针表/VFD/CRT 瞳孔屏 · 菱形银箔折纸独角兽与电子羊 · 48 kHz 黑色电影原声 | `patch_vk_v4_m4.py` 21/21 几何接地断言 + 4 镜 `128 SPP` 1:1 剧照门禁 + `qa_motion_vk.py`（`576` 帧 · `0` 黑帧 · `0` 冻结） | [🎬 MP4](demos/voight-kampff-v4-m4-preview.mp4) · [🖼️ QA](demos/voight-kampff-v4-m4-qa.png) |
-| **Day 05–30** | *Coming Soon* | *科幻 Day 30 持续更新中...* | — | — | — | — |
+| **Day 05** | **[darkforest-205-v3-astra-neon](projects/darkforest-205-v3-astra-neon/)** | **《三体Ⅱ·黑暗森林》危机纪元 205 年 · 地下树城 V3**<br>*Crisis Era 205 · Subterranean Tree City (True-4K)* | **Astra × Gemini Neon** · Blender 4.3/4.5 Cycles + **Unreal Engine 5.8.4 原生 Path Tracer** 混合管线 + Poly Haven CC0 4K 实拍扫描 PBR & 14.3 万面真阔叶乔木 + Midjourney v8.2 视觉圣经靶心 | **27 s · 真 4K `3840×1608` (2.39:1) · 24 fps**<br>16 套高精有机巨构与硬科幻载具（花萼/水滴玻璃穹顶 · 5.8m 双涵道飞车 · 22m 暖窗空巴 · 110m 多翼枢纽）· 5 镜递进（室内苏醒 → 悬臂廊桥 → 花萼与空中花园 → 700m 全城高空史诗俯瞰 → 仰望万米人造天穹）· 零柔焦/零色散刀锋锐利 + `-15.0 LUFS` 48 kHz 原创配乐 | 全 5 镜真 4K 1:1 静帧门禁 + 4K vs 1080p 锐度验证 + `compose_v3_4k_27s.py` 二次解码审计（`648` 帧 · `0` 黑帧 · `0` 冻结 · `0.000s` 音画对齐） | [🎬 MP4](demos/darkforest-205-v3-astra-neon-preview.mp4) · [🖼️ QA](demos/darkforest-205-v3-astra-neon-qa.jpg) |
+| **Day 06–30** | *Coming Soon* | *科幻 Day 30 持续更新中...* | — | — | — | — |
+
+![Day 05 — Crisis Era 205 Subterranean Tree City True-4K Showcase](demos/darkforest-205-v3-astra-neon-qa.jpg)
 
 ---
 
@@ -111,6 +114,8 @@ animation-test/
 ├── demos/                                  # 全库统一预览入口
 │   ├── clocktower-heart-m4-preview.mp4
 │   ├── clocktower-heart-m4-qa.png
+│   ├── darkforest-205-v3-astra-neon-preview.mp4
+│   ├── darkforest-205-v3-astra-neon-qa.jpg
 │   ├── doomsday-droplet-v3-astra-preview.mp4
 │   ├── doomsday-droplet-v3-astra-qa.png
 │   ├── dragonraja-four-heroines-preview.mp4
@@ -133,6 +138,7 @@ animation-test/
 │   └── xmas-pelican-pcb-comedy-m4-qa.png
 ├── projects/
 │   ├── clocktower-heart-m4/                # MiniMax-M4 (MAX) 三渲二治愈系《钟楼小机器人换心》30s 短片
+│   ├── darkforest-205-v3-astra-neon/       # Astra × Gemini Neon Day 05《三体Ⅱ·黑暗森林》地下树城 V3 27s 真 4K (Blender + UE 5.8.4 Path Tracer)
 │   ├── doomsday-droplet-v3-astra/          # Astra (MAX) 三体·末日之战木星舰队 V3 48s 宽银幕短片
 │   ├── dune-arrakis-v3-astra/              # Astra (MAX) 科幻大场面 + Newton MPM 独立短片项目
 │   ├── giverny-clair-de-lune-kimi/         # Kimi K3.2 Flash (#KimiFlash) 参赛特供 · 纯代码写实 3D《吉维尼·月光》WebGL2 实时交互场景

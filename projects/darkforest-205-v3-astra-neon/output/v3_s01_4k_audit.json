@@ -1,0 +1,11 @@
+{
+  "frames_verified": 120,
+  "missing": [],
+  "bad": [],
+  "min_bytes": 6203021,
+  "luma_min": 120.98,
+  "luma_max": 137.529,
+  "mad_min": 2.023,
+  "mad_max": 2.603,
+  "passed": true
+}
