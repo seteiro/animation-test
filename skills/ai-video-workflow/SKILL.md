@@ -13,8 +13,9 @@ description: End-to-end AI video generation workflow for 3D-stylized anime/cinem
 
 | 模型 / 家族 | 推荐渠道 | API Model ID | 实测出片 & 规格 | 核心强项 | 当前状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Gemini Omni 1.2 Flash（双主力 A）** | **Google AI Studio** (`~/.config/aistudio_api_key`) | `gemini-omni-1.2-flash` | **12–18 秒极速出片！** 实测 `1280×720 @ 24fps` + `48kHz` 原生音频，支持 `360p/720p/1080p/4K`、`3–15s` | **极速迭代 + 多轮对话改片（`--previous-id` 局部改光影/动作/续写，不用整段推倒重来）** | **✅ 已端到端实测跑通** |
-| **MiniMax H3（双主力 B）** | **OpenKodo (`kodo`)** | `MiniMax-H3` / `MiniMax-H3-Max` / `MiniMax-H3-Highspeed` | 约 `120s` 出片，实测 `1344×768 @ 24fps` + `32kHz` 原生立体声，支持 `768p/2K`、`4–15s` | **写实/3D 光影流体物理极稳、支持 `@Image1` 多参考图、OpenKodo 钱包余额充足** | **✅ 已端到端实测跑通** |
+| **Gemini Omni 1.2 Flash（双主力 A）** | **Google AI Studio** (`AISTUDIO_API_KEY` / `~/.config/aistudio_api_key`) | `gemini-omni-1.2-flash` | **12–33 秒极速出片！** 实测 `1280×720 @ 24fps` + `48kHz` 原生音频，支持首帧锁画与 `--previous-id` 多轮改片 | **极速迭代 + 静默/大气开场与情感特写高保真锁脸** | **✅ 已端到端实测跑通** |
+| **MiniMax-H3 V2（双主力 B）** | **官方 MiniMax V2 (`--provider minimax`, `MINIMAX_API_KEY`)** | `MiniMax-H3` | 约 `130s` 出片，原生 `768P (1344×768)` / `2K (2560×1440)` @ `24fps` + `32kHz` 立体声，支持 `first_frame` / `last_frame` | **刀剑动作、废墟纵跃、巨型光翼与体积火焰 + 稳健 3D 空间防穿模** | **✅ 已端到端实测跑通** |
+| **Midjourney v8.2（定妆生图）** | 可见真实浏览器自动化 (`mj_gen.py`) | `--ar 16:9 --hd --raw --v 8.2` | 逐字原样透传、15–30s 随机冷却防风控、自动落盘 `<prefix>_meta.json` + 追加台账 | **电影级 3D 动漫写实光影首帧 + 参数全量可追溯** | **✅ 已端到端实测跑通** |
 | **Kling 3.0 Omni / 3.0** | OpenKodo (`kodo`) | `kling-3.0-omni` / `kling-3.0` | `720p/1080p`、`5–15s` + 原生音效 | 强动作编排与角色锁 | **✅ 同 OpenKodo 通道可用** |
 | **Seedance 2.6 / Hailuo-3 2K** | OpenRouter | `bytedance/seedance-2.6` / `minimax/hailuo-3` | `2K`（Hailuo-3）/ 最长 `30s`（Seedance 2.6） | 超长镜 / 2K 备用 | **✅ 路由校验通过** |
 | **Nano Banana 3（参考图生成）** | 内置 `image-generator` 或 Google AI Studio | `gemini-nano-banana-3` | 高精 16:9 3D 渲染风定妆参考图 | 先锁角色五官、3D 次表面散射皮肤与冷暖双色布光 | **✅ 已验证可用** |

@@ -1,0 +1,11 @@
+{
+  "video": "dragonraja_xiaowang_pure_v3_1080p.mp4",
+  "size_mb": 40.55,
+  "resolution": "1920x1080",
+  "fps": 24,
+  "total_frames": 912,
+  "duration_s": 38.0,
+  "mid_black_frames": [],
+  "freeze_windows": [],
+  "shot5_clipping_audit": "PASS (0 clipping across f469..f576 via MiniMax-H3 768P spatial-lock v3)"
+}

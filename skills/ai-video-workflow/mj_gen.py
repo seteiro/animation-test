@@ -34,10 +34,12 @@ import subprocess
 import sys
 import time
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 MJ_IMAGINE_URL = "https://www.midjourney.com/imagine"
 DEFAULT_STATE_DIR = os.path.expanduser("~/.local/share/mj-orca-state")
+DEFAULT_REGISTRY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mj_asset_registry.jsonl")
 DEFAULT_ORCA_BIN = "/Applications/Orca.app/Contents/Resources/bin/orca"
 POLL_INTERVAL_S = 4.0  # Low-frequency DOM check (strictly 3-5s)
 COOLDOWN_MIN_S = 15.0
@@ -853,11 +855,31 @@ def _submit_and_collect_on_page(
                 ["click", "--page", page_id, "--selector", 'button[aria-label="Send"]'],
                 retry_transient=False,
             )
-            submitted = True
+            time.sleep(0.7)
+            rem = orca_eval(
+                page_id,
+                f"""(() => {{
+                  const el = document.querySelector({json.dumps(input_sel)});
+                  if (!el) return "";
+                  return ((el.tagName === "TEXTAREA" || el.tagName === "INPUT") ? el.value : el.innerText) || "";
+                }})()""",
+            )
+            submitted = not bool(str(rem or "").strip())
         except Exception:
             submitted = False
 
     if not submitted:
+        try:
+            orca_eval(
+                page_id,
+                f"""(() => {{
+                  const el = document.querySelector({json.dumps(input_sel)});
+                  if (el) el.focus();
+                  return !!el;
+                }})()""",
+            )
+        except Exception:
+            pass
         run_orca(["keypress", "--page", page_id, "--key", "Enter"], retry_transient=False)
 
     print(
@@ -941,7 +963,7 @@ def _submit_and_collect_on_page(
                 elif time.time() - four_ready_since >= 3.0:
                     local_paths, image_urls = download_job_images(page_id, target_jid, qmap, out_dir, prefix)
                     if len(local_paths) >= 1:
-                        return {
+                        out_res = {
                             "status": "ok",
                             "page_id": page_id,
                             "job_id": target_jid,
@@ -949,6 +971,8 @@ def _submit_and_collect_on_page(
                             "image_urls": image_urls,
                             "error": "" if len(local_paths) == 4 else f"Partial download: {len(local_paths)}/4 images",
                         }
+                        persist_job_metadata(out_res, prompt, out_dir, prefix)
+                        return out_res
                     return {
                         "status": "error",
                         "page_id": page_id,
@@ -969,7 +993,7 @@ def _submit_and_collect_on_page(
                     )
                     local_paths, image_urls = download_job_images(page_id, target_jid, qmap, out_dir, prefix)
                     if len(local_paths) >= 2:
-                        return {
+                        out_res = {
                             "status": "ok",
                             "page_id": page_id,
                             "job_id": target_jid,
@@ -977,6 +1001,8 @@ def _submit_and_collect_on_page(
                             "image_urls": image_urls,
                             "error": "",
                         }
+                        persist_job_metadata(out_res, prompt, out_dir, prefix)
+                        return out_res
                     return {
                         "status": "error",
                         "page_id": page_id,
@@ -997,6 +1023,71 @@ def _submit_and_collect_on_page(
         "image_urls": [],
         "error": f"Timed out after {timeout_s}s waiting for all 4 images to finish.",
     }
+
+
+def parse_mj_params(prompt: str) -> Tuple[Dict[str, Any], List[str]]:
+    """
+    Parse Midjourney --flags and reference image URLs without mutating the verbatim prompt.
+    Returns (params_dict, ref_urls).
+    """
+    params: Dict[str, Any] = {}
+    ref_urls = re.findall(r"https?://\S+", prompt)
+    # Capture --flag [value...] up to next --flag or end of string
+    for m in re.finditer(r"(?:^|\s)--([a-zA-Z][a-zA-Z0-9_-]*)(?:\s+([^\-][^\n]*?))?(?=\s+--[a-zA-Z]|\s*$)", prompt):
+        key = m.group(1).lower()
+        val = (m.group(2) or "").strip()
+        if not val:
+            params[key] = True
+        else:
+            if key in params:
+                prev = params[key]
+                params[key] = (prev if isinstance(prev, list) else [prev]) + [val]
+            else:
+                params[key] = val
+    return params, ref_urls
+
+
+def persist_job_metadata(
+    res: Dict[str, Any],
+    prompt: str,
+    out_dir: str,
+    prefix: str,
+    registry_path: str = DEFAULT_REGISTRY_PATH,
+) -> str:
+    """
+    Always persist full MJ prompt, parsed --parameters, job_id, CDN image_urls, and local_paths:
+      1. Sidecar JSON inside out_dir: <out_dir>/<prefix>_meta.json
+      2. Append-only workspace registry: mj_asset_registry.jsonl
+    """
+    params, ref_urls = parse_mj_params(prompt)
+    record = {
+        "saved_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
+        "id": prefix,
+        "job_id": res.get("job_id"),
+        "prompt": prompt,
+        "params": params,
+        "ref_urls": ref_urls,
+        "local_paths": res.get("local_paths") or [],
+        "image_urls": res.get("image_urls") or [],
+        "out_dir": os.path.abspath(out_dir),
+        "page_id": res.get("page_id"),
+    }
+    os.makedirs(out_dir, exist_ok=True)
+    meta_path = os.path.join(out_dir, f"{prefix}_meta.json")
+    with open(meta_path, "w", encoding="utf-8") as f:
+        json.dump(record, f, indent=2, ensure_ascii=False)
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(registry_path)), exist_ok=True)
+        with open(registry_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except Exception as e:
+        print(f"[warn] Failed to append MJ registry {registry_path}: {e}", file=sys.stderr, flush=True)
+    res["prompt"] = prompt
+    res["params"] = params
+    res["ref_urls"] = ref_urls
+    res["meta_path"] = meta_path
+    print(f"[meta] Saved MJ params & URLs -> {meta_path}", file=sys.stderr, flush=True)
+    return meta_path
 
 
 def download_existing_job(

@@ -5,8 +5,10 @@ Reads credentials at runtime from local config files (never hardcodes secrets):
   - provider=aistudio   : ~/.config/aistudio_api_key (Google AI Studio Interactions API)
                           Models: gemini-omni-1.2-flash (default), gemini-omni-1.1-flash
                           Supports multi-reference images, previous_interaction_id (multi-turn edit/extend), native 48kHz audio
+  - provider=minimax    : ~/.config/magpie/providers.json ("minimax") -> https://api.minimax.io/v2/video_generation
+                          Models: MiniMax-H3 (default, native 2K/768P + stereo audio, first_frame/last_frame/reference_image)
   - provider=kodo       : ~/.config/magpie/providers.json ("kodo")
-                          Models: MiniMax-H3, MiniMax-H3-Max, MiniMax-H3-Highspeed, kling-3.0-omni, kling-3.0, wan3.0-video-prime
+                          Models: MiniMax-H3, MiniMax-H3-Max, MiniMax-H3-Highspeed, kling-3.0-omni, kling-3.0, wan3.0-video-prime, viduq3-pro
   - provider=openrouter : ~/.config/magpie/providers.json ("OpenRouter")
                           Models: minimax/hailuo-3, minimax/hailuo-3-max, bytedance/seedance-2.6, bytedance/seedance-2.0
 """
@@ -26,6 +28,7 @@ import urllib.request
 
 def load_magpie_key(provider_name: str) -> str:
     env_map = {
+        "minimax": ["MINIMAX_API_KEY"],
         "kodo": ["KODO_API_KEY", "OPENKODO_API_KEY"],
         "openrouter": ["OPENROUTER_API_KEY"],
     }
@@ -253,10 +256,108 @@ def run_aistudio(args):
     sys.exit(3)
 
 
+def run_minimax_v2(args):
+    key = load_magpie_key("minimax")
+    base = "https://api.minimax.io/v2/video_generation"
+    hdrs = {"Authorization": f"Bearer {key}", "User-Agent": "curl/8.0"}
+    model = args.model or "MiniMax-H3"
+
+    content = [{"type": "text", "text": args.prompt}]
+    has_frame = bool(args.first_frame or args.last_frame)
+    if args.first_frame:
+        content.append({
+            "type": "image_url",
+            "image_url": {"url": to_image_url(args.first_frame)},
+            "role": "first_frame",
+        })
+    if args.last_frame:
+        content.append({
+            "type": "image_url",
+            "image_url": {"url": to_image_url(args.last_frame)},
+            "role": "last_frame",
+        })
+    if args.ref_image and not has_frame:
+        for img in args.ref_image:
+            content.append({
+                "type": "image_url",
+                "image_url": {"url": to_image_url(img)},
+                "role": "reference_image",
+            })
+
+    res = str(args.resolution or "768P").upper()
+    if res not in ("768P", "1080P", "2K"):
+        res = "768P"
+
+    payload = {
+        "model": model,
+        "content": content,
+        "duration": args.seconds,
+        "resolution": res,
+    }
+    if not has_frame and args.aspect_ratio:
+        payload["ratio"] = args.aspect_ratio
+
+    t0 = time.time()
+    code, resp = req_json(base, hdrs, "POST", payload)
+    print(f"[submit] provider=minimax model={model} HTTP {code}: {json.dumps(resp, ensure_ascii=False)[:500]}", flush=True)
+    tid = resp.get("task_id") or (resp.get("task") or {}).get("id") or resp.get("id")
+    if code not in (200, 201, 202) or not tid:
+        sys.exit(1)
+
+    poll_url = f"https://api.minimax.io/v2/query/video_generation/{tid}"
+    while time.time() - t0 < args.timeout:
+        time.sleep(args.poll_interval)
+        try:
+            pc, pr = req_json(poll_url, hdrs, "GET")
+        except Exception as e:
+            print(f"[poll] {int(time.time()-t0)}s transient network error ({e}); retrying...", flush=True)
+            continue
+        task = pr.get("task") if isinstance(pr.get("task"), dict) else pr
+        st = str(task.get("status") or "").lower()
+        print(f"[poll] {int(time.time()-t0)}s HTTP {pc} status={st}", flush=True)
+        if st in ("succeeded", "success", "completed"):
+            dl_url = None
+            tc = task.get("content")
+            if isinstance(tc, dict):
+                dl_url = tc.get("url") or tc.get("video_url")
+            elif isinstance(tc, list):
+                for item in tc:
+                    if isinstance(item, dict) and (item.get("url") or item.get("video_url")):
+                        dl_url = item.get("url") or item.get("video_url")
+                        break
+            dl_url = dl_url or task.get("url") or pr.get("url")
+            if not dl_url and task.get("file_id"):
+                _, fr = req_json(f"https://api.minimax.io/v1/files/retrieve?file_id={task['file_id']}", hdrs, "GET")
+                dl_url = (fr.get("file") or {}).get("download_url")
+            if not dl_url:
+                print(f"[error] Succeeded but no download url: {json.dumps(pr, ensure_ascii=False)[:600]}", file=sys.stderr)
+                sys.exit(2)
+            nbytes = download_file(dl_url, {"User-Agent": hdrs["User-Agent"]}, args.out)
+            meta = inspect_mp4(args.out)
+            print(json.dumps({
+                "ok": True,
+                "provider": "minimax",
+                "model": model,
+                "id": tid,
+                "resolution": res,
+                "elapsed_s": round(time.time() - t0, 1),
+                "out": args.out,
+                "bytes": nbytes,
+                "meta": meta,
+            }, indent=2, ensure_ascii=False))
+            return
+        if st in ("failed", "fail", "cancelled", "error"):
+            print(f"[failed] {json.dumps(pr, ensure_ascii=False)[:800]}", file=sys.stderr)
+            sys.exit(2)
+
+    print(f"[timeout] job {tid} still not done after {args.timeout}s", file=sys.stderr)
+    sys.exit(3)
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Generate video via Google AI Studio (Gemini Omni), OpenKodo (MiniMax-H3/Kling), or OpenRouter")
-    ap.add_argument("--provider", choices=["kodo", "aistudio", "openrouter"], default="kodo")
-    ap.add_argument("--model", default=None, help="Defaults: kodo=MiniMax-H3, aistudio=gemini-omni-1.2-flash, openrouter=minimax/hailuo-3")
+    ap = argparse.ArgumentParser(description="Generate video via Official MiniMax V2 (MiniMax-H3), Google AI Studio (Gemini Omni), OpenKodo, or OpenRouter")
+    ap.add_argument("--provider", choices=["minimax", "kodo", "aistudio", "openrouter"], default="minimax")
+    ap.add_argument("--model", default=None, help="Defaults: minimax=MiniMax-H3, kodo=MiniMax-H3, aistudio=gemini-omni-1.2-flash, openrouter=minimax/hailuo-3")
     ap.add_argument("--prompt", required=True)
     ap.add_argument("--seconds", type=int, default=5)
     ap.add_argument("--resolution", default="768p")
@@ -273,6 +374,8 @@ def main():
 
     if args.provider == "aistudio":
         return run_aistudio(args)
+    if args.provider == "minimax":
+        return run_minimax_v2(args)
 
     if args.provider == "kodo":
         model = args.model or "MiniMax-H3"

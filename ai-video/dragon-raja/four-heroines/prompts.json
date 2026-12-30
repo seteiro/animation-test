@@ -1,0 +1,80 @@
+{
+  "project": "Dragon Raja · Four Heroines Pure Overcast Cinema (诺诺 / 夏弥 / 零 / 上杉绘梨衣)",
+  "version": "v3",
+  "style_anchor": {
+    "midjourney_flags": "--ar 16:9 --hd --raw --p <YOUR_PROFILE_ID> --v 8.2",
+    "aesthetic_formula": "Modern everyday minimalist wardrobe (trench coat, knit cardigan, sailor uniform, oversized hoodie) + overcast silver-gray low-saturation urban ruins (sRGB luma ~126-142, sat ~0.16-0.18) + colossal mythic beast scale contrast + single-hue energy accent.",
+    "engine_routing": {
+      "MiniMax-H3 (768P / 2K)": "All kinetic blade slashes, vertigo leaps, explosive wing unfurls, and volumetric fire shots requiring robust 3D spatial occlusion.",
+      "Gemini Omni 1.2 Flash": "Calm atmospheric openings, giant-beast stillness, and intimate emotional close-ups with crisp first-frame pixel lock."
+    },
+    "mj_filter_safety_tip": "Avoid words like 'explosion', 'violent', 'detonates', 'blast' in Midjourney prompts; use 'radiant burst', 'luminous shockwave halo', 'slender young woman'."
+  },
+  "shots": [
+    {
+      "id": "shot01_nono_skyline_dragon",
+      "timeline_s": "00:00–05:00",
+      "character": "Nono (陈墨瞳)",
+      "video_engine": "gemini-omni-1.2-flash",
+      "mj_first_frame": "cinematic Japanese semi-realistic 3D CG film still, soft painted CG shading, bright pale misty overcast silver-gray daylight over a vast hazy modern metropolis skyline, extremely low saturation cool desaturated gray-white film palette, creamy Cooke anamorphic lens rendering, epic wide full-body confrontation shot, camera pulled far back, standing calmly on the left edge of a high weathered concrete rooftop ledge wearing a minimalist oversized dark charcoal trench coat over a crisp white shirt dark pleated skirt and black loafers is a solitary slender Chinese young woman with extraordinarily long windswept deep wine-red hair occupying 22 percent of frame height, facing the colossal shadowy weathered silhouette of an ancient dark-bronze mythic dragon looming silently through white fog between towering modern glass skyscrapers on the right, quiet breathtaking scale contrast between ordinary modern girl and colossal silent god-beast, pure restrained atmospheric minimalism --ar 16:9 --hd --raw --v 8.2",
+      "motion_prompt": "Quiet, awe-inspiring cinematic opening in pale overcast rooftop mist. The solitary woman in the dark charcoal trench coat stands calm on the left rooftop edge as strong high-altitude wind sweeps her long wine-red hair and coat hem dramatically. Across the foggy skyscrapers on the right, the colossal dark-bronze dragon slowly breathes through drifting silver fog, slight slow camera push-in."
+    },
+    {
+      "id": "shot02_nono_molten_blade",
+      "timeline_s": "05:00–10:00",
+      "character": "Nono (陈墨瞳)",
+      "video_engine": "MiniMax-H3 (768P)",
+      "mj_first_frame": "cinematic Japanese semi-realistic 3D CG film still, soft painted CG shading, pale misty overcast silver-gray daylight, extremely low saturation cool desaturated gray-white film palette, creamy Cooke anamorphic lens rendering, dramatic razor-sharp close-medium portrait, a cool aloof Chinese young woman with long windswept deep wine-red hair wearing a minimalist oversized dark charcoal trench coat over a crisp white shirt and black tie, gripping a sleek ornate steel greatsword horizontally right across the lower half of her face, the razor edge of the blade igniting with a single blazing molten amber-orange line of firelight and drifting embers cutting horizontally across the desaturated frame, her calm fearless dark eyes peering coldly just above the glowing sword blade, soft misty concrete ruin pillars and pale white blossoms blurred in the cold overcast background, sharp modern urban dark-fantasy contrast --ar 16:9 --hd --raw --v 8.2",
+      "motion_prompt": "Explosive kinetic cinema cut! The steel greatsword held horizontally across her lower face violently ignites from hilt to tip in a searing molten amber-orange line of roaring firelight and cascading sparks cutting across the cold desaturated frame, wind whipping her dark wine-red hair sharply while her fearless eyes lock steadily onto camera with a subtle dramatic push-in."
+    },
+    {
+      "id": "shot03_xiami_leap_vertigo_abyss",
+      "timeline_s": "10:00–14:50",
+      "character": "Xia Mi (夏弥)",
+      "video_engine": "MiniMax-H3 (768P)",
+      "mj_first_frame": "cinematic Japanese semi-realistic 3D CG film still, soft painted CG shading, bright hazy overcast silver-blue daylight over colossal modern concrete skyscraper ruins, extremely low saturation cool desaturated slate-gray film palette, creamy Cooke anamorphic lens rendering, dramatic extreme high-angle tilted Dutch shot looking steeply down past crumbling gray concrete columns, a slender aloof Chinese teenage girl with windswept dark-coffee brown hair and a small muted yellow ribbon tie wearing an oversized cream-beige knit cardigan over a crisp white shirt and dark pleated school skirt, sitting poised on a broken concrete ledge while looking calmly sideways with pale glowing ice-white eyes trailing a crisp single wisp of electric blue energy, a slender translucent crystalline ice-blue sword resting diagonally across her knees emitting sharp cold sparks against the pale gray stone, vast modern city ruins dropping into misty depth below, cool restrained modern anime realism --ar 16:9 --hd --raw --v 8.2",
+      "motion_prompt": "High-impact explosive anime cinema action! Starting from the girl poised on the crumbling concrete rooftop ledge with glowing ice-white eyes, she violently springs upward and launches off the shattered ledge as concrete chunks explode away beneath her feet—the camera whips dynamically into a dizzying 90-degree vertical God's-eye view plunging downward between colossal gray ruined skyscrapers as she freefalls through mist gripping her blazing electric ice-blue crystal sword, cardigan billowing wildly."
+    },
+    {
+      "id": "shot04_xiami_ice_broadsword_slash",
+      "timeline_s": "14:50–19:50",
+      "character": "Xia Mi (夏弥)",
+      "video_engine": "MiniMax-H3 (768P)",
+      "mj_first_frame": "cinematic Japanese semi-realistic 3D CG film still, soft painted CG shading, bright hazy overcast silver-gray daylight across vast crumbling modern gray concrete overpass ruins, extremely low saturation cool desaturated slate-white film palette, creamy Cooke anamorphic lens rendering, thrilling dynamic low-angle wide action shot with sharp directional motion blur, a slender aloof Chinese teenage girl with windswept dark-coffee brown hair and a muted yellow ribbon tie wearing an oversized cream-white knit cardigan white shirt dark pleated school skirt and black loafers, sprinting sideways across the broken gray concrete deck swinging a long translucent crystalline ice-blue broadsword diagonally forward, the blade carving a razor-sharp sweeping arc of blinding pale ice-blue frost mist and shattered gray concrete pebbles across the desaturated misty daylight sky, crisp kinetic anime realism --ar 16:9 --hd --raw --v 8.2",
+      "motion_prompt": "Thrilling low-angle kinetic action shot! She lunges forward across the fractured gray concrete overpass swinging her translucent crystalline ice-blue broadsword in a fierce upward diagonal slash, carving a blinding crescent wave of frost mist and scattering shattered concrete boulders across the cold overcast sky."
+    },
+    {
+      "id": "shot05_zero_white_beast_volumetric_fire_v3",
+      "timeline_s": "19:50–24:00",
+      "character": "Zero (零)",
+      "video_engine": "MiniMax-H3 (768P)",
+      "anti_clipping_note": "Spatial-lock v3 prompt: anchors the giant beast's head strictly low in the lower-right foreground so its snout NEVER lifts across the girl on the upper-left ledge, eliminating 2D clipping completely while igniting photorealistic volumetric dragon-eye flames.",
+      "mj_first_frame": "cinematic Japanese semi-realistic 3D CG film still, soft painted CG shading, bright pale overcast misty silver-white daylight, extremely low saturation cool desaturated gray-blue film palette, creamy Cooke anamorphic lens rendering, iconic wide environmental medium shot, sitting calmly on the concrete ledge of a high modern rooftop overlooking a vast hazy horizon of towering white wind turbines stands a fragile aloof porcelain-pale Russian young woman with long silky straight silver-white hair wearing a crisp minimalist white-and-navy sailor uniform skirt and black loafers, calm emotionless expression gazing sideways, beside her leans the colossal majestic furry head of a giant snow-white mythic polar wolf-dragon with a single sharp glowing crimson-red eye slash watching quietly over her, a slender translucent glowing red-tinted crystal katana leaning vertically beside her knee, breathtaking scale contrast between ordinary modern schoolgirl and towering silent god-beast, pure atmospheric minimalism --ar 16:9 --hd --raw --v 8.2",
+      "motion_prompt": "The colossal snow-white dragon-wolf keeps its heavy head anchored low on the right concrete rooftop beside the girl, never lifting its snout up or crossing in front of her. On the upper-left concrete ledge, the pale platinum-haired girl in a dark-navy sailor uniform remains completely calm, sharp, and fully unobstructed as strong rooftop wind whips her long silver-white hair and pleats. Suddenly the giant white beast narrows its brow and snaps its golden vertical-slit dragon eye wide open—blazing crimson-orange dragon fire erupts fiercely from its eye, with roaring tongues of flame and dense trails of incandescent orange sparks and glowing embers streaming backward through its thick white mane in the howling gale. Its massive fur ripples violently, heat shimmer and bright sparks swirl around its head down low, and the endless forest of white wind turbines spins against the pale overcast skyline. Slow dramatic cinematic camera push-in with subtle tension tremor, high-budget 3D anime cinema, overcast silver-gray daylight contrasting with searing crimson-gold eye flames."
+    },
+    {
+      "id": "shot06_zero_colossal_light_wings",
+      "timeline_s": "24:00–28:50",
+      "character": "Zero (零)",
+      "video_engine": "MiniMax-H3 (768P)",
+      "mj_first_frame": "cinematic Japanese semi-realistic 3D CG film still, soft painted CG shading, bright pale misty overcast silver-white daylight over towering gray modern city ruins, extremely low saturation cool desaturated silver-white film palette, creamy Cooke anamorphic lens rendering, poetic grand wide full-body back-view shot, a fragile slender Russian young woman with long silky silver-white hair wearing a minimalist dark-navy sailor uniform pleated skirt and black loafers floating weightlessly just above a broken concrete rooftop ledge seen from behind, behind her shoulders unfold colossal delicate semi-translucent wings made of pure pale white mist and soft drifting white feathers dissolving organically into the bright overcast fog and backlit silver sky, quiet breathtaking transcendent stillness, zero bright neon colors, pure restrained photographic anime cinema --ar 16:9 --hd --raw --v 8.2",
+      "motion_prompt": "Breathtaking transcendent anime cinema climax! Blinding silver-white light gathers behind the girl floating above the broken rooftop, then she suddenly launches skyward with arms outstretched as colossal, full-screen-spanning pure white luminous feather wings snap explosively wide open—sending a shockwave of glowing white feathers and mist sweeping across the ruined overcast skyscrapers as the camera pulls back to reveal her soaring silhouette."
+    },
+    {
+      "id": "shot07_erii_2k_bridge_plasma_slash",
+      "timeline_s": "28:50–33:25",
+      "character": "Uesugi Erii (上杉绘梨衣)",
+      "video_engine": "MiniMax-H3 (2K)",
+      "mj_first_frame": "cinematic Japanese semi-realistic 3D CG film still, soft painted CG shading, bright misty overcast silver-gray daylight on a vast ruined modern city overpass bridge, extremely low saturation cool desaturated slate-white film palette, creamy Cooke anamorphic lens rendering, thrilling dynamic low-angle action medium-wide shot with crisp directional motion blur, a slender young Japanese woman with extraordinarily long flowing dark-crimson hair whipping wildly behind her, wearing an oversized loose off-white pullover hoodie and dark pleated skirt with black loafers, lunging forward mid-stride in fierce poise swinging a sleek dark steel katana diagonally across the frame, the blade blazing with a single searing molten orange-red plasma edge carving a sharp diagonal trail of bright embers and shattered concrete dust across the cold misty gray sky, colossal shadowy concrete highway pillars fading into white fog behind her, razor-sharp kinetic anime cinema --ar 16:9 --hd --raw --v 8.2",
+      "motion_prompt": "Peak-energy razor-sharp 2K anime action climax! The girl in the oversized off-white hoodie sprints fiercely along the ruined concrete overpass bridge and unleashes a sweeping upward diagonal katana slash—carving a massive incandescent molten orange-red plasma arc and showering sparks and concrete dust across the pale foggy sky as the low-angle camera tracks dynamically beside her."
+    },
+    {
+      "id": "shot08_erii_morning_overcast_gaze",
+      "timeline_s": "33:25–38:00",
+      "character": "Uesugi Erii (上杉绘梨衣)",
+      "video_engine": "gemini-omni-1.2-flash",
+      "mj_first_frame": "cinematic Japanese semi-realistic 3D CG film still, soft painted CG shading, pale misty overcast silver-gray morning daylight with one gentle shaft of soft pale warm morning light grazing her cheek, extremely low saturation cool desaturated film palette, creamy Cooke anamorphic lens rendering, ultra-large aperture shallow depth of field, intimate close-up cinematic portrait of a delicate fragile young Japanese woman with windswept dark-crimson hair wearing an oversized soft oatmeal-beige loose knit sweater over a white collar, standing quietly beside a weathered gray concrete window ruin as faint drifting white ash and delicate pale petals float softly past, her glassy calm dark-crimson eyes with a faint trace of bittersweet warmth gazing quietly and vulnerably straight into camera without smiling, subtle dust motes in silver daylight, heartbreaking restrained poetic closing shot --ar 16:9 --hd --raw --v 8.2",
+      "motion_prompt": "Sudden poetic hush and stillness. Gentle morning breeze softly lifts strands of her dark-crimson hair as delicate white ash and pale petals drift slowly past in shallow depth of field. One soft ray of pale morning sunlight warms her cheek while her calm glassy eyes blink slowly and gaze tenderly straight into camera."
+    }
+  ]
+}

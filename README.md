@@ -29,7 +29,10 @@
 
 | Project / 项目 | Film / 短片 | Model &amp; Workflow Stack / 模型与工作流 | Frozen Spec / 冻结规格 | Verification / 验收 | Preview / 预览 |
 |---|---|---|---|---|---|
+| **[dragon-raja/four-heroines](ai-video/dragon-raja/four-heroines/)** | **《龙族 · 四女主》纯血阴天废墟电影短片 v3**<br>*Dragon Raja · Four Heroines* | **Midjourney v8.2（参数自动落盘）+ 官方 MiniMax-H3 V2（768P 主力 + 2K 峰值）+ Gemini Omni 1.2 Flash 双引擎零浪费分工 + Blender 4.3 三通道冷灰校准/光学辉光后期** | **38 s · 1920×1080 · 24 fps**<br>诺诺 / 夏弥 / 零 / 绘梨衣四女主群像 · 现代日常穿搭 × 阴天废墟低饱和影调 · 夏弥碎石纵跃 90° 摩天楼深渊 · 零 × 雪白巨狼 0 穿模体积龙炎眼眸 · 天台满屏银白巨翼爆开 · 绘梨衣 2K 断桥熔金弧斩 | `audit_v3.py`（`912` 帧 · `0` 黑帧 · `0` 卡顿窗口）+ 镜头 5 空间锁定 0 穿模 1:1 复核 | [🎬 MP4](demos/dragonraja-four-heroines-preview.mp4) · [🖼️ QA](demos/dragonraja-four-heroines-qa.jpg) · [📂 Prompts &amp; Pipeline](ai-video/dragon-raja/four-heroines/) |
 | **[dragon-raja/uesugi-erii](ai-video/dragon-raja/uesugi-erii/)** | **《龙族 · 上杉绘梨衣》个人向概念短片**<br>*Uesugi Erii · Starlight Wedding* | **Midjourney v8.2（可见浏览器防风控自动化）+ Kling 3.0 Omni（首尾帧变天 / 单镜静→爆）+ Blender 4.3 两段式光学辉光/震动后期** | **40 s · 1920×1080 · 24 fps**<br>单镜晴空→血红末日黑龙变天 · `8.25s` 斩云重爆 · 90° 极高空流金莲花 · 冰蓝晶刃撕开 30m 流金星河 · 星辰幻影路明非消散婚礼 · CPU `FOG_GLOW` + 横向宽银幕光丝 + 程序化 Sub-Boom/剑鸣音效 | `qa_audit.py`（`960` 帧 · `0` 黑帧 · `0` 卡顿 · `0.000s` 音画漂移）+ 关键帧 1:1 像素复核 | [🎬 MP4](demos/uesugi-erii-dragonraja-preview.mp4) · [🖼️ QA](demos/uesugi-erii-dragonraja-qa.jpg) · [📂 Prompts &amp; Pipeline](ai-video/dragon-raja/uesugi-erii/) |
+
+![Dragon Raja Four Heroines — Pure Overcast Cinema v3 Showcase](demos/dragonraja-four-heroines-qa.jpg)
 
 ![Uesugi Erii — Dragon Raja AI Video Cinema Showcase](demos/uesugi-erii-dragonraja-qa.jpg)
 
@@ -100,11 +103,18 @@
 
 ```text
 animation-test/
+├── ai-video/
+│   ├── dragon-raja/
+│   │   ├── four-heroines/                  # 《龙族 · 四女主》纯血阴天废墟电影短片 v3 (MJ v8.2 + MiniMax-H3 + Gemini Omni 1.2)
+│   │   └── uesugi-erii/                    # 《龙族 · 上杉绘梨衣》个人向概念短片 (MJ v8.2 + Kling 3.0 Omni)
+│   └── pipeline/                           # Track B 共享管线（mj_gen / video_gen / blender_post / sfx_master / qa_audit）
 ├── demos/                                  # 全库统一预览入口
 │   ├── clocktower-heart-m4-preview.mp4
 │   ├── clocktower-heart-m4-qa.png
 │   ├── doomsday-droplet-v3-astra-preview.mp4
 │   ├── doomsday-droplet-v3-astra-qa.png
+│   ├── dragonraja-four-heroines-preview.mp4
+│   ├── dragonraja-four-heroines-qa.jpg
 │   ├── dune-arrakis-v3-astra-preview.mp4
 │   ├── dune-arrakis-v3-astra-qa.png
 │   ├── giverny-clair-de-lune-kimi-preview.mp4
